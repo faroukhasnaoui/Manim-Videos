@@ -1,0 +1,73 @@
+# Everything `make video` needs besides the scenes: titles, shorts, thumbnail, post texts.
+
+[episode]
+title         = "Two Sum"
+leetcode      = 1
+leetcode_url  = "https://leetcode.com/problems/two-sum/"
+difficulty    = "Easy"
+math_topic    = "generating functions and the FFT"
+youtube_title = "Two Sum, solved with polynomials (no hash map!) | LeetCode the weird way #1"
+hook          = "Everyone solves Two Sum with a hash map. I solved it with polynomials."
+summary       = """
+Two Sum is the first LeetCode problem almost everyone solves, and almost everyone uses a hash map.
+In this episode we solve it with algebra instead: hide every number in an exponent, multiply the
+polynomial by itself, and read the answer from a coefficient. Then the Fast Fourier Transform does
+that multiplication fast, and we turn the coefficient back into the two indices.
+"""
+key_points = [
+  "Multiplying powers adds exponents: x² · x⁷ = x⁹",
+  "A list becomes a generating function P(x) = Σ x^a",
+  "The coefficient of x^target in P(x)² counts the pairs",
+  "The FFT multiplies polynomials in O(R log R)",
+  "A second polynomial Q(x) recovers the indices",
+  "Honest verdict: the hash map is still faster when values are huge",
+]
+code_url    = "https://github.com/faroukhasnaoui/leetcode-the-weird-way/tree/main/problems/0001-two-sum"   # link to the solution on GitHub (optional)
+youtube_url = "https://youtu.be/hB8TNHhyqFQ"   # paste after uploading, then run: make posts EP=01
+hashtags  = ["twosum", "fft", "generatingfunctions", "manim", "interviewprep"]
+tags      = ["two sum", "leetcode 1", "two sum leetcode", "fft", "fast fourier transform",
+             "generating functions", "polynomials", "coding interview", "python", "manim", "math"]
+
+# Chapter names for YouTube, by scene number (missing ones use the scene file name)
+[chapters]
+0 = "Intro"
+1 = "The problem"
+2 = "The usual way: hash map"
+3 = "Generating functions + FFT"
+4 = "The polynomial solution"
+5 = "Is it faster? + what's next"
+
+[thumbnail]
+title    = "TWO SUM"
+subtitle = "with polynomials?!"
+formula  = 'x^{2}\cdot x^{7} = x^{9}'   # LaTeX; "" for none
+badge    = "LeetCode #1"
+frame    = "s3_15"     # screenshot: a voice line id (its moment in the video) or seconds, e.g. 95.5
+
+# Vertical 9:16 shorts for TikTok, Reels, YouTube Shorts, Facebook. Each takes the voice
+# lines from..to (inclusive) out of the main video and adds a title, captions and your handle.
+# zoom > 1 crops the sides of the 16:9 video (e.g. zoom = 1.1); only use it when nothing
+# important sits near the left or right edge of the scene.
+[[shorts]]
+name  = "hook"
+title = "Two Sum... with polynomials?!"
+from  = "s0_01"
+to    = "s0_06"
+
+[[shorts]]
+name  = "exponents-add"
+title = "The school rule that solves Two Sum"
+from  = "s3_01"
+to    = "s3_07"
+
+[[shorts]]
+name  = "coefficient-trick"
+title = "Find pairs with ONE multiplication"
+from  = "s3_12"
+to    = "s3_22"
+
+[[shorts]]
+name  = "honest-verdict"
+title = "Is the math faster? Honestly... no."
+from  = "s5_01"
+to    = "s5_13"
