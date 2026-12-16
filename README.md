@@ -11,11 +11,18 @@ Manim-Videos/
 ├── common/                  # shared by every episode
 │   ├── style.py             #   channel colours + helpers (array_boxes, section_header)
 │   ├── voice.py             #   RecordedVoice: plays voice/sX_YY.wav inside the scenes
-│   └── publish_scenes.py    #   thumbnails + short overlays, drawn with Manim
+│   ├── publish_scenes.py    #   thumbnails + short overlays, drawn with Manim
+│   ├── branding_scenes.py   #   banners, logo, favicon, watermark
+│   └── roomtone.mp3         #   recording of the silent room, used as noise profile
 ├── tools/
 │   ├── studio.py            # the workflow (match recordings, clean, render, join)
 │   ├── publish.py           # captions, shorts, thumbnails, posts
-│   └── clean_voice.py       # denoise, enhance, 1.2x speed, loudness, breath removal
+│   ├── clean_voice.py       # denoise, enhance, 1.2x speed, loudness, breath removal
+│   ├── noise_profile.py     # noise reduction learned from roomtone.mp3
+│   ├── roomtone.py          # optional quiet bed under the video (off by default)
+│   └── branding.py          # renders the channel artwork
+├── branding/                # generated artwork (make branding)
+├── docs/                    # research for upcoming episodes
 └── Ep01-Two-Sum/
     ├── episode.toml         # titles, chapters, thumbnail text, which parts become shorts
     ├── scenes/              # scene0_hook.py ... scene5_outro.py   (you write these)
@@ -126,6 +133,18 @@ class Hook(VoiceoverScene):
 ```
 
 Name scene files `sceneN_something.py`; the number sets the order. Line ids are `sN_MM`.
+
+## What is in git
+
+Only sources: scenes, `episode.toml`, tools and the raw recordings in `record/` (they can't be
+recreated). Everything generated is ignored. After a fresh clone, rebuild it with:
+
+```bash
+make script EP=03      # recording_script.md
+make voice EP=03       # voice/*.wav
+make video EP=03       # media/ and output/ (runs make voice too)
+make branding          # branding/*.png
+```
 
 ## Setup
 
