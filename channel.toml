@@ -1,0 +1,23 @@
+# Channel-wide settings, used for thumbnails, shorts and every social media post.
+# Edit the links once; every episode picks them up.
+
+[channel]
+name    = "Farouk Hasnaoui"
+handle  = "@farouk.hasnaoui"           # shown on shorts and thumbnails
+series  = "LeetCode, the weird way"        # the current series (shown on shorts)
+tagline = "Math for engineers and software developers."
+website = "https://faroukhasnaoui.tech"
+font    = ""                           # font for thumbnails/shorts/captions; "" = system default sans
+
+[links]                                # leave "" for platforms you don't use
+youtube   = "https://youtube.com/@farouk.hasnaoui"
+tiktok    = "https://tiktok.com/@faroukhasnaoui.tech"
+instagram = "https://instagram.com/faroukhasnaoui.tech"
+linkedin  = "https://linkedin.com/in/faroukhasnaoui"
+x         = "https://x.com/fhasnaouitech"
+facebook  = ""
+github    = "https://github.com/faroukhasnaoui"
+
+[hashtags]
+# added to every episode's own hashtags
+always = ["leetcode", "math", "python", "coding", "algorithms"]
