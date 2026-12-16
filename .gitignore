@@ -12,8 +12,6 @@ __pycache__/
 # cleaned voice lines: rebuilt from record/ with `make voice`
 */voice/*
 !*/voice/.keep
-# lines to record: rebuilt from scenes/ with `make script`
-*/recording_script.md
 # channel artwork: rebuilt with `make branding`
 branding/*.png
 

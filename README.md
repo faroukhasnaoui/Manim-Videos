@@ -136,11 +136,11 @@ Name scene files `sceneN_something.py`; the number sets the order. Line ids are 
 
 ## What is in git
 
-Only sources: scenes, `episode.toml`, tools and the raw recordings in `record/` (they can't be
-recreated). Everything generated is ignored. After a fresh clone, rebuild it with:
+Scenes, `episode.toml`, tools, the raw recordings in `record/` (they can't be recreated) and
+`recording_script.md` (generated, but handy to read on GitHub while recording). Everything else
+that is generated is ignored. After a fresh clone, rebuild it with:
 
 ```bash
-make script EP=03      # recording_script.md
 make voice EP=03       # voice/*.wav
 make video EP=03       # media/ and output/ (runs make voice too)
 make branding          # branding/*.png

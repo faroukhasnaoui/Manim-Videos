@@ -53,9 +53,11 @@ Manim-Videos/
 
 - Tracked: scenes, `episode.toml`, `common/`, `tools/`, docs, and the raw `record/*.mp3`. Raw
   recordings are the one thing that can't be recreated, so never delete or ignore them.
-- Ignored because `make` rebuilds it: `voice/` (`make voice`), `recording_script.md`
-  (`make script`), `media/` and `output/` (`make video`), `branding/*.png` (`make branding`),
-  `.venv/`. Don't commit these. `record/.keep` and `voice/.keep` hold the empty folders.
+- Also tracked, although generated: `recording_script.md`, so it can be read on GitHub while
+  recording. Run `make script` after changing narration and commit it with the scenes. Its `[x]`
+  marks come from the local `voice/` folder, so run `make voice` first on a fresh clone.
+- Ignored because `make` rebuilds it: `voice/` (`make voice`), `media/` and `output/`
+  (`make video`), `branding/*.png` (`make branding`), `.venv/`. Don't commit these. `record/.keep` and `voice/.keep` hold the empty folders.
 - If a new tool writes a new kind of generated file, add it to `.gitignore`.
 - Commit style: `type(scope): summary`, e.g. `feat(ep04): add Knight Dialer scenes`,
   `fix(tools): …`, `docs: …`. One topic per commit.
