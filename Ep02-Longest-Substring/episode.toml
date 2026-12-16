@@ -1,0 +1,74 @@
+# Everything `make video` needs besides the scenes: titles, shorts, thumbnail, post texts.
+
+[episode]
+title         = "Longest Substring Without Repeating Characters"
+leetcode      = 3
+leetcode_url  = "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+difficulty    = "Medium"
+math_topic    = "running maximums (a staircase under a diagonal)"
+youtube_title = "The sliding window is secretly a staircase | LeetCode the weird way #2"
+hook          = "Everyone memorises left = max(left, last[ch] + 1). Here's the picture that explains it."
+summary       = """
+LeetCode #3, Longest Substring Without Repeating Characters, is the classic sliding window problem,
+and almost everyone memorises one line without really understanding it. In this episode we turn the
+string into a picture: every letter becomes a dot at the position of its previous twin, the running
+maximum of those dots is a staircase, and the answer is the biggest gap between the diagonal and the
+staircase. Then the code falls out, and it turns out to be the sliding window, max included.
+"""
+key_points = [
+  "A window repeats exactly when a twin is trapped inside it",
+  "Plot every letter as a dot (j, prev[j]): all dots sit under the diagonal",
+  "Valid window ⇔ the tallest dot so far is below the start line",
+  "The running maximum is a staircase that never goes down",
+  "Answer = the biggest gap between the diagonal and the staircase",
+  "The famous max in the sliding window is the staircase rule",
+  "Bonus: pigeonhole says the answer is at most 95",
+]
+code_url    = "https://github.com/faroukhasnaoui/leetcode-the-weird-way/tree/main/problems/0003-longest-substring-without-repeating-characters"   # link to the solution on GitHub (optional)
+youtube_url = ""   # paste after uploading, then run: make posts EP=02
+hashtags  = ["leetcode", "slidingwindow", "algorithms", "manim", "interviewprep"]
+tags      = ["longest substring without repeating characters", "leetcode 3", "sliding window",
+             "two pointers", "running maximum", "coding interview", "python", "manim", "math",
+             "algorithms", "pigeonhole principle"]
+
+# Chapter names for YouTube, by scene number (missing ones use the scene file name)
+[chapters]
+0 = "Intro"
+1 = "The problem"
+2 = "The usual way: sliding window"
+3 = "The staircase picture"
+4 = "The staircase solution (and why max)"
+5 = "What the math gave us + what's next"
+
+[thumbnail]
+title    = "LONGEST SUBSTRING"
+subtitle = "is a staircase?!"
+formula  = 'j - \max(\text{prev}[0..j])'   # LaTeX; "" for none
+badge    = "LeetCode #3"
+frame    = "s3_26"     # screenshot: a voice line id (its moment in the video) or seconds, e.g. 95.5
+
+# Vertical 9:16 shorts for TikTok, Reels, YouTube Shorts, Facebook. Each takes the voice
+# lines from..to (inclusive) out of the main video and adds a title, captions and your handle.
+[[shorts]]
+name  = "hook"
+title = "This string is secretly a staircase"
+from  = "s0_01"
+to    = "s0_07"
+
+[[shorts]]
+name  = "the-gap"
+title = "The answer is a gap in a picture"
+from  = "s3_21"
+to    = "s3_28"
+
+[[shorts]]
+name  = "why-max"
+title = "Why the max in the sliding window?"
+from  = "s4_07"
+to    = "s4_14"
+
+[[shorts]]
+name  = "primes"
+title = "Detect repeats with prime numbers"
+from  = "s5_05"
+to    = "s5_09"
