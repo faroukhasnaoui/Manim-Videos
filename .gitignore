@@ -12,13 +12,16 @@ output/
 # cleaned voice lines: rebuilt from record/ with `make voice`
 **/voice/*
 !**/voice/.keep
+# ElevenLabs lines (make tts) and the samples for the voice clone
+voice-ai/
+voice-clone/
 # channel artwork: rebuilt with `make branding`
 branding/*.png
 
 # raw recordings (record/) are tracked on purpose: they can't be regenerated
 
 # reference books: copyrighted, never publish them
-engineering-mathematics/docs/*.pdf
+*.pdf
 
 # OS / editor files
 .DS_Store
