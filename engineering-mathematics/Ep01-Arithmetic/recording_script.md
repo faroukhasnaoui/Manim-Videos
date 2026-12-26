@@ -1,0 +1,179 @@
+# Ep01 Arithmetic · Recording script
+
+**162 lines in total.** One line = one recording, in this order.
+Leave about 0.2 s of silence at the start and end of each take.
+Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
+
+## Scene 0 · Intro  (11 lines)
+
+- [ ] **s0_01** — Arithmetic is the first foundation of mathematics.
+- [ ] **s0_02** — It is the study of numbers, and what we can do with them: add, subtract, multiply, and divide.
+- [ ] **s0_03** — Everything in this series is built on it.
+- [ ] **s0_04** — In algebra, letters stand for numbers, and they follow the same rules.
+- [ ] **s0_05** — In calculus, we still add, multiply, and divide, but with very small pieces.
+- [ ] **s0_06** — And engineers use it every day: to size a beam, to choose a resistor, or to read a measurement.
+- [ ] **s0_07** — If one small calculation is wrong, everything after it is wrong too.
+- [ ] **s0_08** — So we will take our time, and understand why each rule works.
+- [ ] **s0_09** — Here is the map of what we will learn, in seven sections.
+- [ ] **s0_10** — Integers. Factors and primes. Fractions. Decimals. Powers and roots. Standard form. And number systems.
+- [ ] **s0_11** — After each section, we come back here, and add its most important rule. Let's begin with integers.
+
+## Scene 1 · Integers  (58 lines)
+
+- [ ] **s1_01** — Section one. Integers.
+- [ ] **s1_02** — We write every number with only ten digits, from zero to nine.
+- [ ] **s1_03** — But how can ten digits write any number? The answer is position.
+- [ ] **s1_04** — Take three hundred forty-seven. The three stands for three hundreds. The four, for four tens. And the seven, for seven units.
+- [ ] **s1_05** — Same digits, another order, another number. In seven hundred forty-three, the seven is now worth seven hundred. This is called place value.
+- [ ] **s1_06** — Zero, one, two, three, and so on. These are the natural numbers. We can place them on a line, with equal steps.
+- [ ] **s1_07** — Going right, the numbers get bigger. So seven is greater than four, and four is less than seven.
+- [ ] **s1_08** — But what is below zero? Think of a temperature of minus five degrees, or a floor under the ground.
+- [ ] **s1_09** — We extend the line to the left. These are the negative numbers. Together with zero and the positive whole numbers, they are the integers.
+- [ ] **s1_10** — The rule does not change: further right is bigger. So minus two is greater than minus six, even if six looks bigger than two.
+- [ ] **s1_11** — To add, we move right. Two plus three: start at two, move three steps right. Five.
+- [ ] **s1_12** — To subtract, we move left. Two minus six: start at two, move six steps left. Minus four.
+- [ ] **s1_13** — Now, what does it mean to add a negative number?
+- [ ] **s1_14** — Think of money. Adding a debt of three is the same as losing three. So five plus minus three, is five minus three. Two.
+- [ ] **s1_15** — And subtracting a negative number? Taking away a debt of three is like gaining three. So five minus minus three, is five plus three. Eight.
+- [ ] **s1_16** — Let's do one together. Minus three, minus minus five. Minus minus becomes plus. Start at minus three, move five steps right. Two.
+- [ ] **s1_17** — Notice the brackets. We never write two signs side by side. We put brackets around the negative number.
+- [ ] **s1_18** — Multiplication is repeated addition. Three times four is four plus four plus four. Twelve.
+- [ ] **s1_19** — So three times minus four is three debts of four. Minus twelve. Positive times negative gives negative.
+- [ ] **s1_20** — Why does minus times minus give plus?
+- [ ] **s1_21** — Follow this pattern. Three times minus two is minus six. Two times minus two, minus four. One times minus two, minus two. Zero times minus two, zero.
+- [ ] **s1_22** — Each time, the first number goes down by one, and the answer goes up by two.
+- [ ] **s1_23** — Let's continue. Minus one times minus two must be plus two. Minus two times minus two, plus four. The pattern leaves no other choice.
+- [ ] **s1_24** — So here is the rule. Same signs, the answer is positive. Different signs, the answer is negative.
+- [ ] **s1_25** — Division follows the same rule, because it undoes multiplication. Minus twelve divided by minus four is three, because three times minus four is minus twelve. And minus twelve divided by four is minus three.
+- [ ] **s1_26** — One warning. We can never divide by zero. Twelve divided by zero would need a number that, times zero, gives twelve. No number does that.
+- [ ] **s1_27** — We can now add, subtract, multiply, and divide.
+- [ ] **s1_28** — What is two plus three times four? Twenty, or fourteen?
+- [ ] **s1_29** — If everyone chooses their own order, everyone gets a different answer. So we all agree on one order.
+- [ ] **s1_30** — First, brackets. Then, multiplication and division, from left to right. Then, addition and subtraction, from left to right.
+- [ ] **s1_31** — So three times four first. Twelve. Then plus two. Fourteen.
+- [ ] **s1_32** — And if we really want the addition first, we use brackets. Two plus three, in brackets, times four, is twenty.
+- [ ] **s1_33** — A longer one. Twenty minus twelve divided by four, times two. Division and multiplication come first, from the left.
+- [ ] **s1_34** — Twelve divided by four is three. Three times two is six. Twenty minus six is fourteen.
+- [ ] **s1_35** — Be careful here. A common mistake is to do four times two first. But multiplication and division have the same rank, so we go from left to right.
+- [ ] **s1_36** — When brackets are inside brackets, start with the inner ones. And a number written next to a bracket means multiply.
+- [ ] **s1_37** — Five minus four is one. Three times one is three. Seven minus three is four. And two times four is eight.
+- [ ] **s1_38** — A long fraction line also works like brackets. Do the top, do the bottom, then divide. Twenty-four over eight is three.
+- [ ] **s1_39** — We know the order. But are we ever allowed to change it?
+- [ ] **s1_40** — Yes, for some operations. Look at three rows of five. Turn it, and we have five rows of three. The dots are the same, so three times five equals five times three.
+- [ ] **s1_41** — This is the commutative law. The order does not matter, for addition and for multiplication.
+- [ ] **s1_42** — But not for subtraction or division. Seven minus two is five, and two minus seven is minus five.
+- [ ] **s1_43** — Next, the associative law. When we only add, or only multiply, we can group as we like. Seventeen times four times twenty-five looks hard. But four times twenty-five is one hundred. So the answer is one thousand seven hundred.
+- [ ] **s1_44** — Again, this does not work for subtraction. Ten minus, five minus two, is seven. But ten minus five, minus two, is three.
+- [ ] **s1_45** — How can you calculate six times one hundred four in your head?
+- [ ] **s1_46** — Draw a rectangle. Six high, and one hundred four wide. Cut it in two pieces: one hundred, and four.
+- [ ] **s1_47** — Six times one hundred is six hundred. Six times four is twenty-four. Together, six hundred twenty-four.
+- [ ] **s1_48** — This is the distributive law. Multiplying a sum is the same as multiplying each part, and then adding.
+- [ ] **s1_49** — Division can be shared too, but only when the sum is on top. Sixty plus twelve, over six, is ten plus two. When the sum is at the bottom, it does not work.
+- [ ] **s1_50** — Now we can calculate with integers. But how do we know that a result is right?
+- [ ] **s1_51** — We estimate. And to estimate, we round the numbers first.
+- [ ] **s1_52** — Let's round sixty-seven to the nearest ten. It is between sixty and seventy, and closer to seventy. So, seventy.
+- [ ] **s1_53** — Sixty-three is closer to sixty. And sixty-five is exactly in the middle. There, the usual rule is to round up.
+- [ ] **s1_54** — It works the same way for hundreds and thousands. Two thousand seven hundred forty-eight becomes two thousand seven hundred fifty, two thousand seven hundred, or three thousand.
+- [ ] **s1_55** — Now let's use it. A calculator shows that thirty-nine times fifty-two is two hundred eight. Is that right?
+- [ ] **s1_56** — Round both numbers. Forty times fifty is two thousand. So two hundred eight must be wrong. We pressed a wrong key. The correct answer is two thousand twenty-eight, close to our estimate.
+- [ ] **s1_57** — Back to our map. For integers, remember the order: brackets first, then multiply and divide, then add and subtract.
+- [ ] **s1_58** — We saw how to multiply numbers to make a bigger one. But can we go backwards? What is a number made of? To answer that, we need factors and primes.
+
+## Scene 2 · Primes  (40 lines)
+
+- [ ] **s2_01** — Section two. Factors and primes.
+- [ ] **s2_02** — Take twelve dots. We can arrange them in rectangles: one row of twelve, two rows of six, or three rows of four.
+- [ ] **s2_03** — So one, two, three, four, six, and twelve all divide twelve exactly. They are the factors of twelve.
+- [ ] **s2_04** — To find them all, go in pairs. One times twelve, two times six, three times four. The next pair would be four times three, and we already have it. So we stop.
+- [ ] **s2_05** — Now try seven dots. Only one rectangle works: one row of seven.
+- [ ] **s2_06** — A number with exactly two factors, one and itself, is called a prime number.
+- [ ] **s2_07** — Here are the numbers from one to thirty. Let's find the primes. First, remove one. It has only one factor.
+- [ ] **s2_08** — Keep two, and remove its other multiples. Keep three, and do the same. Then five. We can stop here, because seven times seven is already more than thirty.
+- [ ] **s2_09** — The numbers left are prime. Two, three, five, seven, eleven, thirteen, seventeen, nineteen, twenty-three, and twenty-nine.
+- [ ] **s2_10** — What is the number sixty made of?
+- [ ] **s2_11** — Let's split it. Sixty is six times ten. Six is two times three. Ten is two times five.
+- [ ] **s2_12** — Now every branch ends in a prime number, so we stop. Sixty is two times two times three times five.
+- [ ] **s2_13** — What if we start differently? Sixty is also four times fifteen. Four is two times two, and fifteen is three times five. The same primes!
+- [ ] **s2_14** — This always happens. Every whole number above one is built from primes, in only one way. This is the fundamental theorem of arithmetic.
+- [ ] **s2_15** — For big numbers, here is a method that always works. Divide by the smallest prime, as many times as you can. Then go to the next prime.
+- [ ] **s2_16** — Take three hundred sixty. Divide by two: one hundred eighty. By two: ninety. By two again: forty-five.
+- [ ] **s2_17** — Forty-five is odd, so we go to three: fifteen. Three again: five. And five divided by five is one. We are finished.
+- [ ] **s2_18** — So three hundred sixty is two times two times two, times three times three, times five. We write it shorter with powers. The small number says how many times. We will study them in section five.
+- [ ] **s2_19** — We saw that every number has only one list of primes. And this explains something strange.
+- [ ] **s2_20** — Why is one not a prime number?
+- [ ] **s2_21** — Suppose it was prime. Then six is two times three. But also one times two times three. And one times one times two times three. It never ends.
+- [ ] **s2_22** — Then a number would have many lists of primes, not one. So we say that one is not prime. Now six has only one answer: two times three.
+- [ ] **s2_23** — Now that we can open a number, and see its primes, we can compare two numbers.
+- [ ] **s2_24** — You have two cables, forty-eight metres and sixty metres long. You want to cut both into equal pieces, with nothing left over. What is the longest piece you can make?
+- [ ] **s2_25** — The length must divide forty-eight, and also sixty. So we need the biggest factor that they share: the highest common factor, or H C F.
+- [ ] **s2_26** — Open both numbers. Forty-eight is two times two times two times two times three. Sixty is two times two times three times five.
+- [ ] **s2_27** — Put the primes in two circles. The ones they share go in the middle: two, two, and three.
+- [ ] **s2_28** — Multiply the middle. Two times two times three is twelve.
+- [ ] **s2_29** — So each piece is twelve metres. We get four pieces from the first cable, and five from the second. Nothing is left over.
+- [ ] **s2_30** — Two lights blink together now. One blinks every forty-eight seconds, the other every sixty seconds. When will they blink together again?
+- [ ] **s2_31** — We need a time that is a multiple of forty-eight, and also of sixty. The smallest one is the lowest common multiple, or L C M.
+- [ ] **s2_32** — Put the primes of both numbers in two circles again, with the shared ones in the middle. This time, multiply everything you see.
+- [ ] **s2_33** — Two times two on the left. Two times two times three in the middle. And five on the right. Two hundred forty.
+- [ ] **s2_34** — So they blink together again after two hundred forty seconds. That is four minutes.
+- [ ] **s2_35** — But why do we count the middle only once? Because the result needs four twos for forty-eight. Those four already include the two twos that sixty needs.
+- [ ] **s2_36** — Here is a useful check. The H C F times the L C M equals the product of the two numbers. Twelve times two hundred forty is two thousand eight hundred eighty. And forty-eight times sixty is the same.
+- [ ] **s2_37** — A common mistake is to mix them. The H C F divides both numbers, so it is never bigger than the smaller one. The L C M is a multiple of both, so it is never smaller than the bigger one.
+- [ ] **s2_38** — And sometimes, two numbers share no prime at all, like eight and fifteen. Then the H C F is one, and the L C M is simply the product: one hundred twenty.
+- [ ] **s2_39** — Back to our map. Remember: every number is built from primes, in only one way. The shared primes give the H C F, and all of them give the L C M.
+- [ ] **s2_40** — We saw that twelve divided by four is three. But what is three divided by four? No integer works. To answer that, we need fractions.
+
+## Scene 3 · Fractions  (53 lines)
+
+- [ ] **s3_01** — Section three. Fractions, ratios, and percentages.
+- [ ] **s3_02** — Three divided by four. Imagine three bars of chocolate, shared by four people.
+- [ ] **s3_03** — Cut each bar into four equal parts. Each person takes one part from each bar. So each person gets three quarters of a bar.
+- [ ] **s3_04** — Three divided by four is the fraction three over four. A fraction is simply a division.
+- [ ] **s3_05** — The number at the bottom is the denominator. It says how many equal parts make one whole. The number at the top is the numerator. It says how many parts we take.
+- [ ] **s3_06** — Every number that we can write as a fraction of two integers is called a rational number. Integers too, because seven is seven over one.
+- [ ] **s3_07** — If the top is smaller than the bottom, the fraction is proper: it is less than one. If the top is bigger, the fraction is improper: it is more than one.
+- [ ] **s3_08** — Seven quarters is four quarters, plus three quarters. That is one whole, and three quarters. We call this a mixed number.
+- [ ] **s3_09** — To go back, multiply the whole number by the denominator, and add the numerator. One times four, plus three, is seven. Seven quarters.
+- [ ] **s3_10** — In a negative fraction, the minus sign can be in front, at the top, or at the bottom. The value is the same.
+- [ ] **s3_11** — But can two different fractions be the same number?
+- [ ] **s3_12** — Look at this bar. Two thirds are coloured. Now cut each third in two: four sixths. Cut each part again: eight twelfths. The coloured part never changed.
+- [ ] **s3_13** — When we multiply the top and the bottom by the same number, we multiply by one. So the value stays the same. These are equivalent fractions.
+- [ ] **s3_14** — We can also go the other way: divide the top and the bottom by the same number, to make the fraction simpler. Take eighty-four over one hundred twenty.
+- [ ] **s3_15** — What is the biggest number that divides both? In section two, we learned to find it: the highest common factor. Here, it is twelve.
+- [ ] **s3_16** — Eighty-four divided by twelve is seven. One hundred twenty divided by twelve is ten. So, seven tenths. It cannot be simpler. We call this lowest terms.
+- [ ] **s3_17** — Now, multiplication. In mathematics, the word of means multiply. Half of a half is a quarter.
+- [ ] **s3_18** — What is two thirds of four fifths? Draw one whole. Cut it into five columns, and colour four.
+- [ ] **s3_19** — Now cut it into three rows, and keep two of them. We have fifteen small pieces, and eight are in both.
+- [ ] **s3_20** — So the answer is eight fifteenths. The rule is simple: multiply the tops, and multiply the bottoms.
+- [ ] **s3_21** — And simplify before you multiply: the numbers stay small. Four ninths times three eighths. Four and eight are both divisible by four. Three and nine, by three. We get one sixth.
+- [ ] **s3_22** — Multiplying was easy. For division, there is a famous rule: flip the second fraction, and multiply.
+- [ ] **s3_23** — Why do we flip a fraction when we divide by it?
+- [ ] **s3_24** — Dividing asks: how many times does it fit? How many quarters fit in three? Each whole has four quarters. So, three times four: twelve.
+- [ ] **s3_25** — So dividing by one quarter is the same as multiplying by four.
+- [ ] **s3_26** — Now, how many pieces of three quarters fit in three? These pieces are three times bigger, so three times fewer fit. Twelve divided by three: four.
+- [ ] **s3_27** — We multiplied by four, and divided by three. That is the same as multiplying by four thirds. The fraction is flipped. That is why the rule works.
+- [ ] **s3_28** — The flipped fraction is called the reciprocal. The reciprocal of three quarters is four thirds. The reciprocal of five is one fifth.
+- [ ] **s3_29** — An example. Two fifths divided by three sevenths. Keep the first, flip the second, and multiply. Fourteen fifteenths.
+- [ ] **s3_30** — Now, addition and subtraction. They look easy, but it is also easy to make a mistake here.
+- [ ] **s3_31** — Is one half plus one third equal to two fifths?
+- [ ] **s3_32** — Let's check. Two fifths is less than one half. But we started with one half, and added something. So it cannot be right.
+- [ ] **s3_33** — The problem is the size of the pieces. A half and a third are different pieces, so we cannot count them together.
+- [ ] **s3_34** — So cut both into sixths. One half is three sixths. One third is two sixths. Now the pieces are equal, and we can count them: five sixths.
+- [ ] **s3_35** — The best common denominator is the lowest common multiple of the two denominators. We learned to find it in section two.
+- [ ] **s3_36** — Five twelfths minus three eighths. The L C M of twelve and eight is twenty-four. Ten over twenty-four, minus nine over twenty-four, is one over twenty-four.
+- [ ] **s3_37** — With mixed numbers, first change them to improper fractions. One and a half, plus two thirds, is three halves plus two thirds. Nine sixths plus four sixths: thirteen sixths. Two, and one sixth.
+- [ ] **s3_38** — A fraction compares a part with the whole. But how do we compare the parts with each other? We use a ratio.
+- [ ] **s3_39** — For example, we can mix concrete with one part of cement, two parts of sand, and three parts of gravel. We write one to two to three.
+- [ ] **s3_40** — How much do we need for thirty kilograms? One plus two plus three is six parts. Thirty divided by six is five kilograms for each part.
+- [ ] **s3_41** — So, five kilograms of cement, ten of sand, and fifteen of gravel. Together, thirty.
+- [ ] **s3_42** — We can also start from fractions. A mixture is one half A, three tenths B, and one fifth C. Write them with the same denominator: five tenths, three tenths, and two tenths. The ratio is five to three to two.
+- [ ] **s3_43** — There is one denominator that people use everywhere: one hundred.
+- [ ] **s3_44** — What does percent mean? It means out of one hundred. Here are one hundred squares. Colour twenty-five. That is twenty-five percent. And it is also one quarter.
+- [ ] **s3_45** — To change a fraction to a percentage, multiply it by one hundred. Three fifths times one hundred is three hundred over five. Sixty percent.
+- [ ] **s3_46** — And to find a percentage of a number, multiply. Fifteen percent of eighty is fifteen over one hundred, times eighty. Twelve.
+- [ ] **s3_47** — Engineers use this every day. This resistor is two hundred ohms, with a tolerance of five percent. Five percent of two hundred is ten. So its real value is between one hundred ninety and two hundred ten ohms.
+- [ ] **s3_48** — A price goes up by twenty percent, and then down by twenty percent. Do we get the same price back?
+- [ ] **s3_49** — Start with one hundred. Twenty percent of one hundred is twenty. So it goes up to one hundred twenty.
+- [ ] **s3_50** — Now, twenty percent down. But this time, it is twenty percent of one hundred twenty. That is twenty-four. So we get ninety-six, not one hundred.
+- [ ] **s3_51** — The percentage is the same, but the whole has changed. So always ask: percent of what?
+- [ ] **s3_52** — Back to our map. For fractions, remember: to divide, flip the second fraction and multiply. And before you add, make the pieces equal.
+- [ ] **s3_53** — We can now calculate with fractions. But which one is bigger, five eighths or seven elevenths? It is hard to see. To answer that quickly, we need decimals.

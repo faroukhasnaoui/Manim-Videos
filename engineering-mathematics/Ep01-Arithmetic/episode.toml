@@ -1,0 +1,103 @@
+# Titles, shorts, thumbnail and post texts for this episode
+
+[episode]
+title         = "Arithmetic"
+chapter       = "Algebra Foundations"
+section       = "Lesson 1"
+book_refs     = ["Stroud & Booth, Engineering Mathematics, 7th ed., Programme F.1"]
+prerequisites = []
+youtube_title = "Arithmetic, fully explained | Engineering Mathematics #1"
+hook          = "All of arithmetic on one map, with the reason behind every rule."
+summary       = """
+Arithmetic is the first foundation of mathematics. This lesson explains it step by step, with pictures: integers,
+factors and primes, fractions, decimals, powers and roots, standard form, and number systems.
+"""
+key_points = [
+  "Integers: the number line, the sign rules, the order of operations and the basic laws",
+  "Factors and primes: prime factorization, HCF and LCM",
+  "Fractions, ratios and percentages",
+]
+code_url      = ""
+youtube_url   = ""
+hashtags      = ["arithmetic", "learnmath"]
+tags          = ["arithmetic", "engineering mathematics", "order of operations", "negative numbers", "math from zero"]
+
+[chapters]
+0 = "Why we need arithmetic"
+1 = "Integers"
+2 = "Factors and primes"
+3 = "Fractions, ratios and percentages"
+
+[thumbnail]
+title    = "ARITHMETIC"
+subtitle = "Every rule, and why it works"
+formula  = '(-1) \times (-2) = +2'
+badge    = "Lesson 1"
+frame    = "s1_46"
+
+# one short per topic: starts at the question, ends on the result
+[[shorts]]
+name  = "minus-times-minus"
+title = "Why minus times minus is plus"
+from  = "s1_20"
+to    = "s1_24"
+
+[[shorts]]
+name  = "order-of-operations"
+title = "2 + 3 × 4 = ?"
+from  = "s1_28"
+to    = "s1_32"
+
+[[shorts]]
+name  = "distributive-law"
+title = "6 × 104 in your head"
+from  = "s1_45"
+to    = "s1_48"
+
+[[shorts]]
+name  = "prime-factors"
+title = "What is a number made of?"
+from  = "s2_10"
+to    = "s2_14"
+
+[[shorts]]
+name  = "one-is-not-prime"
+title = "Why 1 is not a prime number"
+from  = "s2_20"
+to    = "s2_22"
+
+[[shorts]]
+name  = "hcf"
+title = "HCF in one picture"
+from  = "s2_24"
+to    = "s2_29"
+
+[[shorts]]
+name  = "lcm"
+title = "LCM in one picture"
+from  = "s2_30"
+to    = "s2_34"
+
+[[shorts]]
+name  = "flip-the-fraction"
+title = "Why we flip when we divide"
+from  = "s3_23"
+to    = "s3_27"
+
+[[shorts]]
+name  = "common-denominator"
+title = "Why 1/2 + 1/3 is not 2/5"
+from  = "s3_31"
+to    = "s3_34"
+
+[[shorts]]
+name  = "percent"
+title = "What percent really means"
+from  = "s3_44"
+to    = "s3_46"
+
+[[shorts]]
+name  = "percent-trap"
+title = "+20% then −20% is not 0"
+from  = "s3_48"
+to    = "s3_51"
