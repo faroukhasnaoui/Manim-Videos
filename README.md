@@ -1,12 +1,13 @@
 # Manim-Videos
 
-LeetCode problems solved the weird (math) way. Every episode lives in its own folder; one
-`Makefile` runs the whole workflow, from phone recordings to the finished video.
+Math videos for engineers and software developers, made with Manim and a recorded voice. Every
+series has its own folder, and every episode has a folder inside it; one `Makefile` runs the whole
+workflow, from phone recordings to the finished video.
 
 ```
 Manim-Videos/
 ├── Makefile                 # all commands: run `make` to see them
-├── channel.toml             # your name, handle, links, hashtags (used by every episode)
+├── channel.toml             # your name, handle, links, default series (used by every series)
 ├── requirements.txt
 ├── common/                  # shared by every episode
 │   ├── style.py             #   channel colours + helpers (array_boxes, section_header)
@@ -22,26 +23,43 @@ Manim-Videos/
 │   ├── roomtone.py          # optional quiet bed under the video (off by default)
 │   └── branding.py          # renders the channel artwork
 ├── branding/                # generated artwork (make branding)
-├── docs/                    # research for upcoming episodes
-└── Ep01-Two-Sum/
-    ├── episode.toml         # titles, chapters, thumbnail text, which parts become shorts
-    ├── scenes/              # scene0_hook.py ... scene5_outro.py   (you write these)
-    ├── record/              # raw phone recordings: 2026_12_02_15_32_08.mp3 ...
-    ├── voice/               # generated: s0_01.wav, s0_02.wav ...   (don't edit)
-    ├── recording_script.md  # generated: every line to record, in order, with [x] = done
-    ├── media/               # generated: manim renders + caches (make clean deletes it)
-    └── output/              # everything to publish (see output/PUBLISH.md)
-        ├── video/           #   YouTube video + .srt subtitles
-        ├── shorts/          #   1080x1920 shorts with captions, title and handle
-        ├── thumbnails/      #   1280x720, 1080x1920, 1080x1080, 1080x1350
-        └── posts/           #   youtube.md tiktok.md instagram.md facebook.md linkedin.md x.md
+├── docs/                    # notes shared by all series
+├── leetcode-the-weird-way/  # SERIES=leetcode (the default)
+│   ├── series.toml          # series name, alias, hashtags, title pattern, post texts
+│   ├── docs/                # research for upcoming episodes
+│   └── Ep01-Two-Sum/
+│       ├── episode.toml         # titles, chapters, thumbnail text, which parts become shorts
+│       ├── scenes/              # scene0_hook.py ... scene5_outro.py   (you write these)
+│       ├── record/              # raw phone recordings: 2026_12_02_15_32_08.mp3 ...
+│       ├── voice/               # generated: s0_01.wav, s0_02.wav ...   (don't edit)
+│       ├── recording_script.md  # generated: every line to record, in order, with [x] = done
+│       ├── media/               # generated: manim renders + caches (make clean deletes it)
+│       └── output/              # everything to publish (see output/PUBLISH.md)
+│           ├── video/           #   YouTube video + .srt subtitles
+│           ├── shorts/          #   1080x1920 shorts with captions, title and handle
+│           ├── thumbnails/      #   1280x720, 1080x1920, 1080x1080, 1080x1350
+│           └── posts/           #   youtube.md tiktok.md instagram.md facebook.md linkedin.md x.md
+└── engineering-mathematics/ # SERIES=engmath
+    ├── series.toml
+    └── GUIDE.md             # audience, notation, teaching style, book references
 ```
+
+## Series
+
+```bash
+make list                              # every series and its episodes
+make preview SERIES=engmath EP=01      # an episode of a given series
+make video EP=04                       # no SERIES: default_series from channel.toml (leetcode)
+```
+
+`SERIES` is the folder name or the `alias` in its `series.toml`. Episode numbers restart in each
+series. To add a series, create a top-level folder with a `series.toml` (copy an existing one).
 
 ## The usual workflow
 
 ```bash
 make script EP=01      # 1. recording_script.md tells you what to say, in order
-                       # 2. record on the phone, copy the files into Ep01-Two-Sum/record/
+                       # 2. record on the phone, copy the files into the episode's record/ folder
 make plan EP=01        # 3. check which file goes to which line (changes nothing)
 make video EP=01       # 4. everything: video, subtitles, shorts, thumbnails, posts
 ```
@@ -98,7 +116,8 @@ are cleaned automatically (only new or changed files; cleaned files are reused).
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `EP` | newest episode | `1`, `01`, `ep01` or the folder name |
+| `SERIES` | `default_series` in `channel.toml` | series folder name or alias (`leetcode`, `engmath`) |
+| `EP` | newest episode of the series | `1`, `01`, `ep01` or the folder name |
 | `S` | all | scene number, class name, or a list `0,2,5` |
 | `Q` | `l` (video: `h`) | `l` 480p15 · `m` 720p30 · `h` 1080p60 · `p` 1440p60 · `k` 4K |
 | `SPEED` | `1.2` | voice speed-up, pitch unchanged (`1` = original). Changing it re-cleans everything |
@@ -113,7 +132,8 @@ are cleaned automatically (only new or changed files; cleaned files are reused).
 ## New episode
 
 ```bash
-make new N=02 NAME=Valid-Parentheses   # creates Ep02-Valid-Parentheses/ with a starter scene
+make new SERIES=engmath N=01 NAME=First-Order-ODEs
+# creates engineering-mathematics/Ep01-First-Order-ODEs/ with a starter scene
 ```
 
 Scenes start like this (style and voice come from `common/`; `make` sets the paths):
@@ -136,7 +156,7 @@ Name scene files `sceneN_something.py`; the number sets the order. Line ids are 
 
 ## What is in git
 
-Scenes, `episode.toml`, tools, the raw recordings in `record/` (they can't be recreated) and
+Scenes, `episode.toml`, `series.toml`, tools, the raw recordings in `record/` (they can't be recreated) and
 `recording_script.md` (generated, but handy to read on GitHub while recording). Everything else
 that is generated is ignored. After a fresh clone, rebuild it with:
 
@@ -154,4 +174,4 @@ pip install -r requirements.txt
 make check
 ```
 
-Running manim by hand also works: `cd Ep01-Two-Sum && PYTHONPATH=../common manim -pql scenes/scene0_hook.py Hook`.
+Running manim by hand also works: `cd leetcode-the-weird-way/Ep01-Two-Sum && PYTHONPATH=../../common manim -pql scenes/scene0_hook.py Hook`.
