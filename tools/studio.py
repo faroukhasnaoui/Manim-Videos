@@ -12,11 +12,15 @@ Commands
     plan    [EP]              show which recording becomes which voice line (changes nothing)
     voice   [EP]              clean new/changed recordings -> <episode>/voice/sX_YY.wav
     status  [EP]              recorded / missing lines and their lengths
+    tts     [EP]              generate lines with ElevenLabs -> <episode>/voice-ai/ (costs credits)
     scene   [EP] -s S         render one or more scenes (S = number, class name, or 0,2,5)
     render  [EP]              render every scene and join them into one video
     publish [EP]              main video + captions, shorts, thumbnails, posts (--only ...)
     check                     check that ffmpeg, manim, LaTeX, ... are installed
-    clean   [EP]              delete rendered media of an episode (keeps voice + output)
+    clean   [EP]              delete rendered media of an episode (keeps voice, voice-ai, output)
+
+--voice me|ai|mix chooses the voice of a video: recordings, ElevenLabs, or recordings where they
+exist and ElevenLabs for the rest. Without it: `default` in the [voice] block of series.toml.
 
 EP can be 1, 01, ep01 or the folder name; without it the newest episode of the series is used.
 --series takes the folder name or alias of a series (a top-level folder with a series.toml);
@@ -150,6 +154,7 @@ class Episode:
         self.scenes_dir = self.path / "scenes"
         self.record_dir = self.path / "record"
         self.voice_dir = self.path / "voice"
+        self.ai_dir = self.path / "voice-ai"
         self.media_dir = self.path / "media"
         self.output_dir = self.path / "output"
         self.manifest_path = self.voice_dir / ".manifest.json"
@@ -229,6 +234,80 @@ def pick_episode(args):
     ep = resolve_episode(args.ep, args.series)
     print(f"[{ep.series.name}] {ep.name}", flush=True)
     return ep
+
+
+# ======================================================================= voice source
+VOICE_NAMES = {"me": "recordings", "ai": "ElevenLabs", "mix": "recordings + ElevenLabs"}
+
+
+def voice_mode(ep, wanted=None):
+    """me, ai or mix: from the command line, else from the series, else me."""
+    mode = str(wanted or ep.series.config.get("voice", {}).get("default") or "me").strip().lower()
+    if mode not in VOICE_NAMES:
+        die(f'unknown voice "{mode}" (use VOICE=me, VOICE=ai or VOICE=mix)')
+    return mode
+
+
+def ai_manifest(ep):
+    path = ep.ai_dir / ".manifest.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except ValueError:         # treating it as empty would pay for every line again
+        die(f"{path.relative_to(ROOT)} is damaged. Repair it, or delete it to start over.")
+
+
+class VoiceSource:
+    """Which audio file each voice line uses, and the folder manim reads them from."""
+    def __init__(self, ep, wanted=None):
+        self.ep, self.mode = ep, voice_mode(ep, wanted)
+        self.dir = {"me": ep.voice_dir, "ai": ep.ai_dir}.get(self.mode, ep.media_dir / "voice-mix")
+        folders = {"me": [ep.voice_dir], "ai": [ep.ai_dir]}.get(self.mode, [ep.voice_dir, ep.ai_dir])
+        made = {} if self.mode == "me" else ai_manifest(ep)
+        self.files, self.changed = {}, set()       # changed: AI audio of an older text
+        for fid, text, _ in ep.voice_lines():
+            wav = next((d / f"{fid}.wav" for d in folders if (d / f"{fid}.wav").exists()), None)
+            if wav is None:
+                continue
+            self.files[fid] = wav
+            entry = made.get(fid, {})
+            if wav.parent == ep.ai_dir and (entry.get("text") != text or not entry.get("wav")):
+                self.changed.add(fid)
+
+    def prepare(self):
+        """Create the folder of links that VOICE=mix uses."""
+        if self.mode == "mix":
+            if self.dir.exists():
+                shutil.rmtree(self.dir)
+            self.dir.mkdir(parents=True)
+            for fid, wav in self.files.items():
+                (self.dir / f"{fid}.wav").symlink_to(wav.resolve())
+        return self
+
+    def key(self, scenes):
+        """Identifies the audio of these scenes, whatever the dates of the files."""
+        if self.mode == "me":
+            return "me"        # dates are enough here, as before
+        used = []
+        for fid in (fid for _, _, _, lines in scenes for fid, _ in lines):
+            if fid in self.files:
+                st = self.files[fid].stat()
+                used.append([fid, self.files[fid].parent.name, st.st_size, st.st_mtime_ns])
+        return f"{self.mode}:{hashlib.sha1(json.dumps(used).encode()).hexdigest()[:16]}"
+
+
+# A hidden .voice file next to each video and scene clip says which voice it was made with.
+def voice_stamp(video):
+    return video.with_name(f".{video.stem.lstrip('.')}.voice")
+
+
+def made_with(video):
+    """The voice key of a video. Videos older than VOICE= have no stamp: they use recordings."""
+    try:
+        return voice_stamp(video).read_text().strip()
+    except FileNotFoundError:
+        return "me"
 
 
 # ======================================================================= matching
@@ -495,6 +574,8 @@ def clean_settings(args):
 
 def cmd_voice(args, ep=None):
     ep = ep or pick_episode(args)
+    if args.auto and voice_mode(ep, args.voice) == "ai":
+        return                 # started by another command that doesn't use the recordings
     mapping, warnings, lines = match(ep)
     ep.voice_dir.mkdir(exist_ok=True)
     settings, settings_hash = clean_settings(args)
@@ -559,6 +640,8 @@ def cmd_voice(args, ep=None):
 
 def cmd_status(args):
     ep = pick_episode(args)
+    if voice_mode(ep, args.voice) != "me":
+        return status_ai(ep, args.voice)
     mapping, warnings, _ = match(ep)
     manifest = ep.manifest()
     done = missing = 0
@@ -587,6 +670,157 @@ def cmd_status(args):
         print(f"  ! {w}")
 
 
+def status_ai(ep, wanted):
+    """make status with VOICE=ai or VOICE=mix"""
+    src = VoiceSource(ep, wanted)
+    print(f"Voice: {src.mode} ({VOICE_NAMES[src.mode]})")
+    total, count = 0.0, 0
+    for num, f, classes, lines in ep.scenes():
+        print(f"\nScene {num} · {f.name} ({', '.join(classes)})")
+        scene_s = 0.0
+        for fid, text in lines:
+            count += 1
+            wav = src.files.get(fid)
+            if wav is None:
+                print(f"  --  {fid:<7}   missing  {text[:50]}")
+                continue
+            d = probe_duration(wav)
+            scene_s += d
+            note = "  (text changed, run make tts)" if fid in src.changed else ""
+            print(f"  OK  {fid:<7} {d:5.1f} s  {'me' if wav.parent == ep.voice_dir else 'ai':<3} "
+                  f"{text[:40]}{note}")
+        total += scene_s
+        print(f"  scene voice length: {fmt_s(scene_s)}")
+    print(f"\n{len(src.files) - len(src.changed)}/{count} lines ready, {fmt_s(total)} of voice in total."
+          + (f" {len(src.changed)} line(s) have a changed text." if src.changed else ""))
+
+
+# ---------------------------------------------------------------- ElevenLabs
+def short_list(ids, n=12):
+    return ", ".join(ids[:n]) + (f" ... ({len(ids)} in total)" if len(ids) > n else "")
+
+
+def confirm(question, args, why):
+    """Ask yes or no. --yes (YES=1) answers yes; without a terminal it stops."""
+    if args.yes:
+        return
+    if not sys.stdin.isatty():
+        die(f"{why} needs your confirmation. Run it in a terminal, or add YES=1.")
+    try:
+        answer = input(f"{question} [y/N] ")
+    except (EOFError, KeyboardInterrupt):
+        answer = ""
+    if answer.strip().lower() not in ("y", "yes"):
+        sys.exit("Stopped, nothing was changed.")
+
+
+def cmd_tts(args):
+    """The only command that calls ElevenLabs."""
+    import elevenlabs as el
+    ep = pick_episode(args)
+    lines = ep.voice_lines()
+    ids = [fid for fid, _, _ in lines]
+    texts = {fid: t for fid, t, _ in lines}
+    chosen = {fid for _, _, _, ls in select_scenes(ep, args.scenes) for fid, _ in ls}
+    if args.lines:
+        wanted = {x.strip().lower() for x in args.lines.split(",") if x.strip()}
+        unknown = sorted(wanted - set(ids), key=natural_key)
+        if unknown:
+            die(f"there is no line {', '.join(unknown)} in the scenes")
+        chosen &= wanted
+    if not chosen:
+        die("no line selected (S= and LINES= don't overlap)")
+    try:
+        s = el.settings(ep.series.config.get("voice", {}))
+    except el.TTSError as e:
+        die(str(e))
+    manifest = ai_manifest(ep)
+    wav = lambda fid: ep.ai_dir / f"{fid}.wav"
+    mp3 = lambda fid: ep.ai_dir / "original" / f"{fid}.mp3"
+    hashes = {fid: el.line_hash(texts[fid], s) for fid in ids}
+
+    buy, convert = [], []      # convert: already paid for, only the wav is missing
+    for fid in ids:
+        if fid not in chosen:
+            continue
+        entry = manifest.get(fid, {})
+        if args.force or entry.get("hash") != hashes[fid]:
+            buy.append(fid)
+        elif not entry.get("wav") or not wav(fid).exists():
+            (convert if mp3(fid).exists() else buy).append(fid)
+    empty = [fid for fid in buy if not texts[fid]]
+    if empty:
+        die(f"no text to read in {short_list(empty)}")
+
+    chars = lambda fids: sum(len(texts[f]) for f in fids)
+    print(f"Voice {s['voice_id']}, {s['model']}, stability {s['stability']:g}, "
+          f"similarity {s['similarity']:g}, speed {s['speed']:g}")
+    if args.dry:
+        for fid in buy:
+            print(f"  {fid:<7} {len(texts[fid]):>4} characters  {texts[fid][:60]}")
+    print(f"{len(chosen)} line(s) selected, {len(chosen) - len(buy) - len(convert)} already done.")
+    if convert:
+        print(f"{len(convert)} line(s) only need the wav again (free): {short_list(convert)}")
+    print(f"To generate: {len(buy)} line(s), {chars(buy)} characters.")
+    if args.dry:
+        print("DRY=1: nothing was sent.")
+        return
+
+    made, error = [], None
+    try:
+        if buy:
+            key = el.load_key()
+            if not key:
+                raise el.TTSError(f"no API key. Put {el.KEY_NAME}=... in .env (see .env.example)")
+            confirm(f"Send {len(buy)} line(s), {chars(buy)} characters, to ElevenLabs?", args,
+                    "Spending ElevenLabs credits")
+
+        def save(fid, **entry):
+            manifest[fid] = {**manifest.get(fid, {}), **entry}
+            el.write_atomic(ep.ai_dir / ".manifest.json",
+                            json.dumps(manifest, indent=1, sort_keys=True, ensure_ascii=False).encode())
+
+        for fid in convert:
+            el.make_wav(mp3(fid), wav(fid))
+            save(fid, wav=True)
+        fmt = el.FORMATS[0]
+        for n, fid in enumerate(buy, 1):
+            print(f"  [{n}/{len(buy)}] {fid:<7} {texts[fid][:60]}", flush=True)
+            i = ids.index(fid)
+            around = {"previous": texts[ids[i - 1]] if i else "",
+                      "following": texts[ids[i + 1]] if i + 1 < len(ids) else ""}
+            try:
+                audio = el.request_speech(texts[fid], s, key, fmt, **around)
+            except el.FormatRefused:
+                fmt = el.FORMATS[1]
+                print(f"  ! your plan refuses {el.FORMATS[0]}, using {fmt} from here on")
+                audio = el.request_speech(texts[fid], s, key, fmt, **around)
+            # the paid MP3 is saved first; if converting fails, the next run only converts
+            el.save_mp3(mp3(fid), audio)
+            made.append(fid)
+            save(fid, hash=hashes[fid], text=texts[fid], voice_id=s["voice_id"], model=s["model"],
+                 settings={k: s[k] for k in ("stability", "similarity", "speed")},
+                 format=fmt, wav=False)
+            el.make_wav(mp3(fid), wav(fid))
+            save(fid, wav=True)
+    except el.TTSError as e:
+        error = str(e)
+    except KeyboardInterrupt:
+        error = "stopped by you. The finished lines are saved."
+
+    src = VoiceSource(ep, "ai")
+    missing = [fid for fid in ids if fid not in src.files]
+    changed = [fid for fid in ids if fid in src.changed]
+    print(f"\nGenerated: {len(made)} line(s), {chars(made)} characters.")
+    print(f"Still missing in {ep.name}: "
+          + (f"{len(missing)} line(s), {chars(missing)} characters: {short_list(missing)}"
+             if missing else "none"))
+    if changed:
+        print(f"Changed text, to generate again: {short_list(changed)}")
+    if error:
+        die(error)
+
+
 # ---------------------------------------------------------------- rendering
 def select_scenes(ep, selector):
     scenes = ep.scenes()
@@ -604,29 +838,46 @@ def select_scenes(ep, selector):
     return picked
 
 
-def render(ep, scenes, quality, fallback, open_player=False):
+def render(ep, scenes, quality, fallback, src, open_player=False):
     env = dict(os.environ)
     env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(COMMON), env.get("PYTHONPATH")]))
-    env["VOICE_DIR"] = str(ep.voice_dir)
+    env["VOICE_DIR"] = str(src.dir)
     env["VOICE_FALLBACK"] = fallback
+    old = [fid for _, _, _, lines in scenes for fid, _ in lines if fid in src.changed]
+    if old:
+        print(f"  ! AI audio of an older text (run make tts): {short_list(old)}")
     clips = []
-    for num, f, classes, _ in scenes:
+    for scene in scenes:
+        num, f, classes, _ = scene
         for cls in classes:
             print(f"\n=== Scene {num}: {cls} ({f.name}) · {QUALITY[quality]} ===", flush=True)
             cmd = ["manim", "render", f"-q{quality}", "--media_dir", str(ep.media_dir),
                    str(f.relative_to(ep.path)), cls]
             if open_player:
                 cmd.insert(2, "-p")
+            clip = ep.media_dir / "videos" / f.stem / QUALITY[quality] / f"{cls}.mp4"
+            clip.parent.mkdir(parents=True, exist_ok=True)
+            voice_stamp(clip).write_text("unfinished")
             if subprocess.run(cmd, cwd=ep.path, env=env).returncode != 0:
                 die(f"rendering {cls} failed (see above)")
-            clip = ep.media_dir / "videos" / f.stem / QUALITY[quality] / f"{cls}.mp4"
             if not clip.exists():
                 die(f"expected output not found: {clip}")
+            voice_stamp(clip).write_text(src.key([scene]))
             clips.append(clip)
     return clips
 
 
-def require_voice(ep, scenes):
+def require_voice(ep, scenes, src):
+    if src.mode != "me":
+        ids = [fid for _, _, _, lines in scenes for fid, _ in lines]
+        need = [fid for fid in ids if fid not in src.files]
+        old = [fid for fid in ids if fid in src.changed]
+        if need or old:
+            why = [f"{len(need)} line(s) have no audio yet: {short_list(need)}"] if need else []
+            why += [f"{len(old)} line(s) have a new text: {short_list(old)}"] if old else []
+            die("\n".join(why) + f"\nGenerate them with: make tts {ep.make_args}"
+                + ("   (or record them)" if src.mode == "mix" else "   (or use VOICE=me)"))
+        return
     need = [fid for _, _, _, lines in scenes for fid, _ in lines
             if not (ep.voice_dir / f"{fid}.wav").exists()]
     if need:
@@ -640,9 +891,10 @@ def cmd_scene(args):
     if not args.scenes:
         die("which scene? e.g.  make scene S=0   (numbers, class names, or 0,2,5)")
     scenes = select_scenes(ep, args.scenes)
+    src = VoiceSource(ep, args.voice).prepare()
     if args.fallback == "error":
-        require_voice(ep, scenes)
-    clips = render(ep, scenes, args.quality, args.fallback, open_player=args.open)
+        require_voice(ep, scenes, src)
+    clips = render(ep, scenes, args.quality, args.fallback, src, open_player=args.open)
     print("\nDone:")
     for c in clips:
         print(f"  {c.relative_to(ROOT)}  ({fmt_s(probe_duration(c))})")
@@ -652,41 +904,52 @@ def main_video_path(ep, quality, final):
     return ep.output_dir / "video" / f"{ep.name}_{QUALITY[quality]}{'' if final else '_preview'}.mp4"
 
 
-def up_to_date(target, ep):
+def up_to_date(target, ep, voice_dir=None):
     """True if target is newer than every scene, shared module and voice file."""
     if not target.exists():
         return False
-    sources = [*ep.scenes_dir.glob("*.py"), *ep.voice_dir.glob("*.wav"),
+    sources = [*ep.scenes_dir.glob("*.py"), *(voice_dir or ep.voice_dir).glob("*.wav"),
                *(p for p in COMMON.glob("*.py") if p.name != "publish_scenes.py")]
     return all(p.stat().st_mtime <= target.stat().st_mtime for p in sources)
 
 
-def build_main(ep, scenes, quality, fallback, partial=False, reuse=False):
+def build_main(ep, scenes, quality, fallback, args, partial=False, reuse=False):
     """Render the scenes, join them, add room tone. Returns (video path, scene clips).
 
     The joined scenes are kept as a hidden raw file next to the video, so changing only
     the room tone (common/roomtone.mp3, ROOMTONE, ROOMTONE_DB) remixes without re-rendering."""
     import roomtone
+    src = VoiceSource(ep, args.voice).prepare()
+    voice = src.key(scenes)
     final = fallback == "error" and not partial
     out = main_video_path(ep, quality, final)
     raw = out.with_name(f".{out.stem}.raw.mp4")
     stamp = out.with_name(f".{out.stem}.roomtone")
     clips = [ep.media_dir / "videos" / f.stem / QUALITY[quality] / f"{c}.mp4"
              for _, f, classes, _ in scenes for c in classes]
-    key = roomtone.key(ep.voice_dir)
-    have_clips = all(c.exists() for c in clips)
-    if reuse and have_clips and up_to_date(out, ep) and stamp.exists() \
+    key = roomtone.key(src.dir)
+    # the clips must have the same voice too: captions and shorts take their timing from them
+    clip_keys = [src.key([s]) for s in scenes for _ in s[2]]
+    have_clips = all(c.exists() and made_with(c) == k for c, k in zip(clips, clip_keys))
+    if reuse and have_clips and up_to_date(out, ep, src.dir) and made_with(out) == voice and stamp.exists() \
             and stamp.read_text() == key:
         print(f"Main video is up to date: {out.relative_to(ROOT)}")
         return out, clips
+    reuse_raw = reuse and have_clips and up_to_date(raw, ep, src.dir) and made_with(raw) == voice
+    if fallback == "error" and not reuse_raw:
+        require_voice(ep, scenes, src)
+    before = made_with(out).split(":")[0]
+    if final and out.exists() and before in VOICE_NAMES and before != src.mode:
+        print(f"\n{out.relative_to(ROOT)} was made with VOICE={before} ({VOICE_NAMES[before]}).\n"
+              f"This will replace it with a VOICE={src.mode} video ({VOICE_NAMES[src.mode]}).")
+        confirm("Replace it?", args, "Replacing a final video made with another voice")
     started = time.time()
-    if reuse and have_clips and up_to_date(raw, ep):
+    if reuse_raw:
         print("Scenes unchanged, only redoing the room tone")
     else:
-        if fallback == "error":
-            require_voice(ep, scenes)
-        clips = render(ep, scenes, quality, fallback)
+        clips = render(ep, scenes, quality, fallback, src)
         out.parent.mkdir(parents=True, exist_ok=True)
+        voice_stamp(raw).write_text("unfinished")
         lst = out.parent / ".concat.txt"
         lst.write_text("".join(f"file '{c.resolve().as_posix()}'\n" for c in clips))
         r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat",
@@ -697,8 +960,11 @@ def build_main(ep, scenes, quality, fallback, partial=False, reuse=False):
         lst.unlink()
         if r.returncode != 0:
             die("joining the scenes failed")
-    print(roomtone.apply(raw, out, ep.voice_dir))
+        voice_stamp(raw).write_text(voice)
+    voice_stamp(out).write_text("unfinished")
+    print(roomtone.apply(raw, out, src.dir))
     stamp.write_text(key)
+    voice_stamp(out).write_text(voice)
     print(f"\nVideo: {out.relative_to(ROOT)}  ({fmt_s(probe_duration(out))} long, "
           f"done in {fmt_s(time.time() - started)})")
     return out, clips
@@ -713,7 +979,7 @@ def open_file(path):
 def cmd_render(args):
     ep = pick_episode(args)
     scenes = select_scenes(ep, args.scenes)
-    out, _ = build_main(ep, scenes, args.quality, args.fallback, partial=bool(args.scenes))
+    out, _ = build_main(ep, scenes, args.quality, args.fallback, args, partial=bool(args.scenes))
     if args.open:
         open_file(out)
 
@@ -728,7 +994,7 @@ def cmd_publish(args):
     if bad:
         die(f"unknown step {bad[0]} (use captions, shorts, thumbs, posts)")
     started = time.time()
-    main, clips = build_main(ep, scenes, args.quality, args.fallback, reuse=True)
+    main, clips = build_main(ep, scenes, args.quality, args.fallback, args, reuse=True)
     publish.publish(ep, scenes, main, clips, probe_duration, steps)
     print(f"\nDone in {fmt_s(time.time() - started)}. Next: {ep.path.relative_to(ROOT)}/output/PUBLISH.md")
     if args.open:
@@ -755,6 +1021,21 @@ def cmd_check(args):
             line(mod, True)
         except Exception:
             line(mod, False, hint)
+    import elevenlabs as el
+    try:
+        have_key = bool(el.load_key())
+    except (el.TTSError, OSError):
+        have_key = False
+    line("ElevenLabs key", have_key, f"optional: {el.KEY_NAME} in .env, only for make tts")
+    for s in all_series():
+        cfg = s.config.get("voice", {})
+        mode = cfg.get("default", "me")
+        line(f"voice {s.alias}", mode in VOICE_NAMES, 'default in [voice] must be me, ai or mix')
+        if "voice_id" in cfg or mode in ("ai", "mix"):
+            try:
+                el.settings(cfg)
+            except el.TTSError as e:
+                line(f"ElevenLabs {s.alias}", False, str(e))
     df = shutil.which("deep-filter") or shutil.which("deepFilter") or \
         (Path.home() / ".cache/clean_voice/deep-filter").exists()
     line("deep-filter", bool(df), "optional: best denoiser (else RNNoise is used)")
@@ -766,7 +1047,7 @@ def cmd_clean(args):
     if ep.media_dir.exists():
         shutil.rmtree(ep.media_dir)
         print(f"Deleted {ep.media_dir.relative_to(ROOT)}/ (renders + caches). "
-              f"voice/ and output/ were kept.")
+              f"voice/, voice-ai/ and output/ were kept.")
     else:
         print("Nothing to clean.")
 
@@ -779,6 +1060,14 @@ def main():
     def with_series(p):
         p.add_argument("--series", default=os.environ.get("SERIES") or None,
                        help="series folder or alias (default: default_series in channel.toml)")
+        return p
+
+    def with_voice(p):
+        p.add_argument("--voice", default=None, help="me, ai or mix (default: [voice] in series.toml)")
+        return p
+
+    def with_yes(p):
+        p.add_argument("--yes", action="store_true", help="don't ask for confirmation")
         return p
 
     def with_ep(p):
@@ -796,7 +1085,9 @@ def main():
     p.add_argument("--all", action="store_true", help="also list lines with no recording")
     p.set_defaults(fn=cmd_plan)
 
-    p = with_ep(sub.add_parser("voice"))
+    p = with_voice(with_ep(sub.add_parser("voice")))
+    p.add_argument("--auto", action="store_true",
+                   help="run before another command: do nothing when its voice is ai")
     p.add_argument("--force", action="store_true", help="clean every recording again")
     p.add_argument("--speed", type=float, default=1.2)
     p.add_argument("--engine", default="auto", choices=["auto", "deepfilter", "rnnoise", "fft", "none"])
@@ -810,10 +1101,17 @@ def main():
                    help="noise profile sensitivity (higher removes more)")
     p.set_defaults(fn=cmd_voice)
 
-    with_ep(sub.add_parser("status")).set_defaults(fn=cmd_status)
+    with_voice(with_ep(sub.add_parser("status"))).set_defaults(fn=cmd_status)
+
+    p = with_yes(with_ep(sub.add_parser("tts")))
+    p.add_argument("-s", "--scenes", default=None, help="only these scenes: 1,2")
+    p.add_argument("--lines", default=None, help="only these lines: s1_01,s1_05")
+    p.add_argument("--dry", action="store_true", help="only show the plan")
+    p.add_argument("--force", action="store_true", help="generate the selected lines again")
+    p.set_defaults(fn=cmd_tts)
 
     for name, fn, fb in (("scene", cmd_scene, "silent"), ("render", cmd_render, "silent")):
-        p = with_ep(sub.add_parser(name))
+        p = with_yes(with_voice(with_ep(sub.add_parser(name))))
         p.add_argument("-s", "--scenes", default=None, help="0  |  Hook  |  0,2,5")
         p.add_argument("-q", "--quality", default="l", choices=list(QUALITY))
         p.add_argument("--fallback", default=fb, choices=["silent", "gtts", "error"],
@@ -821,7 +1119,7 @@ def main():
         p.add_argument("--open", action="store_true", help="play the result when done")
         p.set_defaults(fn=fn)
 
-    p = with_ep(sub.add_parser("publish"))
+    p = with_yes(with_voice(with_ep(sub.add_parser("publish"))))
     p.add_argument("--only", default=None, help="captions,shorts,thumbs,posts (default: all)")
     p.add_argument("-q", "--quality", default="h", choices=list(QUALITY))
     p.add_argument("--fallback", default="error", choices=["silent", "gtts", "error"])

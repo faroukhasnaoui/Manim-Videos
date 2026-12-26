@@ -14,6 +14,10 @@
 #   PROFILE=auto noise profile: learn your room noise from common/roomtone.mp3 and remove it
 #                (like Audacity Noise Reduction) | 0 = off | path to another file
 #   REDUCE=12    dB removed by the noise profile      SENSITIVITY=1.5  higher removes more
+#   VOICE=me     voice of the video: me (recordings) | ai (ElevenLabs) | mix (mine, else ai)
+#                Default: `default` in the [voice] block of series.toml, else me
+#   YES=1        don't ask before spending credits or replacing a video made with another voice
+#   LINES=s1_01,s1_05   make tts: only these lines      DRY=1  make tts: only show the plan
 #   DRAFT=1      video/shorts/thumbs/posts in quick 480p, unrecorded lines as silence
 #   ROOMTONE=0     quiet bed under the voice (off): auto = common/roomtone.mp3 | brown | file
 #   ROOMTONE_DB=auto  its level: matched to your cleaned voice, or a number like -50
@@ -37,6 +41,11 @@ FORCE    ?=
 TRIM     ?=
 KEEP_BREATHS ?=
 DRAFT    ?=
+VOICE    ?=
+DRY      ?=
+YES      ?=
+# terminals set a LINES variable too, so only `make tts LINES=...` counts
+TTS_LINES = $(if $(filter command,$(origin LINES)),$(LINES))
 ROOMTONE    ?= 0
 ROOMTONE_DB ?= auto
 export ROOMTONE ROOMTONE_DB
@@ -44,15 +53,18 @@ export ROOMTONE ROOMTONE_DB
 # quality + voice rule for the publishing targets (video, main, shorts, thumbs, posts)
 PUB_Q  = $(if $(DRAFT),l,$(if $(filter l,$(Q)),h,$(Q)))
 PUB_FB = $(if $(DRAFT),silent,error)
-PUBLISH = $(STUDIO) publish $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB)
+PUBLISH = $(STUDIO) publish $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB) $(VOICE_ARG) $(YES_ARG)
+VOICE_ARG = $(if $(VOICE),--voice "$(VOICE)")
+YES_ARG   = $(if $(YES),--yes)
 
 VOICE_FLAGS  = --speed $(SPEED) --engine $(ENGINE) $(if $(FORCE),--force) \
                --profile $(PROFILE) --reduce $(REDUCE) --sensitivity $(SENSITIVITY) \
                $(if $(TRIM),--trim) $(if $(KEEP_BREATHS),--keep-breaths)
-RENDER_FLAGS = $(if $(S),-s $(S)) -q $(Q) --fallback $(FALLBACK) $(if $(OPEN),--open)
+RENDER_FLAGS = $(if $(S),-s $(S)) -q $(Q) --fallback $(FALLBACK) $(if $(OPEN),--open) \
+               $(VOICE_ARG) $(YES_ARG)
 
 .DEFAULT_GOAL := help
-.PHONY: help list check new script plan voice status scene preview video main shorts thumbs \
+.PHONY: help list check new script plan voice voice-auto tts status scene preview video main shorts thumbs \
         posts captions branding all clean
 
 help:
@@ -81,6 +93,15 @@ help:
 	@echo "    make plan EP=01            show which recording goes to which line (changes nothing)"
 	@echo "    make voice EP=01           clean record/*.mp3 -> voice/s0_01.wav ... (only new/changed)"
 	@echo "    make status EP=01          recorded / missing lines and their lengths"
+	@echo ""
+	@echo "  AI voice (ElevenLabs)"
+	@echo "    make tts EP=01 DRY=1       show the lines and characters to generate (free, offline)"
+	@echo "    make tts EP=01             generate new/changed lines -> voice-ai/ (costs credits, asks)"
+	@echo "    make tts EP=01 S=1,2       only some scenes      LINES=s1_01,s1_05  only some lines"
+	@echo "                               FORCE=1  do them again      YES=1  don't ask"
+	@echo "    VOICE=me|ai|mix            voice of video, main, scene, preview, shorts, thumbs, posts,"
+	@echo "                               captions, status: recordings | ElevenLabs | mine, else ai"
+	@echo "                               (default: [voice] in series.toml)"
 	@echo ""
 	@echo "  Scenes"
 	@echo "    make scene EP=01 S=0       render scene 0 in 480p and play it"
@@ -120,36 +141,45 @@ plan:
 voice:
 	@$(STUDIO) voice $(WHICH) $(VOICE_FLAGS)
 
+# what the commands below run first: like voice, but does nothing when the video's voice is ai
+voice-auto:
+	@$(STUDIO) voice $(WHICH) $(VOICE_FLAGS) $(VOICE_ARG) --auto
+
+# the only command that calls ElevenLabs (costs credits)
+tts:
+	@$(STUDIO) tts $(WHICH) $(if $(S),-s $(S)) $(if $(TTS_LINES),--lines "$(TTS_LINES)") \
+		$(if $(DRY),--dry) $(if $(FORCE),--force) $(YES_ARG)
+
 status:
-	@$(STUDIO) status $(WHICH)
+	@$(STUDIO) status $(WHICH) $(VOICE_ARG)
 
 # one or more scenes; plays the result unless OPEN=0
-scene: voice
-	@$(STUDIO) scene $(WHICH) $(if $(S),-s $(S)) -q $(Q) --fallback $(FALLBACK) \
+scene: voice-auto
+	@$(STUDIO) scene $(WHICH) $(if $(S),-s $(S)) -q $(Q) --fallback $(FALLBACK) $(VOICE_ARG) \
 		$(if $(filter 0,$(OPEN)),,--open)
 
 # whole episode, quick quality, missing lines as silence
-preview: voice
+preview: voice-auto
 	@$(STUDIO) render $(WHICH) $(RENDER_FLAGS)
 
 # everything: main video + captions + shorts + thumbnails + posts (DRAFT=1 for a quick check)
-video: voice
+video: voice-auto
 	@$(PUBLISH) $(if $(OPEN),--open)
 
 # only the main YouTube video
-main: voice
-	@$(STUDIO) render $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB) $(if $(OPEN),--open)
+main: voice-auto
+	@$(STUDIO) render $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB) $(VOICE_ARG) $(YES_ARG) $(if $(OPEN),--open)
 
-shorts: voice
+shorts: voice-auto
 	@$(PUBLISH) --only shorts
 
-thumbs: voice
+thumbs: voice-auto
 	@$(PUBLISH) --only thumbs
 
-posts: voice
+posts: voice-auto
 	@$(PUBLISH) --only posts
 
-captions: voice
+captions: voice-auto
 	@$(PUBLISH) --only captions
 
 all: video
