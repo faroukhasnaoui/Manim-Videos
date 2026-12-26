@@ -1,0 +1,76 @@
+# Everything `make video` needs besides the scenes: titles, shorts, thumbnail, post texts.
+
+[episode]
+title         = "Knight Dialer"
+leetcode      = 935
+leetcode_url  = "https://leetcode.com/problems/knight-dialer/"
+difficulty    = "Medium"
+math_topic    = "symmetry, the Cayley-Hamilton theorem and Fibonacci numbers"
+youtube_title = "The golden ratio is hiding in your phone keypad | LeetCode the weird way #4"
+hook          = "Count the numbers a chess knight can dial on a phone. The answers are Fibonacci numbers in disguise, and the code runs in 1 ms, beating 99.84% of submissions."
+summary       = """
+LeetCode #935, Knight Dialer, is usually solved with dynamic programming, one round per jump. But untangle
+the keypad and the knight's jumps form an octagon with a bridge through 0. Its symmetry shrinks ten counts
+to four, two jumps shrink them to a 2x2 matrix, and the Cayley-Hamilton theorem gives one simple rule:
+T(n) = 6T(n-2) - 4T(n-4). That rule hides the golden ratio, and the answers turn out to be Fibonacci numbers
+times powers of two. From O(n) to O(log n): 13 rounds instead of 4,999 for n = 5000.
+On LeetCode it runs in 1 ms and beats 99.84% of submissions.
+"""
+key_points = [
+  "The usual DP does one round per jump: 4,999 rounds for n = 5000",
+  "Untangle the keypad and the knight's jumps form an octagon, with 0 as a bridge",
+  "Symmetry: keys that sit in the same kind of place always have the same count, so 10 counts become 4",
+  "Two jumps at a time, everything fits in a 2x2 matrix",
+  "Cayley-Hamilton: T(n) = 6T(n-2) - 4T(n-4)",
+  "Every two jumps the count grows by about 2φ² ≈ 5.236, where φ is the golden ratio",
+  "For even n the answer is 2^(n/2+1) · F(n+3), a Fibonacci number times a power of two",
+  "Result: 1 ms, beats 99.84% of submissions on LeetCode",
+]
+code_url    = "https://github.com/faroukhasnaoui/leetcode-the-weird-way/tree/main/problems/0935-knight-dialer"
+youtube_url = ""   # paste after uploading, then run: make posts EP=04
+hashtags  = ["leetcode", "goldenratio", "fibonacci", "manim", "interviewprep"]
+tags      = ["knight dialer", "leetcode 935", "golden ratio", "fibonacci", "cayley hamilton theorem",
+             "linear algebra", "dynamic programming", "coding interview", "python", "manim", "math",
+             "algorithms"]
+
+# Chapter names for YouTube, by scene number (missing ones use the scene file name)
+[chapters]
+0 = "Intro"
+1 = "The problem"
+2 = "The usual way: dynamic programming"
+3 = "The math: octagon, golden ratio, Fibonacci"
+4 = "The Fibonacci solution: 1 ms, beats 99.84%"
+5 = "Verdict"
+
+[thumbnail]
+title    = "KNIGHT DIALER"
+subtitle = "Fibonacci in your phone?!"
+formula  = '2^{n/2+1} \cdot F_{n+3}'   # LaTeX; "" for none
+badge    = "LeetCode #935"
+frame    = "s3_09"     # the coloured octagon and its equations
+
+# Vertical 9:16 shorts for TikTok, Reels, YouTube Shorts, Facebook. Each takes the voice
+# lines from..to (inclusive) out of the main video and adds a title, captions and your handle.
+[[shorts]]
+name  = "hook"
+title = "Fibonacci is hiding in your phone"
+from  = "s0_01"
+to    = "s0_08"
+
+[[shorts]]
+name  = "octagon"
+title = "Your phone keypad is secretly an octagon"
+from  = "s3_01"
+to    = "s3_07"
+
+[[shorts]]
+name  = "golden-ratio"
+title = "The golden ratio in your phone keypad"
+from  = "s3_12"
+to    = "s3_16"
+
+[[shorts]]
+name  = "fibonacci"
+title = "Why the answers are Fibonacci numbers"
+from  = "s3_17"
+to    = "s3_20"
