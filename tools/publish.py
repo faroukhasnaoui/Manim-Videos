@@ -2,7 +2,7 @@
 publish.py - everything after the main video: captions, vertical shorts, thumbnails and the
 text for every platform. Called by studio.py (`make video`, `make shorts`, ...).
 
-Reads channel.toml (root) and <episode>/episode.toml. Writes into <episode>/output/:
+Reads channel.toml (root), <series>/series.toml and <episode>/episode.toml. Writes into <episode>/output/:
 
     video/       Ep01-Two-Sum_1080p60.mp4 + .srt captions (upload both to YouTube)
     shorts/      Ep01-short1-hook.mp4 ...  1080x1920, burned-in captions, title + handle
@@ -41,24 +41,27 @@ def load_config(ep):
             except tomllib.TOMLDecodeError as e:
                 sys.exit(f"\nError in {p.relative_to(ROOT)}: {e}")
     ch, epc = read(ROOT / "channel.toml"), read(ep.path / "episode.toml")
-    channel = {"name": "", "handle": "", "series": "", "tagline": "", "website": "", "font": "",
-               **ch.get("channel", {})}
+    series = {"name": "", "hashtags": [], "linkedin_intro": "", "instagram_cta": "",
+              **read(ep.path.parent / "series.toml")}
+    channel = {"name": "", "handle": "", "tagline": "", "website": "", "font": "",
+               **ch.get("channel", {}), "series": series["name"]}
     e = epc.get("episode", {})
     title = e.get("title") or re.sub(r"^ep\d+-?", "", ep.name, flags=re.I).replace("-", " ")
     episode = {"title": title, "youtube_title": e.get("youtube_title") or title,
                "hook": "", "summary": "", "key_points": [], "leetcode": None,
                "leetcode_url": "", "difficulty": "", "math_topic": "", "code_url": "",
-               "youtube_url": "", "hashtags": [], "tags": [], **e}
+               "youtube_url": "", "hashtags": [], "tags": [],
+               "chapter": "", "section": "", "book_refs": [], "prerequisites": [], **e}
     episode["summary"] = " ".join(episode["summary"].split())
     tags = []
-    own, always = list(episode["hashtags"]), list(ch.get("hashtags", {}).get("always", []))
+    own, always = list(episode["hashtags"]), list(series["hashtags"])
     for t in own[:1] + always + own[1:]:          # e.g. #twosum #leetcode #math ... first
         t = re.sub(r"[^\w]", "", t.lstrip("#"))
         if t and t.lower() not in [x.lower() for x in tags]:
             tags.append(t)
     thumb = {"title": title.upper(), "subtitle": "", "formula": "", "badge": "",
              "frame": None, **epc.get("thumbnail", {})}
-    return {"channel": channel, "links": ch.get("links", {}), "episode": episode,
+    return {"channel": channel, "series": series, "links": ch.get("links", {}), "episode": episode,
             "hashtags": tags, "chapters": {str(k): v for k, v in epc.get("chapters", {}).items()},
             "thumbnail": thumb, "shorts": epc.get("shorts", []), "number": ep.number}
 
@@ -317,12 +320,41 @@ def make_thumbnails(ep, cfg, main, entries, total):
 
 
 # ============================================================================ posts
+def fill(pattern, fields):
+    """Fill {field} in a series.toml pattern. A part in [square brackets] is left out when a
+    field inside it is empty."""
+    def optional(m):
+        used = re.findall(r"{(\w+)}", m.group(1))
+        return m.group(1) if all(fields.get(k) for k in used) else ""
+    def value(m):
+        if m.group(1) not in fields:
+            sys.exit(f"\nError in series.toml: unknown field {m.group(0)} in \"{pattern}\"")
+        v = fields[m.group(1)]
+        return ", ".join(map(str, v)) if isinstance(v, list) else str(v)
+    return re.sub(r"{(\w+)}", value, re.sub(r"\[([^\[\]]*)\]", optional, pattern))
+
+
+def lines(*parts):
+    return "\n".join(p for p in parts if p)
+
+
+def blocks(*parts):
+    return "\n\n".join(p for p in parts if p)
+
+
 def make_posts(ep, cfg, spans, total, shorts):
-    e, ch, links = cfg["episode"], cfg["channel"], cfg["links"]
+    e, ch, links, series = cfg["episode"], cfg["channel"], cfg["links"], cfg["series"]
     tags = cfg["hashtags"]
     hashtags = lambda n: " ".join(f"#{t}" for t in tags[:n])
     yt = e["youtube_url"] or "<YouTube link - paste after uploading>"
-    lc = f"LeetCode #{e['leetcode']} ({e['difficulty']})" if e["leetcode"] else ""
+    intro = fill(series["linkedin_intro"],
+                 {**e, "n": ep.number, "math_topic": e["math_topic"] or "math"})
+    as_list = lambda v: [v] if isinstance(v, str) and v else list(v)
+    books = "\n".join(f"• {b}" for b in as_list(e["book_refs"]))
+    course = lines(f"Chapter: {e['chapter']}" if e["chapter"] else "",
+                   f"Section: {e['section']}" if e["section"] else "",
+                   f"Prerequisites: {', '.join(as_list(e['prerequisites']))}" if e["prerequisites"] else "",
+                   f"Books:\n{books}" if books else "")
     points = "\n".join(f"• {p}" for p in e["key_points"])
     arrows = "\n".join(f"→ {p}" for p in e["key_points"])
     nice = {"youtube": "YouTube", "tiktok": "TikTok", "linkedin": "LinkedIn", "x": "X",
@@ -348,6 +380,7 @@ def make_posts(ep, cfg, spans, total, shorts):
         e["hook"], e["summary"],
         f"In this video:\n{points}" if points else "",
         "Chapters:\n" + "\n".join(chapters),
+        course,
         "\n".join(filter(None, [f"Problem: {e['leetcode_url']}" if e["leetcode_url"] else "",
                                 f"Code: {e['code_url']}" if e["code_url"] else "",
                                 f"Website: {ch['website']}" if ch["website"] else ""])),
@@ -365,7 +398,7 @@ def make_posts(ep, cfg, spans, total, shorts):
     for k, s in enumerate(shorts, 1):
         t = f"{s['title']} #shorts"
         yt_shorts += (f"\n\n### Short {k}: {s['file'].name}\n\n**Title** ({len(t)}/100)\n\n{t}\n\n"
-                      f"**Description**\n\n{s['title']}\n{e['hook']}\nFull video: {yt}\n\n{hashtags(4)}")
+                      f"**Description**\n\n{blocks(lines(s['title'], e['hook'], f'Full video: {yt}'), hashtags(4))}")
     write("youtube.md", f"""# YouTube
 
 ## Main video: {ep.name}
@@ -400,24 +433,25 @@ Add an end screen pointing to the next episode and the Shorts.
 
     write("tiktok.md", "# TikTok\n\nCover: `output/thumbnails/tiktok_1080x1920.png` "
           "(everything sits in the middle, so the profile grid doesn't cut it).\n\n" + per_short(lambda s:
-          f"{s['title']} 🤯\n{e['hook']}\nFull video on YouTube: {ch['handle']}\n\n{hashtags(6)} #fyp"))
+          blocks(lines(f"{s['title']} 🤯", e["hook"], f"Full video on YouTube: {ch['handle']}"),
+                 f"{hashtags(6)} #fyp")))
     write("instagram.md", "# Instagram (Reels)\n\nCover: `output/thumbnails/vertical_1080x1920.png`; "
           "grid crop: `portrait_1080x1350.png`.\n\n" + per_short(lambda s:
-          f"{s['title']}\n\n{e['hook']}\n\n{arrows}\n\nFull video on YouTube (link in bio).\n"
-          f"Save this for your next interview 📌\n\n{hashtags(10)}"))
+          blocks(s["title"], e["hook"], arrows,
+                 lines("Full video on YouTube (link in bio).", series["instagram_cta"]), hashtags(10))))
     write("facebook.md", "# Facebook (Reels + page post)\n\n" + per_short(lambda s:
-          f"{s['title']}\n{e['hook']}\nFull video: {yt}\n\n{hashtags(4)}") +
-          f"\n\n## Page post for the main video\n\n```\n{e['hook']}\n\n{e['summary']}\n\n"
-          f"Watch: {yt}\n\n{hashtags(4)}\n```\nImage: `output/thumbnails/youtube_1280x720.png`")
+          blocks(lines(s["title"], e["hook"], f"Full video: {yt}"), hashtags(4))) +
+          f"\n\n## Page post for the main video\n\n```\n"
+          f"{blocks(e['hook'], e['summary'], f'Watch: {yt}', hashtags(4))}\n```\nImage: `output/thumbnails/youtube_1280x720.png`")
 
     # ---- LinkedIn (recruiters read this one)
     # key points as ". point" lines (no arrows), no closing question
     dots = "\n".join(f". {k}" for k in e["key_points"])
-    li = (f"{e['hook']}\n\n{lc + ' - ' if lc else ''}a problem everyone knows, solved with "
-          f"{e['math_topic'] or 'math'} instead of the usual approach.\n\n{dots}\n\n"
-          f"I build these videos with Python and Manim, and I record and edit everything with my "
-          f"built in tools.\n\nFull video: {yt}\n"
-          f"{('Code: ' + e['code_url'] + chr(10)) if e['code_url'] else ''}\n{hashtags(5)}")
+    li = blocks(e["hook"], intro, dots,
+                "I build these videos with Python and Manim, and I record and edit everything with "
+                "my built in tools.",
+                lines(f"Full video: {yt}", f"Code: {e['code_url']}" if e["code_url"] else ""),
+                hashtags(5))
     write("linkedin.md", f"# LinkedIn\n\nPost with the short `{shorts[0]['file'].name if shorts else 'video'}` "
           f"uploaded natively (native video gets more reach than a YouTube link), or with "
           f"`output/thumbnails/youtube_1280x720.png`.\n\n```\n{li}\n```")
@@ -425,7 +459,7 @@ Add an end screen pointing to the next episode and the Shorts.
     # ---- X (280 characters)
     xs = []
     for k, s in enumerate(shorts or [{"title": e["title"]}], 1):
-        t = f"{s['title']}\n\n{e['hook']}\n\n{yt}\n\n{hashtags(2)}"
+        t = blocks(s["title"], e["hook"], yt, hashtags(2))
         if len(t) > 280:
             t = f"{s['title']}\n\n{yt}\n\n{hashtags(2)}"
         xs.append(f"## Post {k} ({len(t)}/280)\n\n```\n{t}\n```")
@@ -445,7 +479,7 @@ def write_checklist(ep, cfg, main, srt, shorts, thumbs):
 
 Texts for every platform are in `output/posts/` (copy and paste).
 After uploading to YouTube, put the link in episode.toml (`youtube_url = "..."`) and run
-`make posts EP={ep.number:02d}` so every post links to it.
+`make posts {ep.make_args}` so every post links to it.
 
 ## 1. YouTube (desktop + TV)
 - [ ] Video `{rel(main)}`

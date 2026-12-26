@@ -6,7 +6,7 @@ studio.py - one tool for the whole episode workflow. Normally you call it throug
     python3 tools/studio.py <command> [episode] [options]
 
 Commands
-    list                      episodes found in this folder
+    list                      every series and its episodes (or one, with --series)
     new <NN> <Name>           create a new episode folder (e.g. new 02 Valid-Parentheses)
     script  [EP]              write <episode>/recording_script.md from the scene code
     plan    [EP]              show which recording becomes which voice line (changes nothing)
@@ -18,7 +18,9 @@ Commands
     check                     check that ffmpeg, manim, LaTeX, ... are installed
     clean   [EP]              delete rendered media of an episode (keeps voice + output)
 
-EP can be 1, 01, ep01 or the folder name; without it the newest episode is used.
+EP can be 1, 01, ep01 or the folder name; without it the newest episode of the series is used.
+--series takes the folder name or alias of a series (a top-level folder with a series.toml);
+without it, default_series from channel.toml is used.
 
 How recordings are matched to voice lines (see `plan`):
   * Every self.voiceover(file="s0_01", text=...) in scenes/*.py is one line, in scene
@@ -41,6 +43,7 @@ import shutil
 import subprocess
 import sys
 import time
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent          # Manim-Videos/
@@ -76,10 +79,71 @@ def fmt_s(seconds):
     return f"{m}:{s:02d}"
 
 
-# ======================================================================= episodes
-class Episode:
+# ======================================================================= series
+def read_toml(path):
+    try:
+        return tomllib.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except tomllib.TOMLDecodeError as e:
+        die(f"{path.relative_to(ROOT)}: {e}")
+
+
+class Series:
+    """A top-level folder with a series.toml."""
     def __init__(self, path):
         self.path = Path(path)
+        self.folder = self.path.name
+        self.config = read_toml(self.path / "series.toml")
+        self.name = self.config.get("name") or self.folder
+        self.alias = self.config.get("alias") or self.folder
+
+    def matches(self, ref):
+        return ref.strip().lower() in (self.folder.lower(), self.alias.lower())
+
+    def episodes(self):
+        eps = [Episode(p, self) for p in self.path.iterdir()
+               if p.is_dir() and re.match(r"ep\d+", p.name, re.I) and (p / "scenes").is_dir()]
+        return sorted(eps, key=lambda e: (e.number, e.name))
+
+
+def all_series():
+    return [Series(p.parent) for p in sorted(ROOT.glob("*/series.toml"))]
+
+
+def default_series_ref():
+    return str(read_toml(ROOT / "channel.toml").get("channel", {}).get("default_series", ""))
+
+
+def resolve_series(ref=None):
+    found = all_series()
+    if not found:
+        die(f"no series in {ROOT} (a series is a folder with a series.toml)")
+    known = ", ".join(f"{s.alias} ({s.folder})" for s in found)
+    wanted = ref or default_series_ref()
+    if not wanted:
+        die(f"no series given: use SERIES=..., or set default_series in channel.toml. Series: {known}")
+    hits = [s for s in found if s.matches(wanted)]
+    if not hits:
+        where = "" if ref else " (default_series in channel.toml)"
+        die(f'series "{wanted}"{where} not found. Series: {known}')
+    if len(hits) > 1:
+        die(f'"{wanted}" matches several series: {", ".join(s.folder for s in hits)}. '
+            f"Give each series.toml its own alias")
+    return hits[0]
+
+
+def make_args(series, number):
+    """The make arguments that select an episode, e.g. EP=04 or SERIES=engmath EP=01."""
+    prefix = "" if series.matches(default_series_ref()) else f"SERIES={series.alias} "
+    return f"{prefix}EP={number:02d}"
+
+
+# ======================================================================= episodes
+class Episode:
+    def __init__(self, path, series=None):
+        self.path = Path(path)
+        self.series = series or Series(self.path.parent)
         self.name = self.path.name
         m = re.match(r"ep(\d+)", self.name, re.I)
         self.number = int(m.group(1)) if m else 0
@@ -89,6 +153,7 @@ class Episode:
         self.media_dir = self.path / "media"
         self.output_dir = self.path / "output"
         self.manifest_path = self.voice_dir / ".manifest.json"
+        self.make_args = make_args(self.series, self.number)
 
     # ---- scenes and their voice lines (the scene code is the source of truth)
     def scenes(self):
@@ -139,16 +204,12 @@ class Episode:
             return {}
 
 
-def all_episodes():
-    eps = [Episode(p) for p in ROOT.iterdir()
-           if p.is_dir() and re.match(r"ep\d+", p.name, re.I) and (p / "scenes").is_dir()]
-    return sorted(eps, key=lambda e: (e.number, e.name))
-
-
-def resolve_episode(ref):
-    eps = all_episodes()
+def resolve_episode(ref, series_ref=None):
+    series = resolve_series(series_ref)
+    eps = series.episodes()
     if not eps:
-        die(f"no episodes in {ROOT}. Create one with:  make new N=02 NAME=My-Problem")
+        die(f"no episodes in {series.name} ({series.folder}/) yet. Create one with:  "
+            f"make new SERIES={series.alias} N=01 NAME=My-Topic")
     if not ref:
         return eps[-1]
     r = str(ref).strip().lower()
@@ -160,7 +221,14 @@ def resolve_episode(ref):
         for e in eps:
             if e.number == int(digits):
                 return e
-    die(f'episode "{ref}" not found. Episodes: {", ".join(e.name for e in eps)}')
+    die(f'episode "{ref}" not found in {series.name}. Episodes: {", ".join(e.name for e in eps)}')
+
+
+def pick_episode(args):
+    """The episode chosen on the command line; says which one it is."""
+    ep = resolve_episode(args.ep, args.series)
+    print(f"[{ep.series.name}] {ep.name}", flush=True)
+    return ep
 
 
 # ======================================================================= matching
@@ -260,29 +328,40 @@ def match(ep):
 
 # ======================================================================= commands
 def cmd_list(args):
-    for e in all_episodes():
-        sc = e.scenes()
-        n_lines = sum(len(s[3]) for s in sc)
-        n_done = sum(1 for fid, _, _ in e.voice_lines() if (e.voice_dir / f"{fid}.wav").exists())
-        print(f"  {e.name:<32} {len(sc)} scenes, {n_done}/{n_lines} lines recorded")
+    default = default_series_ref()
+    for s in [resolve_series(args.series)] if args.series else all_series():
+        print(f"\n{s.name}  (SERIES={s.alias}{', default' if s.matches(default) else ''})  {s.folder}/")
+        if s.config.get("tagline"):
+            print(f"  {s.config['tagline']}")
+        eps = s.episodes()
+        for e in eps:
+            sc = e.scenes()
+            n_lines = sum(len(x[3]) for x in sc)
+            n_done = sum(1 for fid, _, _ in e.voice_lines() if (e.voice_dir / f"{fid}.wav").exists())
+            print(f"  {e.name:<32} {len(sc)} scenes, {n_done}/{n_lines} lines recorded")
+        if not eps:
+            print("  (no episodes yet)")
 
 
 def cmd_new(args):
+    series = resolve_series(args.series)
     num = int(re.sub(r"\D", "", args.number) or 0)
     if not num:
         die("give the episode number, e.g.  make new N=02 NAME=Valid-Parentheses")
     name = re.sub(r"[^A-Za-z0-9_-]+", "-", args.title).strip("-") or "Untitled"
-    path = ROOT / f"Ep{num:02d}-{name}"
+    path = series.path / f"Ep{num:02d}-{name}"
+    print(f"[{series.name}] {path.name}", flush=True)
     if path.exists():
-        die(f"{path.name} already exists")
+        die(f"{path.relative_to(ROOT)} already exists")
+    ep_args = make_args(series, num)
     for d in ("scenes", "record", "voice"):
         (path / d).mkdir(parents=True)
     (path / "scenes" / "scene0_hook.py").write_text(f'''"""
 Episode {num} - {name.replace("-", " ")} | Scene 0: Hook
 
 Render from the project root (Manim-Videos/):
-    make scene EP={num:02d} S=0          # quick preview, 480p
-    make scene EP={num:02d} S=0 Q=h      # final quality, 1080p60
+    make scene {ep_args} S=0          # quick preview, 480p
+    make scene {ep_args} S=0 Q=h      # final quality, 1080p60
 """
 from manim import *
 from manim_voiceover import VoiceoverScene
@@ -301,15 +380,16 @@ class Hook(VoiceoverScene):
             self.play(Write(title), run_time=tracker.duration)
 ''', encoding="utf-8")
     pretty = name.replace("-", " ")
-    (path / "episode.toml").write_text(f'''# Titles, shorts, thumbnail and post texts for this episode (see Ep01 for a full example)
+    yt_title = series.config.get("youtube_title", "{title}").replace("{title}", pretty).replace("{n}", str(num))
+    # JSON strings, numbers and lists are also valid TOML
+    fields = "".join(f"{k:<13} = {json.dumps(v, ensure_ascii=False)}\n"
+                     for k, v in series.config.get("episode_fields", {}).items())
+    (path / "episode.toml").write_text(f'''# Titles, shorts, thumbnail and post texts for this episode (full example:
+# leetcode-the-weird-way/Ep03-Perfect-Squares/episode.toml)
 
 [episode]
 title         = "{pretty}"
-leetcode      = 0
-leetcode_url  = ""
-difficulty    = ""
-math_topic    = ""
-youtube_title = "{pretty} | LeetCode the weird way #{num}"
+{fields}youtube_title = "{yt_title}"
 hook          = ""
 summary       = ""
 key_points    = []
@@ -335,17 +415,17 @@ from  = "s0_01"
 to    = "s0_01"
 ''', encoding="utf-8")
     print(f"Created {path.relative_to(ROOT)}/  (scenes/, record/, voice/, episode.toml)")
-    print(f"Next: write scenes in {path.name}/scenes/, then  make script EP={num:02d}")
+    print(f"Next: write scenes in {path.relative_to(ROOT)}/scenes/, then  make script {ep_args}")
 
 
 def cmd_script(args, ep=None, quiet=False):
-    ep = ep or resolve_episode(args.ep)
+    ep = ep or pick_episode(args)
     scenes = ep.scenes()
     total = sum(len(s[3]) for s in scenes)
     out = [f"# {ep.name.replace('-', ' ')} · Recording script", "",
            f"**{total} lines in total.** One line = one recording, in this order.",
            "Leave about 0.2 s of silence at the start and end of each take.",
-           "Put the files in `record/`, then run `make voice EP=%02d`." % ep.number, ""]
+           f"Put the files in `record/`, then run `make voice {ep.make_args}`.", ""]
     for num, f, classes, lines in scenes:
         title = f.stem.split("_", 1)[1].replace("_", " ").title() if "_" in f.stem else ""
         out += [f"## Scene {num} · {title}  ({len(lines)} lines)", ""]
@@ -378,7 +458,7 @@ def print_plan(ep, mapping, warnings, lines, show_all=False):
 
 
 def cmd_plan(args):
-    ep = resolve_episode(args.ep)
+    ep = pick_episode(args)
     mapping, warnings, lines = match(ep)
     print(f"{ep.name}: recordings -> voice lines")
     print_plan(ep, mapping, warnings, lines, show_all=args.all)
@@ -414,7 +494,7 @@ def clean_settings(args):
 
 
 def cmd_voice(args, ep=None):
-    ep = ep or resolve_episode(args.ep)
+    ep = ep or pick_episode(args)
     mapping, warnings, lines = match(ep)
     ep.voice_dir.mkdir(exist_ok=True)
     settings, settings_hash = clean_settings(args)
@@ -474,11 +554,11 @@ def cmd_voice(args, ep=None):
     missing = [fid for fid, _, _ in lines if fid not in mapping]
     if missing:
         print(f"\n{len(missing)} line(s) still to record, starting at {missing[0]} "
-              f"(see {ep.name}/recording_script.md)")
+              f"(see {ep.path.relative_to(ROOT)}/recording_script.md)")
 
 
 def cmd_status(args):
-    ep = resolve_episode(args.ep)
+    ep = pick_episode(args)
     mapping, warnings, _ = match(ep)
     manifest = ep.manifest()
     done = missing = 0
@@ -556,7 +636,7 @@ def require_voice(ep, scenes):
 
 
 def cmd_scene(args):
-    ep = resolve_episode(args.ep)
+    ep = pick_episode(args)
     if not args.scenes:
         die("which scene? e.g.  make scene S=0   (numbers, class names, or 0,2,5)")
     scenes = select_scenes(ep, args.scenes)
@@ -631,7 +711,7 @@ def open_file(path):
 
 
 def cmd_render(args):
-    ep = resolve_episode(args.ep)
+    ep = pick_episode(args)
     scenes = select_scenes(ep, args.scenes)
     out, _ = build_main(ep, scenes, args.quality, args.fallback, partial=bool(args.scenes))
     if args.open:
@@ -641,7 +721,7 @@ def cmd_render(args):
 def cmd_publish(args):
     """Main video (re-rendered only if something changed) + captions, shorts, thumbnails, posts."""
     import publish
-    ep = resolve_episode(args.ep)
+    ep = pick_episode(args)
     scenes = ep.scenes()
     steps = args.only.split(",") if args.only else ["captions", "shorts", "thumbs", "posts"]
     bad = [s for s in steps if s not in ("captions", "shorts", "thumbs", "posts")]
@@ -650,7 +730,7 @@ def cmd_publish(args):
     started = time.time()
     main, clips = build_main(ep, scenes, args.quality, args.fallback, reuse=True)
     publish.publish(ep, scenes, main, clips, probe_duration, steps)
-    print(f"\nDone in {fmt_s(time.time() - started)}. Next: {ep.name}/output/PUBLISH.md")
+    print(f"\nDone in {fmt_s(time.time() - started)}. Next: {ep.path.relative_to(ROOT)}/output/PUBLISH.md")
     if args.open:
         open_file(ep.output_dir)
 
@@ -682,7 +762,7 @@ def cmd_check(args):
 
 
 def cmd_clean(args):
-    ep = resolve_episode(args.ep)
+    ep = pick_episode(args)
     if ep.media_dir.exists():
         shutil.rmtree(ep.media_dir)
         print(f"Deleted {ep.media_dir.relative_to(ROOT)}/ (renders + caches). "
@@ -696,13 +776,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    def with_series(p):
+        p.add_argument("--series", default=os.environ.get("SERIES") or None,
+                       help="series folder or alias (default: default_series in channel.toml)")
+        return p
+
     def with_ep(p):
         p.add_argument("ep", nargs="?", default=os.environ.get("EP") or None,
                        help="episode: 1, 01, ep01 or folder name (default: newest)")
-        return p
+        return with_series(p)
 
-    sub.add_parser("list").set_defaults(fn=cmd_list)
-    p = sub.add_parser("new")
+    with_series(sub.add_parser("list")).set_defaults(fn=cmd_list)
+    p = with_series(sub.add_parser("new"))
     p.add_argument("number")
     p.add_argument("title")
     p.set_defaults(fn=cmd_new)

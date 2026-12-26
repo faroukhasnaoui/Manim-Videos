@@ -1,7 +1,9 @@
 # Manim-Videos - episode workflow.   Run `make` (or `make help`) to see everything.
 #
 # Common variables (all optional):
-#   EP=01        episode (1, 01, ep01 or folder name). Default: the newest episode
+#   SERIES=leetcode   series: folder name or alias from its series.toml (leetcode, engmath).
+#                Default: default_series in channel.toml
+#   EP=01        episode (1, 01, ep01 or folder name). Default: the newest of that series
 #   S=0          scene(s): number, class name, or a list like 0,2,5
 #   Q=l          quality: l=480p15  m=720p30  h=1080p60  p=1440p60  k=2160p60
 #   SPEED=1.2    voice speed-up when cleaning recordings (1 = original speed)
@@ -18,7 +20,10 @@
 
 PY       ?= python3
 STUDIO   := $(PY) tools/studio.py
+SERIES   ?=
 EP       ?=
+# which episode: passed to every episode command
+WHICH     = $(EP) --series "$(SERIES)"
 S        ?=
 Q        ?= l
 SPEED    ?= 1.2
@@ -39,7 +44,7 @@ export ROOMTONE ROOMTONE_DB
 # quality + voice rule for the publishing targets (video, main, shorts, thumbs, posts)
 PUB_Q  = $(if $(DRAFT),l,$(if $(filter l,$(Q)),h,$(Q)))
 PUB_FB = $(if $(DRAFT),silent,error)
-PUBLISH = $(STUDIO) publish $(EP) -q $(PUB_Q) --fallback $(PUB_FB)
+PUBLISH = $(STUDIO) publish $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB)
 
 VOICE_FLAGS  = --speed $(SPEED) --engine $(ENGINE) $(if $(FORCE),--force) \
                --profile $(PROFILE) --reduce $(REDUCE) --sensitivity $(SENSITIVITY) \
@@ -52,11 +57,16 @@ RENDER_FLAGS = $(if $(S),-s $(S)) -q $(Q) --fallback $(FALLBACK) $(if $(OPEN),--
 
 help:
 	@echo ""
-	@echo "  Manim-Videos                                    (EP= defaults to the newest episode)"
+	@echo "  Manim-Videos"
+	@echo ""
+	@echo "  Choosing the episode (works with every command that takes EP=)"
+	@echo "    SERIES=leetcode EP=04      series folder or alias (leetcode, engmath) + episode number"
+	@echo "    without SERIES             default_series from channel.toml"
+	@echo "    without EP                 the newest episode of that series"
 	@echo ""
 	@echo "  Everything at once"
 	@echo "    make video EP=01           voice + main video 1080p60 + captions + shorts + thumbnails"
-	@echo "                               + posts for every platform  ->  Ep01-.../output/PUBLISH.md"
+	@echo "                               + posts for every platform  ->  <series>/Ep01-.../output/PUBLISH.md"
 	@echo "    make video EP=01 DRAFT=1   the same, quick 480p, missing lines as silence (to check)"
 	@echo ""
 	@echo "  Parts (they reuse the main video when nothing changed)"
@@ -75,11 +85,13 @@ help:
 	@echo "  Scenes"
 	@echo "    make scene EP=01 S=0       render scene 0 in 480p and play it"
 	@echo "    make scene EP=01 S=2,3 Q=h render scenes 2 and 3 in 1080p60"
+	@echo "    make scene SERIES=engmath EP=01 S=2   the same in another series"
 	@echo "    make preview EP=01         whole episode in 480p (missing lines are silent)"
 	@echo ""
 	@echo "  Other"
-	@echo "    make list                  episodes and how much is recorded"
-	@echo "    make new N=02 NAME=Valid-Parentheses   create a new episode folder"
+	@echo "    make list                  every series and episode, and how much is recorded"
+	@echo "    make list SERIES=engmath   the same for one series"
+	@echo "    make new SERIES=engmath N=01 NAME=First-Order-ODEs   create a new episode folder"
 	@echo "    make branding              banner, logo, watermark, favicon in branding/"
 	@echo "    make check                 check ffmpeg, manim, LaTeX, ... are installed"
 	@echo "    make clean EP=01           delete renders/caches (keeps voice and output)"
@@ -91,34 +103,34 @@ help:
 	@echo ""
 
 list:
-	@$(STUDIO) list
+	@$(STUDIO) list --series "$(SERIES)"
 
 check:
 	@$(STUDIO) check
 
 new:
-	@$(STUDIO) new "$(N)" "$(NAME)"
+	@$(STUDIO) new "$(N)" "$(NAME)" --series "$(SERIES)"
 
 script:
-	@$(STUDIO) script $(EP)
+	@$(STUDIO) script $(WHICH)
 
 plan:
-	@$(STUDIO) plan $(EP)
+	@$(STUDIO) plan $(WHICH)
 
 voice:
-	@$(STUDIO) voice $(EP) $(VOICE_FLAGS)
+	@$(STUDIO) voice $(WHICH) $(VOICE_FLAGS)
 
 status:
-	@$(STUDIO) status $(EP)
+	@$(STUDIO) status $(WHICH)
 
 # one or more scenes; plays the result unless OPEN=0
 scene: voice
-	@$(STUDIO) scene $(EP) $(if $(S),-s $(S)) -q $(Q) --fallback $(FALLBACK) \
+	@$(STUDIO) scene $(WHICH) $(if $(S),-s $(S)) -q $(Q) --fallback $(FALLBACK) \
 		$(if $(filter 0,$(OPEN)),,--open)
 
 # whole episode, quick quality, missing lines as silence
 preview: voice
-	@$(STUDIO) render $(EP) $(RENDER_FLAGS)
+	@$(STUDIO) render $(WHICH) $(RENDER_FLAGS)
 
 # everything: main video + captions + shorts + thumbnails + posts (DRAFT=1 for a quick check)
 video: voice
@@ -126,7 +138,7 @@ video: voice
 
 # only the main YouTube video
 main: voice
-	@$(STUDIO) render $(EP) -q $(PUB_Q) --fallback $(PUB_FB) $(if $(OPEN),--open)
+	@$(STUDIO) render $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB) $(if $(OPEN),--open)
 
 shorts: voice
 	@$(PUBLISH) --only shorts
@@ -148,4 +160,4 @@ branding:
 	@$(PY) tools/branding.py
 
 clean:
-	@$(STUDIO) clean $(EP)
+	@$(STUDIO) clean $(WHICH)
