@@ -1,0 +1,22 @@
+# Settings shared by every episode of this series. Channel-wide settings are in ../channel.toml.
+#
+# Patterns can use {title}, {n} (episode number) and any field of episode.toml's [episode].
+# A part in [square brackets] is left out when a field inside it is empty.
+
+name    = "LeetCode, the weird way"        # shown on shorts and in the YouTube description
+alias   = "leetcode"                       # short name for make: SERIES=leetcode
+tagline = "The usual solution, then a surprising math idea that beats it."   # shown by `make list`
+
+# added to every episode's own hashtags
+hashtags = ["leetcode", "math", "python", "coding", "algorithms"]
+
+youtube_title  = "{title} | LeetCode the weird way #{n}"      # used by `make new`
+linkedin_intro = "[LeetCode #{leetcode} ({difficulty}) - ]a problem everyone knows, solved with {math_topic} instead of the usual approach."
+instagram_cta  = "Save this for your next interview 📌"        # optional last line of Reels captions
+
+# series-specific fields that `make new` writes into episode.toml
+[episode_fields]
+leetcode     = 0
+leetcode_url = ""
+difficulty   = ""
+math_topic   = ""

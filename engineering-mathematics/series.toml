@@ -1,0 +1,22 @@
+# Settings shared by every episode of this series. Channel-wide settings are in ../channel.toml.
+#
+# Patterns can use {title}, {n} (episode number) and any field of episode.toml's [episode].
+# A part in [square brackets] is left out when a field inside it is empty.
+
+name    = "Engineering Mathematics"        # shown on shorts and in the YouTube description
+alias   = "engmath"                        # short name for make: SERIES=engmath
+tagline = "The math behind engineering, one idea at a time."   # shown by `make list`
+
+# added to every episode's own hashtags
+hashtags = ["engineering", "math", "engineeringmathematics", "python", "manim"]
+
+youtube_title  = "{title} | Engineering Mathematics #{n}"     # used by `make new`
+linkedin_intro = "{title}, explained step by step with animations[ (chapter: {chapter})]."
+instagram_cta  = ""                                            # optional last line of Reels captions
+
+# series-specific fields that `make new` writes into episode.toml
+[episode_fields]
+chapter       = ""
+section       = ""
+book_refs     = []
+prerequisites = []
