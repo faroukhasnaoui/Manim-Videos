@@ -14,6 +14,10 @@ youtube_title  = "{title} | LeetCode the weird way #{n}"      # used by `make ne
 linkedin_intro = "[LeetCode #{leetcode} ({difficulty}) - ]a problem everyone knows, solved with {math_topic} instead of the usual approach."
 instagram_cta  = "Save this for your next interview 📌"        # optional last line of Reels captions
 
+# voice of the videos. Change it for one command with VOICE=me, VOICE=ai or VOICE=mix
+[voice]
+default = "me"      # me = my recordings | ai = ElevenLabs | mix = mine, else ai
+
 # series-specific fields that `make new` writes into episode.toml
 [episode_fields]
 leetcode     = 0
