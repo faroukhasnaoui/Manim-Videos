@@ -37,6 +37,16 @@ Use SI units, and show the unit of every number that comes from a real system.
   (t = 0, t → ∞).
 - Short, plain sentences that are easy to record.
 - Check every result with code (SymPy or a numerical solver) before it goes into a video.
+- Connect topics with a question, when there is a real one: "We saw [known idea]. But why / how /
+  what if [question]? To answer that, we need [new topic]." Don't force it.
+- Prerequisites: if a lesson or a topic needs another video, say so before it starts ("To understand
+  this well, first watch [lesson]"), show its title on screen, and list it in `prerequisites`.
+- Always say and show the name of a theorem, law or method (Pythagoras' theorem, the fundamental
+  theorem of arithmetic...).
+- Build every topic so it can be cut into a short (30 to 60 s): it stands alone, starts and ends on a
+  clean screen, and uses large, centred visuals. "We saw that..." is its own voice line, outside the
+  short. Add a `[[shorts]]` entry for each one in `episode.toml`.
+- End every lesson with the full mind map, then announce the exercises video and the next lesson.
 
 Usual scenes:
 
