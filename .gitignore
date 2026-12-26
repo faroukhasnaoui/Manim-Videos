@@ -17,6 +17,9 @@ branding/*.png
 
 # raw recordings (record/) are tracked on purpose: they can't be regenerated
 
+# reference books: copyrighted, never publish them
+engineering-mathematics/docs/*.pdf
+
 # OS / editor files
 .DS_Store
 *.swp
