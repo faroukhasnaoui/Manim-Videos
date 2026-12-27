@@ -159,6 +159,8 @@ class Episode:
         self.output_dir = self.path / "output"
         self.manifest_path = self.voice_dir / ".manifest.json"
         self.make_args = make_args(self.series, self.number)
+        self.prefix = self.name.split("-")[0]      # start of the names of the shorts
+        self.video = {}                            # one [[videos]] entry, when V= is given
 
     # ---- scenes and their voice lines (the scene code is the source of truth)
     def scenes(self):
@@ -940,7 +942,12 @@ def pick_video(ep, number):
     videos = tomllib.loads((ep.path / "episode.toml").read_text(encoding="utf-8")).get("videos", [])
     for v in videos:
         if v["number"] == str(number).strip():
-            v["name"] = f"{ep.name}_{v['number']}-" + re.sub(r"\W+", "-", v["title"]).strip("-")
+            slug = re.sub(r"\W+", "-", v["title"]).strip("-")
+            v["name"] = f"{ep.name}_{v['number']}-{slug}"
+            # everything of this video goes to its own folder: output/1.1-Integers/
+            ep.video, ep.output_dir = v, ep.path / "output" / f"{v['number']}-{slug}"
+            ep.prefix = f"{ep.name.split('-', 1)[-1]}-{v['number']}"
+            ep.make_args += f" V={v['number']}"
             return v
     die(f'video "{number}" not found in {ep.name}/episode.toml. Videos: '
         + (", ".join(v["number"] for v in videos) or "none"))
@@ -951,10 +958,19 @@ def main_video_path(ep, quality, final, name=None):
 
 
 def up_to_date(target, ep, voice_dir=None):
-    """True if target is newer than every scene, shared module and voice file."""
+    """True if target is newer than every scene, shared module and voice file. For one of the
+    [[videos]], only its own scenes and lines count: working on the next video (or adding its map to
+    a helper module) must not re-render an approved one. `make main V=` always renders again."""
     if not target.exists():
         return False
-    sources = [*ep.scenes_dir.glob("*.py"), *(voice_dir or ep.voice_dir).glob("*.wav"),
+    voice_dir = voice_dir or ep.voice_dir
+    if ep.video:
+        own = select_scenes(ep, ep.video["scenes"])
+        files = [f for _, f, _, _ in own]
+        wavs = [p for _, _, _, ls in own for fid, _ in ls if (p := voice_dir / f"{fid}.wav").exists()]
+    else:
+        files, wavs = ep.scenes_dir.glob("*.py"), voice_dir.glob("*.wav")
+    sources = [*files, *wavs,
                *(p for p in COMMON.glob("*.py") if p.name != "publish_scenes.py")]
     return all(p.stat().st_mtime <= target.stat().st_mtime for p in sources)
 
@@ -1036,9 +1052,8 @@ def cmd_tidy(args):
     """Delete drafts from output/: previews, raw copies and voice tests. Final videos, maps, shorts,
     thumbnails and posts stay."""
     ep = pick_episode(args)
-    video = ep.output_dir / "video"
-    old = [p for p in video.glob("*") if p.is_file() and ("_preview" in p.name or p.name.endswith((".raw.mp4", ".raw.voice")))]
-    old += [p for p in (ep.output_dir / "voice-test").glob("*") if p.is_file()]
+    old = [p for p in ep.output_dir.rglob("*") if p.is_file() and (
+        "_preview" in p.name or p.name.endswith((".raw.mp4", ".raw.voice")) or p.parent.name == "voice-test")]
     for p in sorted(old):
         print(f"  deleted {p.relative_to(ep.output_dir)}")
         p.unlink()
@@ -1050,7 +1065,14 @@ def cmd_tidy(args):
 def cmd_map(args):
     """The students' revision map of one video, as a 3840x2160 PNG."""
     ep = pick_episode(args)
-    video = pick_video(ep, args.video)
+    pick_video(ep, args.video)
+    out = make_map(ep)
+    if args.open:
+        open_file(out)
+
+
+def make_map(ep):
+    video = ep.video
     if not video.get("map"):
         die(f'video {video["number"]} has no map yet (map = "..." in episode.toml)')
     env = dict(os.environ)
@@ -1058,27 +1080,37 @@ def cmd_map(args):
     if subprocess.run(["manim", "render", "-s", "-qk", "--media_dir", str(ep.media_dir), "-o", video["map"],
                        "scenes/maps.py", video["map"]], cwd=ep.path, env=env).returncode != 0:
         die("rendering the map failed (see above)")
-    out = ep.output_dir / "maps" / f"{video['name']}_map.png"
+    out = ep.output_dir / f"{ep.prefix}-map.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ep.media_dir / "images" / "maps" / f"{video['map']}.png", out)
     print(f"Map: {out.relative_to(ROOT)}")
-    if args.open:
-        open_file(out)
+    return out
+
+
+def cmd_schedule(args):
+    """Add one video, its shorts and its posts to the publishing calendar."""
+    import calendar_plan
+    ep = pick_episode(args)
+    pick_video(ep, args.video)
+    calendar_plan.schedule(ep, args.start)
 
 
 def cmd_publish(args):
     """Main video (re-rendered only if something changed) + captions, shorts, thumbnails, posts."""
     import publish
     ep = pick_episode(args)
-    scenes = ep.scenes()
+    video = pick_video(ep, args.video) if args.video else {}
+    scenes = select_scenes(ep, video.get("scenes"))
     steps = args.only.split(",") if args.only else ["captions", "shorts", "thumbs", "posts"]
     bad = [s for s in steps if s not in ("captions", "shorts", "thumbs", "posts")]
     if bad:
         die(f"unknown step {bad[0]} (use captions, shorts, thumbs, posts)")
     started = time.time()
-    main, clips = build_main(ep, scenes, args.quality, args.fallback, args, reuse=True)
+    main, clips = build_main(ep, scenes, args.quality, args.fallback, args, reuse=True, name=video.get("name"))
+    if video.get("map") and not (ep.output_dir / f"{ep.prefix}-map.png").exists():
+        make_map(ep)
     publish.publish(ep, scenes, main, clips, probe_duration, steps, voice=made_with(main).split(":")[0])
-    print(f"\nDone in {fmt_s(time.time() - started)}. Next: {ep.path.relative_to(ROOT)}/output/PUBLISH.md")
+    print(f"\nDone in {fmt_s(time.time() - started)}. Next: {(ep.output_dir / 'PUBLISH.md').relative_to(ROOT)}")
     if args.open:
         open_file(ep.output_dir)
 
@@ -1214,7 +1246,13 @@ def main():
     p.add_argument("--open", action="store_true", help="show the picture when done")
     p.set_defaults(fn=cmd_map)
 
+    p = with_ep(sub.add_parser("schedule"))
+    p.add_argument("--video", required=True, help="one of the [[videos]] of episode.toml: 1.0")
+    p.add_argument("--start", default=None, help="earliest day, 2027-01-03 (default: after the last planned video)")
+    p.set_defaults(fn=cmd_schedule)
+
     p = with_yes(with_voice(with_ep(sub.add_parser("publish"))))
+    p.add_argument("--video", default=None, help="one of the [[videos]] of episode.toml: 1.0")
     p.add_argument("--only", default=None, help="captions,shorts,thumbs,posts (default: all)")
     p.add_argument("-q", "--quality", default="h", choices=list(QUALITY))
     p.add_argument("--fallback", default="error", choices=["silent", "gtts", "error"])

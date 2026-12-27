@@ -48,18 +48,19 @@ Farouk.
 **Videos, one at a time (27 December 2026)**
 18. Ep01 is split into short videos, 1.0 to 1.8: see "YouTube structure" in `docs/SERIES_PLAN.md`.
 19. For each video: build it, show a 480p preview, wait for his approval of the video **and its map**, then
-    render it in 1080p for YouTube, update the table in `docs/SERIES_PLAN.md`, run `make tidy` (he wants only
-    final videos and maps in `output/`), commit and push. Only then start the next video.
+    fill its `[[videos]]` block (title, hook, summary, key_points, tags, thumbnail,
+    chapters) and a `caption` for each of its `[[shorts]]`, run `make video V=` (1080p, transcript, shorts, covers,
+    thumbnails, posts) and `make schedule V=`, look at the pictures and texts, update the table in `docs/SERIES_PLAN.md`, run `make tidy` (he wants no
+    drafts in `output/`), commit and push. Only then start the next video.
     Also add the approved map to the students' page: copy the PNG and a 1200 px JPG to `site/maps/`, add an
-    `<article>` in `site/index.html`, commit, `make site`. Never publish a map he hasn't approved. Every video
+    `<article id="1.x">` in `site/index.html` (descriptions link to `#1.x`), commit, `make site`. Never publish a map he hasn't approved. Every video
     description links to https://faroukhasnaoui.github.io/Manim-Videos/ . Later, with 3 or 4 maps: an optional
     newsletter form there (Kit), offering all the maps as one PDF.
 20. Each video ends with a one-page revision map, then "next video: 1.x" stays on screen for 6 s (YouTube's end
     screen). The map's content is `REVISION` in `scenes/arith.py`, used by the scene and by the students' PNG
     (`scenes/maps.py`).
 21. When you reach a video, replace "Section two", "in section five" and similar in its lines: s2_01, s2_18,
-    s3_01, s3_15, s3_35, s4_01, s4_45, s5_01. Integers (1.1) is already built this way, but its new
-    lines s1_01 and s1_61 to s1_65 have no voice yet.
+    s3_01, s3_15, s3_35, s4_01, s4_45, s5_01.
 
 ## 3. Voice and credits
 
@@ -76,6 +77,8 @@ Farouk.
 - `voice-ai/` is ignored by Git and costs credits to remake. Never delete it.
 - Write narration for a voice: numbers in words ("zero point six two five"), `H C F` and `L C M` with
   spaces, short sentences of different lengths.
+- The last voice line of a video says that the answer comes in the next video ("...we need factors and primes,
+  which we will see in the next video.").
 - **Never say a result alone as its own sentence** ("...is five plus three. Eight."): it sounds unnatural.
   Join it: "which is eight", "which equals eight", "and we get eight", "that makes eight". Vary them.
   Fixed in sections 1 to 5. All 261 lines of sections 0 to 5 have v4 audio (27 December).
@@ -100,7 +103,7 @@ Files: `engineering-mathematics/Ep01-Arithmetic/`. Helpers are in `scenes/arith.
 | Scene | Section | Lines | Status |
 |---|---|---|---|
 | 0 | Introduction: why we need arithmetic | s0_01 to s0_11 | video 1.0, approved, final made |
-| 1 | Integers | s1_01 to s1_65 | built as video 1.1, preview not shown yet |
+| 1 | Integers | s1_01 to s1_65 | video 1.1, approved, final made |
 | 2 | Factors and primes | s2_01 to s2_40 | built, approved |
 | 3 | Fractions, ratios and percentages | s3_01 to s3_53 | built, approved |
 | 4 | Decimals | s4_01 to s4_49 | built, no edits requested yet |

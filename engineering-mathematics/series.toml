@@ -10,6 +10,8 @@ tagline = "The math behind engineering, one idea at a time." # shown by `make li
 # added to every episode's own hashtags
 hashtags = ["engineering", "math", "engineeringmathematics", "python", "manim"]
 
+maps_url = "https://faroukhasnaoui.github.io/Manim-Videos/" # the students' revision maps, linked in every description
+playlist_url = "" # the YouTube playlist, once it exists
 instagram_cta = "" # optional last line of Reels captions
 linkedin_intro = "{title}, explained step by step with animations[ (chapter: {chapter})]." 
 youtube_title = "{title} | Engineering Mathematics #{n}" # used by `make new`

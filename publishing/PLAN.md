@@ -1,0 +1,158 @@
+# Publishing plan
+
+Made by `make schedule`. Tick `[x]` what is published: your ticks are kept when new videos are added.
+All times are your computer's local time.
+
+- **Last video planned:** 1.1 Integers, Sunday 03 January 2027
+- **Last post planned:** Sunday 10 January 2027
+- **Still to publish:** 29 of 29 posts
+
+## Why this order
+
+1. **Two videos a week, always on the same days.** People and YouTube learn when to expect you.
+2. **One short a day, never at the same hour as a video.** Each short brings people to its full video for
+   days after it comes out.
+3. **A new series starts with two videos on the same day,** so the introduction has a next video to click.
+4. **LinkedIn on weekday mornings,** with the short uploaded directly, not only a link.
+5. **After 4 weeks, look at YouTube Studio → Audience → "When your viewers are on YouTube"** and change the
+   hours in `[publishing]` in `channel.toml`. Your own numbers are better than any general advice.
+
+## For every video
+
+1. Upload it to YouTube early, with visibility **Schedule** and the date below. Add the thumbnail, the subtitles
+   (.srt) and the playlists.
+2. Copy its link into `youtube_url` in `episode.toml` and run `make posts` for that video, so every post has the link.
+3. Add an end screen with the next video and the playlist, and pin a comment with a question and the map link.
+4. For each short, set **Related video** to its full video.
+5. Answer comments in the first hour.
+
+## Calendar
+
+### Sunday 03 January 2027
+
+- [ ] **10:00 · YouTube** · Video 1.0 Introduction <!-- engmath-1.0-video-0 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/video/Ep01-Arithmetic_1.0-Introduction_1080p60.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/thumbnails/youtube_1280x720.png`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/video/Ep01-Arithmetic_1.0-Introduction_1080p60.srt`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/youtube.md`
+- [ ] **10:30 · YouTube** · Video 1.1 Integers <!-- engmath-1.1-video-0 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/video/Ep01-Arithmetic_1.1-Integers_1080p60.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/youtube_1280x720.png`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/video/Ep01-Arithmetic_1.1-Integers_1080p60.srt`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md`
+- [ ] **11:00 · Facebook** · Page post for 1.0 Introduction <!-- engmath-1.0-page-1 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/thumbnails/youtube_1280x720.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/facebook.md (page post)`
+- [ ] **11:30 · Facebook** · Page post for 1.1 Integers <!-- engmath-1.1-page-1 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/youtube_1280x720.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/facebook.md (page post)`
+
+### Monday 04 January 2027
+
+- [ ] **09:00 · LinkedIn** · Post for 1.0 Introduction <!-- engmath-1.0-linkedin-2 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/linkedin.md`
+- [ ] **12:00 · Instagram + Facebook** · Revision map of 1.0 Introduction <!-- engmath-1.0-map-3 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/Arithmetic-1.0-map.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/instagram.md (map post)`
+- [ ] **18:00 · YouTube Shorts + X** · Short 1 of 1.0 Introduction: why arithmetic <!-- engmath-1.0-short-4 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/youtube.md (Short 1) and x.md (Post 1)`
+- [ ] **19:00 · TikTok** · Short 1 of 1.0 Introduction: why arithmetic <!-- engmath-1.0-tiktok-5 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/tiktok.md (Short 1)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 1 of 1.0 Introduction: why arithmetic <!-- engmath-1.0-reels-6 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/instagram.md and facebook.md (Short 1)`
+
+### Tuesday 05 January 2027
+
+- [ ] **09:00 · LinkedIn** · Post for 1.1 Integers <!-- engmath-1.1-linkedin-2 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short1-minus-times-minus.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/linkedin.md`
+- [ ] **12:00 · Instagram + Facebook** · Revision map of 1.1 Integers <!-- engmath-1.1-map-3 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/Arithmetic-1.1-map.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md (map post)`
+- [ ] **18:00 · YouTube Shorts + X** · Short 1 of 1.1 Integers: minus times minus <!-- engmath-1.1-short-4 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short1-minus-times-minus.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 1) and x.md (Post 1)`
+- [ ] **19:00 · TikTok** · Short 1 of 1.1 Integers: minus times minus <!-- engmath-1.1-tiktok-5 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short1-minus-times-minus.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short1-minus-times-minus-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 1)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 1 of 1.1 Integers: minus times minus <!-- engmath-1.1-reels-6 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short1-minus-times-minus.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short1-minus-times-minus-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 1)`
+
+### Wednesday 06 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 2 of 1.1 Integers: subtract a negative <!-- engmath-1.1-short-7 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short2-subtract-a-negative.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 2) and x.md (Post 2)`
+- [ ] **19:00 · TikTok** · Short 2 of 1.1 Integers: subtract a negative <!-- engmath-1.1-tiktok-8 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short2-subtract-a-negative.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short2-subtract-a-negative-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 2)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 2 of 1.1 Integers: subtract a negative <!-- engmath-1.1-reels-9 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short2-subtract-a-negative.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short2-subtract-a-negative-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 2)`
+
+### Thursday 07 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 3 of 1.1 Integers: order of operations <!-- engmath-1.1-short-10 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short3-order-of-operations.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 3) and x.md (Post 3)`
+- [ ] **19:00 · TikTok** · Short 3 of 1.1 Integers: order of operations <!-- engmath-1.1-tiktok-11 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short3-order-of-operations.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short3-order-of-operations-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 3)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 3 of 1.1 Integers: order of operations <!-- engmath-1.1-reels-12 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short3-order-of-operations.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short3-order-of-operations-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 3)`
+
+### Friday 08 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 4 of 1.1 Integers: left to right <!-- engmath-1.1-short-13 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short4-left-to-right.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 4) and x.md (Post 4)`
+- [ ] **19:00 · TikTok** · Short 4 of 1.1 Integers: left to right <!-- engmath-1.1-tiktok-14 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short4-left-to-right.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short4-left-to-right-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 4)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 4 of 1.1 Integers: left to right <!-- engmath-1.1-reels-15 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short4-left-to-right.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short4-left-to-right-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 4)`
+
+### Saturday 09 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 5 of 1.1 Integers: distributive law <!-- engmath-1.1-short-16 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short5-distributive-law.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 5) and x.md (Post 5)`
+- [ ] **19:00 · TikTok** · Short 5 of 1.1 Integers: distributive law <!-- engmath-1.1-tiktok-17 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short5-distributive-law.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short5-distributive-law-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 5)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 5 of 1.1 Integers: distributive law <!-- engmath-1.1-reels-18 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short5-distributive-law.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short5-distributive-law-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 5)`
+
+### Sunday 10 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 6 of 1.1 Integers: check the calculator <!-- engmath-1.1-short-19 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short6-check-the-calculator.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 6) and x.md (Post 6)`
+- [ ] **19:00 · TikTok** · Short 6 of 1.1 Integers: check the calculator <!-- engmath-1.1-tiktok-20 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short6-check-the-calculator.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short6-check-the-calculator-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 6)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 6 of 1.1 Integers: check the calculator <!-- engmath-1.1-reels-21 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short6-check-the-calculator.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short6-check-the-calculator-cover.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 6)`

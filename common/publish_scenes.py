@@ -80,8 +80,9 @@ class Thumbnail(Scene):
         m = 0.06 * min(W, H) + 0.25                           # margin
 
         title = VGroup(*[T(l, 140, bold=True)
-                         for l in wrap(CFG.get("title", ""), 4 if portrait else 12)])
-        title.arrange(DOWN, aligned_edge=LEFT if landscape else ORIGIN, buff=0.1)
+                         for l in wrap(CFG.get("title", ""), CFG.get("wrap") or (4 if portrait else 12))])
+        title.arrange(DOWN, aligned_edge=LEFT if landscape else ORIGIN,
+                      buff=0.45 if CFG.get("wrap") else 0.1)
         sub = T(CFG.get("subtitle", ""), 70, TARGET_COLOR, bold=True) if CFG.get("subtitle") else VGroup()
         formula = (MathTex(CFG["formula"], color=NUM_COLOR, font_size=96)
                    if CFG.get("formula") else VGroup())

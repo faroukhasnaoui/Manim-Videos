@@ -31,12 +31,68 @@ number = "1.0"
 title  = "Introduction"
 scenes = "0"
 map    = "Map0"
+youtube_url   = ""   # paste after uploading, then: make posts SERIES=engmath EP=01 V=1.0
+youtube_title = "Arithmetic from Zero: What You Will Learn | Arithmetic 1.0"
+hook    = "Everything in engineering mathematics is built on arithmetic. This series explains it from zero."
+summary = """
+Seven lessons and one exercises video, with pictures and the reason behind every rule. This introduction shows why
+arithmetic matters, and the map of what we will learn.
+"""
+key_points = [
+  "What arithmetic is, and why algebra and calculus are built on it",
+  "Where engineers use it every day",
+  "The map of the whole series, video by video",
+]
+hashtags = ["arithmetic", "learnmath"]
+tags     = ["arithmetic", "arithmetic from zero", "learn math from scratch", "engineering mathematics", "math basics"]
+
+[videos.thumbnail]
+title    = "ARITHMETIC"
+subtitle = "Start from zero"
+formula  = '+ \;\; - \;\; \times \;\; \div'
+badge    = "Arithmetic 1.0"
+frame    = "s0_11"
 
 [[videos]]
 number = "1.1"
 title  = "Integers"
 scenes = "1"
 map    = "Map1"
+same_day_as   = "1.0"   # published together, so the introduction has a next video
+youtube_url   = ""   # paste after uploading, then: make posts SERIES=engmath EP=01 V=1.1
+youtube_title = "Integers: Why Minus Times Minus Is Plus | Arithmetic 1.1"
+hook    = "Why does minus times minus give plus? Every rule of integers, with the reason behind it."
+summary = """
+Integers, explained step by step with pictures: place value, the number line, negative numbers, the order of
+operations, the laws of arithmetic, and how to check a result by estimating.
+"""
+key_points = [
+  "Place value and the number line",
+  "Adding and subtracting negative numbers",
+  "Why minus times minus is plus",
+  "The order of operations, and a common mistake",
+  "The commutative, associative and distributive laws",
+  "Rounding and estimating, to check a calculator",
+]
+hashtags = ["integers", "learnmath"]
+tags     = ["integers", "negative numbers", "minus times minus", "order of operations", "distributive law", "place value", "arithmetic", "engineering mathematics"]
+
+[videos.thumbnail]
+title    = "WHY PLUS?"
+subtitle = "Minus times minus"
+formula  = '(-1) \times (-2) = +2'
+badge    = "Arithmetic 1.1"
+frame    = "s1_24"
+
+[videos.chapters]        # first voice line of each chapter
+s1_01 = "Place value"
+s1_06 = "The number line and negative numbers"
+s1_11 = "Adding and subtracting"
+s1_18 = "Multiplying and dividing: the sign rules"
+s1_28 = "The order of operations"
+s1_39 = "Three laws of arithmetic"
+s1_50 = "Rounding and estimating"
+s1_61 = "Revision map"
 
 [[videos]]
 number = "1.2"
@@ -73,24 +129,55 @@ formula  = '(-1) \times (-2) = +2'
 badge    = "Lesson 1"
 frame    = "s1_46"
 
-# one short per topic: starts at the question, ends on the result
+# one short per topic: starts at the question, ends on the result. caption = the text of its posts
+[[shorts]]
+name  = "why-arithmetic"
+title = "Why engineers need arithmetic"
+from  = "s0_01"
+to    = "s0_08"
+caption = "One small mistake in a calculation, and everything after it is wrong. That is why we start here."
+
 [[shorts]]
 name  = "minus-times-minus"
 title = "Why minus times minus is plus"
 from  = "s1_20"
 to    = "s1_24"
+caption = "Don't learn the rule by heart. Follow the pattern for 30 seconds, and it leaves no other choice."
+
+[[shorts]]
+name  = "subtract-a-negative"
+title = "5 − (−3) = ?"
+from  = "s1_13"
+to    = "s1_15"
+caption = "Think of money: taking away a debt is the same as gaining."
 
 [[shorts]]
 name  = "order-of-operations"
 title = "2 + 3 × 4 = ?"
 from  = "s1_28"
 to    = "s1_32"
+caption = "20 or 14? If everyone chooses their own order, everyone gets a different answer."
+
+[[shorts]]
+name  = "left-to-right"
+title = "20 − 12 ÷ 4 × 2"
+from  = "s1_33"
+to    = "s1_35"
+caption = "Many people do 4 × 2 first. Here is why that is a mistake."
 
 [[shorts]]
 name  = "distributive-law"
 title = "6 × 104 in your head"
 from  = "s1_45"
 to    = "s1_48"
+caption = "One rectangle, cut in two pieces, and you can do it without a calculator."
+
+[[shorts]]
+name  = "check-the-calculator"
+title = "39 × 52 = 208. True?"
+from  = "s1_55"
+to    = "s1_56"
+caption = "Round, multiply, compare. A quick check that catches a wrong key on your calculator."
 
 [[shorts]]
 name  = "prime-factors"

@@ -10,6 +10,15 @@ website = "https://faroukhasnaoui.tech"
 font    = ""                           # font for thumbnails/shorts/captions; "" = system default sans
 default_series = "leetcode"            # used by make when SERIES= is not given
 
+# days and hours of `make schedule`, in the time of this computer
+[publishing]
+video_slots = { sunday = "10:00", wednesday = "16:00" }
+short    = "18:00"                     # YouTube Shorts and X, one a day
+tiktok   = "19:00"
+reels    = "20:00"                     # Instagram and Facebook
+linkedin = "09:00"                     # weekdays only
+map      = "12:00"                     # the revision map as a picture
+
 [links]                                # leave "" for platforms you don't use
 youtube   = "https://youtube.com/@farouk.hasnaoui"
 tiktok    = "https://tiktok.com/@faroukhasnaoui.tech"

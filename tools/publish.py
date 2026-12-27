@@ -41,7 +41,7 @@ def load_config(ep):
             except tomllib.TOMLDecodeError as e:
                 sys.exit(f"\nError in {p.relative_to(ROOT)}: {e}")
     ch, epc = read(ROOT / "channel.toml"), read(ep.path / "episode.toml")
-    series = {"name": "", "hashtags": [], "linkedin_intro": "", "instagram_cta": "",
+    series = {"name": "", "hashtags": [], "linkedin_intro": "", "instagram_cta": "", "maps_url": "", "playlist_url": "",
               **read(ep.path.parent / "series.toml")}
     channel = {"name": "", "handle": "", "tagline": "", "website": "", "font": "",
                **ch.get("channel", {}), "series": series["name"]}
@@ -53,6 +53,14 @@ def load_config(ep):
                "youtube_url": "", "hashtags": [], "tags": [],
                "chapter": "", "section": "", "book_refs": [], "prerequisites": [], **e}
     episode["summary"] = " ".join(episode["summary"].split())
+    v = ep.video          # one of the [[videos]]: its own texts replace those of the folder
+    if v:
+        topic = ep.name.split("-", 1)[-1].replace("-", " ")
+        episode.update({"youtube_url": "", "youtube_title": v["title"], "hook": "", "summary": "", "key_points": [],
+                        **{k: x for k, x in v.items() if k in episode},
+                        "title": f"{topic} {v['number']}, {v['title']}"})
+        episode["summary"] = " ".join(episode["summary"].split())
+    episode["map_url"] = f"{series['maps_url']}#{v['number']}" if v.get("map") and series.get("maps_url") else ""
     tags = []
     own, always = list(episode["hashtags"]), list(series["hashtags"])
     for t in own[:1] + always + own[1:]:          # e.g. #twosum #leetcode #math ... first
@@ -60,10 +68,12 @@ def load_config(ep):
         if t and t.lower() not in [x.lower() for x in tags]:
             tags.append(t)
     thumb = {"title": title.upper(), "subtitle": "", "formula": "", "badge": "",
-             "frame": None, **epc.get("thumbnail", {})}
+             "frame": None, **epc.get("thumbnail", {}), **v.get("thumbnail", {})}
+    own_scenes = tuple(f"s{n.strip()}_" for n in str(v.get("scenes", "")).split(","))
+    shorts = [s for s in epc.get("shorts", []) if not v or s.get("from", "").startswith(own_scenes)]
     return {"channel": channel, "series": series, "links": ch.get("links", {}), "episode": episode,
             "hashtags": tags, "chapters": {str(k): v for k, v in epc.get("chapters", {}).items()},
-            "thumbnail": thumb, "shorts": epc.get("shorts", []), "number": ep.number}
+            "line_chapters": v.get("chapters", {}), "thumbnail": thumb, "shorts": shorts, "number": ep.number}
 
 
 # ============================================================================ timeline
@@ -128,6 +138,8 @@ def build_timeline(scenes, clips, probe):
                                 "fid": None, "scene": num})
             spans.append((num, f, offset, dur))
             offset += dur
+    for e in entries:       # written with spaces only for the AI voice
+        e["text"] = re.sub(r"\bH C F\b", "HCF", re.sub(r"\bL C M\b", "LCM", e["text"]))
     return entries, spans, offset
 
 
@@ -140,6 +152,17 @@ def line_span(entries, fid):
     """(start, end) of a voice line, across all of its subtitle pieces."""
     hits = [e for e in entries if e["fid"] == fid]
     return (hits[0]["start"], hits[-1]["end"]) if hits else None
+
+
+def write_transcript(entries, path):
+    """The narration as plain text, one paragraph per subject change (a pause of 1 s or more)."""
+    out, last = [[]], None
+    for e in entries:
+        if last is not None and e["start"] - last > 1.0 and out[-1]:
+            out.append([])
+        out[-1].append(e["text"])
+        last = e["end"]
+    path.write_text("\n\n".join(" ".join(p) for p in out) + "\n", encoding="utf-8")
 
 
 def fmt_clock(t):
@@ -254,7 +277,7 @@ def make_shorts(ep, cfg, main, entries, total, probe):
         vh = int(round(SHORT_W * ih / crop_w / 2)) * 2
         top, bottom = VIDEO_TOP, VIDEO_TOP + vh
         dur = t1 - t0
-        out = out_dir / f"{ep.name.split('-')[0]}-short{k}-{name}.mp4"
+        out = out_dir / f"{ep.prefix}-short{k}-{name}.mp4"
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             render_still("ShortOverlay", {
@@ -284,7 +307,18 @@ def make_shorts(ep, cfg, main, entries, total, probe):
                 "  (over 90 s: too long for Reels, shorten from/to)")
         print(f"  short {k}: {out.relative_to(ROOT)}  {d:.0f} s{note}")
         made.append({"file": out, "title": s.get("title", ""), "name": name, "duration": d,
-                     "from": s.get("from"), "to": s.get("to"), "start": t0})
+                     "caption": s.get("caption", ""), "from": s.get("from"), "to": s.get("to"), "start": t0})
+    if ep.video:            # a cover for each short, instead of one cover for all of them
+        for m in made:
+            frame = m["file"].with_suffix(".frame.png")
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{m['start'] + 0.72 * m['duration']:.2f}",
+                            "-i", str(main), "-frames:v", "1", str(frame)], check=True)
+            cover = m["file"].with_name(m["file"].stem + "-cover.png")
+            render_still("Thumbnail", {"title": m["title"], "wrap": max(14, len(m["title"])) if len(m["title"]) < 16 else 14, "badge": cfg["thumbnail"].get("badge", ""),
+                                       "channel": cfg["channel"]["name"], "font": cfg["channel"]["font"],
+                                       "frame_png": str(frame), "safe": SAFE["tiktok"]}, (SHORT_W, SHORT_H), cover, ep)
+            frame.unlink()
+            print(f"  cover: {cover.relative_to(ROOT)}")
     return made
 
 
@@ -351,7 +385,7 @@ MADE_WITH = {   # LinkedIn sentence, by the voice the video was made with
            "Part of the voice is made with ElevenLabs."}
 
 
-def make_posts(ep, cfg, spans, total, shorts, voice="me"):
+def make_posts(ep, cfg, spans, total, shorts, voice="me", entries=()):
     e, ch, links, series = cfg["episode"], cfg["channel"], cfg["links"], cfg["series"]
     tags = cfg["hashtags"]
     hashtags = lambda n: " ".join(f"#{t}" for t in tags[:n])
@@ -375,20 +409,36 @@ def make_posts(ep, cfg, spans, total, shorts, voice="me"):
     for num, f, start, dur in spans:
         name = cfg["chapters"].get(str(num)) or f.stem.split("_", 1)[-1].replace("_", " ").title()
         chapters.append(f"{fmt_clock(start)} {name}")
-    if len(chapters) < 3 or any(d < 10 for *_, d in spans):
+    if cfg["line_chapters"]:                              # chapters inside one scene: line id -> name
+        starts = [(line_span(entries, fid), name) for fid, name in cfg["line_chapters"].items()]
+        starts = [(0.0 if i == 0 else span[0], name) for i, (span, name) in enumerate(starts) if span]
+        chapters = [f"{fmt_clock(t)} {name}" for t, name in starts]
+        ends = [t for t, _ in starts[1:]] + [total]
+        if len(starts) < 3 or any(b - a < 10 for (a, _), b in zip(starts, ends)):
+            warnings.append("YouTube chapters need 3+ chapters of 10 s or more")
+    elif ep.video:
+        chapters = []
+    elif len(chapters) < 3 or any(d < 10 for *_, d in spans):
         warnings.append("YouTube chapters need 3+ chapters of 10 s or more")
+
+    say = lambda s: s.get("caption") or e["hook"]          # each short can have its own caption
+    get_map = f"Free revision map: {e['map_url']}" if e["map_url"] else ""
 
     out_dir = ep.output_dir / "posts"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     def write(name, text):
+        if ep.video:                                       # this video has its own folder
+            text = text.replace("`output/", "`")
         (out_dir / name).write_text(text.strip() + "\n", encoding="utf-8")
 
     # ---- YouTube
     desc = "\n\n".join(filter(None, [
         e["hook"], e["summary"],
+        f"Free revision map of this video (PNG): {e['map_url']}" if e["map_url"] else "",
+        f"All the videos of the series: {series['playlist_url']}" if series.get("playlist_url") else "",
         f"In this video:\n{points}" if points else "",
-        "Chapters:\n" + "\n".join(chapters),
+        "Chapters:\n" + "\n".join(chapters) if chapters else "",
         course,
         "\n".join(filter(None, [f"Problem: {e['leetcode_url']}" if e["leetcode_url"] else "",
                                 f"Code: {e['code_url']}" if e["code_url"] else "",
@@ -407,10 +457,10 @@ def make_posts(ep, cfg, spans, total, shorts, voice="me"):
     for k, s in enumerate(shorts, 1):
         t = f"{s['title']} #shorts"
         yt_shorts += (f"\n\n### Short {k}: {s['file'].name}\n\n**Title** ({len(t)}/100)\n\n{t}\n\n"
-                      f"**Description**\n\n{blocks(lines(s['title'], e['hook'], f'Full video: {yt}'), hashtags(4))}")
+                      f"**Description**\n\n{blocks(lines(s['title'], say(s), f'Full video: {yt}', get_map), hashtags(4))}")
     write("youtube.md", f"""# YouTube
 
-## Main video: {ep.name}
+## Main video: {e['title']}
 
 **Title** ({len(e['youtube_title'])}/100)
 
@@ -442,23 +492,27 @@ Add an end screen pointing to the next episode and the Shorts.
 
     write("tiktok.md", "# TikTok\n\nCover: `output/thumbnails/tiktok_1080x1920.png` "
           "(everything sits in the middle, so the profile grid doesn't cut it).\n\n" + per_short(lambda s:
-          blocks(lines(f"{s['title']} 🤯", e["hook"], f"Full video on YouTube: {ch['handle']}"),
+          blocks(lines(s["title"] if s.get("caption") else f"{s['title']} 🤯", say(s),
+                       f"Full video on YouTube: {ch['handle']}"),
                  f"{hashtags(6)} #fyp")))
     write("instagram.md", "# Instagram (Reels)\n\nCover: `output/thumbnails/vertical_1080x1920.png`; "
           "grid crop: `portrait_1080x1350.png`.\n\n" + per_short(lambda s:
-          blocks(s["title"], e["hook"], arrows,
-                 lines("Full video on YouTube (link in bio).", series["instagram_cta"]), hashtags(10))))
+          blocks(s["title"], say(s), "" if s.get("caption") else arrows,
+                 lines("Full video on YouTube (link in bio).", series["instagram_cta"]), hashtags(10))) +
+          (f"\n\n## Map post (picture)\n\nImage: `{ep.prefix}-map.png`\n\n```\n" +
+           blocks(f"{e['title']}: everything on one page.", "Save it for your revision. The full size is free, "
+                  f"link in bio.\n{e['map_url']}", hashtags(10)) + "\n```" if e["map_url"] else ""))
     write("facebook.md", "# Facebook (Reels + page post)\n\n" + per_short(lambda s:
-          blocks(lines(s["title"], e["hook"], f"Full video: {yt}"), hashtags(4))) +
+          blocks(lines(s["title"], say(s), f"Full video: {yt}", get_map), hashtags(4))) +
           f"\n\n## Page post for the main video\n\n```\n"
-          f"{blocks(e['hook'], e['summary'], f'Watch: {yt}', hashtags(4))}\n```\nImage: `output/thumbnails/youtube_1280x720.png`")
+          f"{blocks(e['hook'], e['summary'], lines(f'Watch: {yt}', get_map), hashtags(4))}\n```\nImage: `output/thumbnails/youtube_1280x720.png`")
 
     # ---- LinkedIn (recruiters read this one)
     # key points as ". point" lines (no arrows), no closing question
     dots = "\n".join(f". {k}" for k in e["key_points"])
     li = blocks(e["hook"], intro, dots,
                 MADE_WITH[voice],
-                lines(f"Full video: {yt}", f"Code: {e['code_url']}" if e["code_url"] else ""),
+                lines(f"Full video: {yt}", get_map, f"Code: {e['code_url']}" if e["code_url"] else ""),
                 hashtags(5))
     write("linkedin.md", f"# LinkedIn\n\nPost with the short `{shorts[0]['file'].name if shorts else 'video'}` "
           f"uploaded natively (native video gets more reach than a YouTube link), or with "
@@ -467,7 +521,7 @@ Add an end screen pointing to the next episode and the Shorts.
     # ---- X (280 characters)
     xs = []
     for k, s in enumerate(shorts or [{"title": e["title"]}], 1):
-        t = blocks(s["title"], e["hook"], yt, hashtags(2))
+        t = blocks(s["title"], say(s), yt, hashtags(2))
         if len(t) > 280:
             t = f"{s['title']}\n\n{yt}\n\n{hashtags(2)}"
         xs.append(f"## Post {k} ({len(t)}/280)\n\n```\n{t}\n```")
@@ -483,7 +537,7 @@ def write_checklist(ep, cfg, main, srt, shorts, thumbs):
     rel = lambda p: p.relative_to(ep.path).as_posix()
     short_list = "\n".join(f"  - [ ] `{rel(s['file'])}` ({s['duration']:.0f} s): {s['title']}"
                            for s in shorts) or "  - (none)"
-    text = f"""# {ep.name} · publishing checklist
+    text = f"""# {cfg['episode']['title']} · publishing checklist
 
 Texts for every platform are in `output/posts/` (copy and paste).
 After uploading to YouTube, put the link in episode.toml (`youtube_url = "..."`) and run
@@ -492,7 +546,7 @@ After uploading to YouTube, put the link in episode.toml (`youtube_url = "..."`)
 ## 1. YouTube (desktop + TV)
 - [ ] Video `{rel(main)}`
 - [ ] Thumbnail `output/thumbnails/youtube_1280x720.png`
-- [ ] Subtitles `{rel(srt)}` (English, with timing)
+- [ ] Subtitles `{rel(srt)}` (English, with timing); plain text: `{rel(srt.with_name(srt.stem + '_transcript.txt'))}`
 - [ ] Title, description, tags, chapters: `output/posts/youtube.md`
 
 ## 2. Shorts (phones): YouTube Shorts, TikTok, Instagram Reels, Facebook Reels
@@ -509,6 +563,8 @@ After uploading to YouTube, put the link in episode.toml (`youtube_url = "..."`)
 - `output/thumbnails/square_1080x1080.png`: Facebook / LinkedIn / X image posts
 - `output/thumbnails/portrait_1080x1350.png`: Instagram feed post
 """
+    if ep.video:
+        text = text.replace("`output/", "`").replace("episode.toml (", "its [[videos]] block in episode.toml (")
     (ep.output_dir / "PUBLISH.md").write_text(text, encoding="utf-8")
     print(f"  checklist: {(ep.output_dir / 'PUBLISH.md').relative_to(ROOT)}")
 
@@ -518,19 +574,20 @@ def publish(ep, scenes, main, clips, probe, steps=("captions", "shorts", "thumbs
             voice="me"):
     cfg = load_config(ep)
     entries, spans, total = build_timeline(scenes, clips, probe)
-    print(f"\nPublishing kit for {ep.name}:")
+    print(f"\nPublishing kit for {ep.video.get('name', ep.name)}:")
     srt = main.with_suffix(".srt")
     write_srt(entries, srt)
-    print(f"  captions: {srt.relative_to(ROOT)} ({len(entries)} lines)")
+    write_transcript(entries, srt.with_name(srt.stem + "_transcript.txt"))
+    print(f"  captions + transcript: {srt.relative_to(ROOT)} ({len(entries)} lines)")
     shorts = make_shorts(ep, cfg, main, entries, total, probe) if "shorts" in steps else []
     if "shorts" not in steps:          # posts still need the list of existing shorts
         for k, s in enumerate(cfg["shorts"], 1):
             name = re.sub(r"[^\w-]+", "-", s.get("name", f"short{k}")).strip("-")
-            f = ep.output_dir / "shorts" / f"{ep.name.split('-')[0]}-short{k}-{name}.mp4"
+            f = ep.output_dir / "shorts" / f"{ep.prefix}-short{k}-{name}.mp4"
             if f.exists():
                 shorts.append({"file": f, "title": s.get("title", ""), "name": name,
-                               "duration": probe(f)})
+                               "caption": s.get("caption", ""), "duration": probe(f)})
     thumbs = make_thumbnails(ep, cfg, main, entries, total) if "thumbs" in steps else []
     if "posts" in steps:
-        make_posts(ep, cfg, spans, total, shorts, voice)
+        make_posts(ep, cfg, spans, total, shorts, voice, entries)
     write_checklist(ep, cfg, main, srt, shorts, thumbs)

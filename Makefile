@@ -59,7 +59,7 @@ export ROOMTONE ROOMTONE_DB
 # quality + voice rule for the publishing targets (video, main, shorts, thumbs, posts)
 PUB_Q  = $(if $(DRAFT),l,$(if $(filter l,$(Q)),h,$(Q)))
 PUB_FB = $(if $(DRAFT),silent,error)
-PUBLISH = $(STUDIO) publish $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB) $(VOICE_ARG) $(YES_ARG)
+PUBLISH = $(STUDIO) publish $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB) $(VOICE_ARG) $(YES_ARG) $(VIDEO_ARG)
 VOICE_ARG = $(if $(VOICE),--voice "$(VOICE)") $(MODEL_ARG)
 YES_ARG   = $(if $(YES),--yes)
 
@@ -70,7 +70,7 @@ RENDER_FLAGS = $(if $(S),-s $(S)) -q $(Q) --fallback $(FALLBACK) $(if $(OPEN),--
                $(VOICE_ARG) $(YES_ARG) $(VIDEO_ARG)
 
 .DEFAULT_GOAL := help
-.PHONY: map tidy site help list check new script plan voice voice-auto tts status scene preview video main shorts thumbs \
+.PHONY: schedule map tidy site help list check new script plan voice voice-auto tts status scene preview video main shorts thumbs \
         posts captions branding all clean
 
 help:
@@ -116,6 +116,7 @@ help:
 	@echo "    make scene EP=01 S=2,3 Q=h render scenes 2 and 3 in 1080p60"
 	@echo "    make scene SERIES=engmath EP=01 S=2   the same in another series"
 	@echo "    make preview EP=01 V=1.1   one of the [[videos]] of episode.toml (also: make main, make map)"
+	@echo "    make schedule EP=01 V=1.1  add it to the publishing calendar (publishing/PLAN.md)"
 	@echo "    make tidy EP=01            delete previews and tests, keep final videos and maps"
 	@echo "    make preview EP=01         whole episode in 480p (missing lines are silent)"
 	@echo ""
@@ -179,6 +180,11 @@ video: voice-auto
 # only the main YouTube video
 main: voice-auto
 	@$(STUDIO) render $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB) $(VOICE_ARG) $(YES_ARG) $(VIDEO_ARG) $(if $(OPEN),--open)
+
+# add a video, its shorts and posts to publishing/PLAN.md, after the last planned video
+# (START=2027-01-03 = not before this day)
+schedule:
+	@$(STUDIO) schedule $(WHICH) $(VIDEO_ARG) $(if $(START),--start "$(START)")
 
 # delete drafts from output/ (previews, raw copies, voice tests); final videos and maps stay
 tidy:

@@ -34,7 +34,7 @@ One 40 to 60 minute lesson is too long, so a topic is published as several short
 | Video | Topic | Scene | Approved | Final 1080p |
 |---|---|---|---|---|
 | 1.0 | Introduction and course map | 0 | [x] | [x] |
-| 1.1 | Integers | 1 | [ ] | [ ] |
+| 1.1 | Integers | 1 | [x] | [x] |
 | 1.2 | Factors and primes | 2 | [ ] | [ ] |
 | 1.3 | Fractions, ratios and percentages | 3 | [ ] | [ ] |
 | 1.4 | Decimals | 4 | [ ] | [ ] |
