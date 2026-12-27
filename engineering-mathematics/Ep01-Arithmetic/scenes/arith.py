@@ -73,6 +73,66 @@ class ArithmeticMap:
         return [self.links[k].animate.set_stroke(c, 6), self.nodes[k][0].animate.set_stroke(c, 5)]
 
 
+# The revision map of each video: (card title, colour, lines in LaTeX). Shown at the end of the
+# video, and saved as a PNG for the students by maps.py.
+REVISION = {
+    0: ("Arithmetic", [                                       # the course map: what each video teaches
+        ("1.1  Integers", TARGET_COLOR, [r"\text{number line, signs,}", r"\text{order of operations, laws}"]),
+        ("1.2  Factors and primes", NUM_COLOR, [r"\text{prime factorization}", r"\text{HCF and LCM}"]),
+        ("1.3  Fractions", GOOD, [r"\text{multiply, divide, add, subtract}", r"\text{ratios and percentages}"]),
+        ("1.4  Decimals", ACCENT, [r"\text{rounding, repeating decimals}", r"\text{irrational numbers}"]),
+        ("1.5  Powers and roots", PURPLE, [r"\text{laws of powers, zero and}", r"\text{negative powers, roots}"]),
+        ("1.6  Standard form", ORANGE, [r"\text{very big and small numbers}", r"\text{estimating, accuracy}"]),
+        ("1.7  Number systems", NUM_COLOR, [r"\text{binary, octal, hexadecimal}", r"\text{changing the base}"]),
+        ("1.8  Exercises", WHITE, [r"\text{practise everything,}", r"\text{solved step by step}"]),
+    ]),
+    1: ("Integers", [
+        ("Place value", TARGET_COLOR, [r"347 = 300 + 40 + 7",
+                                       r"\text{each place is worth 10 times the next}"]),
+        ("Number line", NUM_COLOR, [r"-6 < -2 < 0 < 4", r"\text{further right is bigger}"]),
+        ("Add and subtract", GOOD, [r"5 + (-3) = 5 - 3 = 2", r"5 - (-3) = 5 + 3 = 8"]),
+        ("Signs in × and ÷", PURPLE, [r"\text{same signs} \to +\qquad (-1) \times (-2) = 2",
+                                      r"\text{different signs} \to -\qquad 3 \times (-4) = -12"]),
+        ("Order of operations", ORANGE, [r"(\;) \;\to\; \times \div \;\to\; + \,-",
+                                         r"2 + 3 \times 4 = 2 + 12 = 14"]),
+        ("Three laws", TARGET_COLOR, [r"\text{commutative:}\;\; ab = ba\;\;\text{(also for } + \text{)}",
+                                      r"\text{associative:}\;\; (ab)c = a(bc)\;\;\text{(also for } + \text{)}",
+                                      r"\text{distributive:}\;\; a(b + c) = ab + ac"]),
+        ("Round and estimate", NUM_COLOR, [r"67 \to 70\qquad 63 \to 60\qquad 65 \to 70",
+                                           r"39 \times 52 \approx 40 \times 50 = 2000"]),
+        ("Common mistakes", ACCENT, [r"12 \div 0 \;\text{ has no answer}",
+                                     r"12 \div 4 \times 2 = 6,\;\text{ not }\; 12 \div (4 \times 2)"]),
+    ]),
+}
+
+
+class RevisionMap:
+    """One page with everything from one video: the topic in the middle, eight cards around it.
+
+    cards[k] and links[k] belong together, so a scene can show them one by one."""
+    W, H = 5.0, 1.6
+
+    def __init__(self, video):
+        name, data = REVISION[video]
+        self.root = node(name, WHITE, 2.5, 1.1, 34).move_to([0, 0.25, 0])
+        self.cards, self.links = [], []
+        for k, (title, color, rows) in enumerate(data):
+            side, y = (LEFT if k < 4 else RIGHT), 2.95 - 1.8 * (k % 4)
+            box = RoundedRectangle(width=self.W, height=self.H, corner_radius=0.18, stroke_color=color,
+                                   stroke_width=3, fill_color=CARD, fill_opacity=1)
+            head = Text(title, font_size=26, weight=BOLD, color=color)
+            body = VGroup(*[MathTex(r, font_size=34 if len(rows) < 3 else 29) for r in rows])
+            even(body, self.W - 0.4)
+            body.arrange(DOWN, buff=0.16 if len(rows) < 3 else 0.09)
+            card = VGroup(box, head, body).set_z_index(1)
+            head.move_to(box.get_top() + DOWN * (0.14 + head.height / 2))
+            body.move_to([0, box.get_bottom()[1] + 0.58, 0])
+            card.move_to([side[0] * 4.35, y, 0])
+            self.cards.append(card)
+            self.links.append(link(self.root[0].get_edge_center(side), box.get_edge_center(-side), color))
+        self.shown = VGroup(*self.links, self.root, *self.cards)
+
+
 class Lesson:
     """Mix-in for the scenes: section label, questions, wiping the screen."""
     header = None

@@ -130,7 +130,7 @@ class Fractions(Lesson, VoiceoverScene):
                    colors={0: TARGET_COLOR, 4: ORANGE})
         self.wipe(0.4)
         with self.voiceover(file="s3_09", text="To go back, multiply the whole number by the denominator, and add the "
-                            "numerator. One times four, plus three, is seven. Seven quarters.") as tracker:
+                            "numerator. One times four, plus three, is seven, so we get seven quarters.") as tracker:
             self.play(FadeIn(back[0]), run_time=tracker.duration * 0.2)
             self.wait(tracker.duration * 0.15)
             self.play(FadeIn(back[1:3]), run_time=tracker.duration * 0.3)
@@ -159,8 +159,9 @@ class Fractions(Lesson, VoiceoverScene):
         labs = [frac(k, n, 100) for n, k in data]
         row = VGroup(labs[0], MathTex("=", font_size=80), labs[1], MathTex("=", font_size=80), labs[2])
         row.arrange(RIGHT, buff=0.6).move_to([0, 1.5, 0])
-        with self.voiceover(file="s3_12", text="Look at this bar. Two thirds are coloured. Now cut each third in two: four "
-                            "sixths. Cut each part again: eight twelfths. The coloured part never changed.") as tracker:
+        with self.voiceover(file="s3_12", text="Look at this bar. Two thirds are coloured. Now cut each third in two, and we "
+                            "have four sixths. Cut each part again, and we have eight twelfths. The "
+                            "coloured part never changed.") as tracker:
             self.play(FadeIn(bars[0]), FadeIn(labs[0]), run_time=tracker.duration * 0.2)
             self.wait(tracker.duration * 0.08)
             self.play(FadeIn(bars[1]), FadeOut(bars[0]), FadeIn(row[1:3]), run_time=tracker.duration * 0.2)
@@ -198,7 +199,8 @@ class Fractions(Lesson, VoiceoverScene):
                 colors={4: TARGET_COLOR}).move_to([0, 0.6, 0])
         t = Text("lowest terms", font_size=52, weight=BOLD, color=TARGET_COLOR).move_to([0, -1.7, 0])
         with self.voiceover(file="s3_16", text="Eighty-four divided by twelve is seven. One hundred twenty divided by twelve "
-                            "is ten. So, seven tenths. It cannot be simpler. We call this lowest terms.") as tracker:
+                            "is ten. So the fraction is seven tenths. It cannot be simpler. We call this "
+                            "lowest terms.") as tracker:
             self.play(FadeIn(s[:3]), run_time=tracker.duration * 0.35)
             self.play(FadeIn(s[3:]), run_time=tracker.duration * 0.2)
             self.wait(tracker.duration * 0.15)
@@ -293,7 +295,7 @@ class Fractions(Lesson, VoiceoverScene):
         quarters = three([NUM_COLOR] * 12)
         e1 = tex(r"3 \div \frac{1}{4}", "=", r"3 \times 4", "=", "12", size=76, colors={4: TARGET_COLOR}).move_to([0, 1.9, 0])
         with self.voiceover(file="s3_24", text="Dividing asks: how many times does it fit? How many quarters fit in three? "
-                            "Each whole has four quarters. So, three times four: twelve.") as tracker:
+                            "Each whole has four quarters. So three times four, which is twelve.") as tracker:
             self.play(FadeIn(solid), run_time=tracker.duration * 0.15)
             self.wait(tracker.duration * 0.1)
             self.play(FadeIn(e1[0]), run_time=tracker.duration * 0.12)
@@ -309,7 +311,7 @@ class Fractions(Lesson, VoiceoverScene):
         big = three([cs[i // 3] for i in range(12)], 1.0)
         e2 = tex(r"3 \div \frac{3}{4}", "=", r"12 \div 3", "=", "4", size=76, colors={4: TARGET_COLOR}).move_to([0, 1.9, 0])
         with self.voiceover(file="s3_26", text="Now, how many pieces of three quarters fit in three? These pieces are three "
-                            "times bigger, so three times fewer fit. Twelve divided by three: four.") as tracker:
+                            "times bigger, so three times fewer fit. Twelve divided by three is four.") as tracker:
             self.play(FadeIn(e2[0]), FadeIn(quarters), run_time=tracker.duration * 0.2)
             self.wait(tracker.duration * 0.12)
             self.play(LaggedStart(*[AnimationGroup(*[FadeIn(big[3 * i + j]) for j in range(3)]) for i in range(4)],
@@ -340,7 +342,7 @@ class Fractions(Lesson, VoiceoverScene):
         x = tex(r"\frac{2}{5} \div", r"\frac{3}{7}", "=", r"\frac{2}{5} \times", r"\frac{7}{3}", "=", r"\frac{14}{15}", size=96,
                 colors={1: NUM_COLOR, 4: NUM_COLOR, 6: TARGET_COLOR})
         with self.voiceover(file="s3_29", text="An example. Two fifths divided by three sevenths. Keep the first, flip the "
-                            "second, and multiply. Fourteen fifteenths.") as tracker:
+                            "second, and multiply. That gives fourteen fifteenths.") as tracker:
             self.wait(tracker.duration * 0.12)
             self.play(FadeIn(x[:2]), run_time=tracker.duration * 0.25)
             self.play(FadeIn(x[2:5]), run_time=tracker.duration * 0.3)
@@ -383,7 +385,7 @@ class Fractions(Lesson, VoiceoverScene):
         r = tex(r"\frac{3}{6}", "+", r"\frac{2}{6}", "=", r"\frac{5}{6}", size=72, colors={0: NUM_COLOR, 2: GOOD, 4: TARGET_COLOR})
         r.move_to([0, -2.75, 0])
         with self.voiceover(file="s3_34", text="So cut both into sixths. One half is three sixths. One third is two sixths. "
-                            "Now the pieces are equal, and we can count them: five sixths.") as tracker:
+                            "Now the pieces are equal, and we can count them, which gives five sixths.") as tracker:
             self.wait(tracker.duration * 0.12)
             self.play(FadeOut(h1), FadeIn(h2), FadeOut(a1), FadeIn(b1), run_time=tracker.duration * 0.18)
             self.play(FadeOut(t1), FadeIn(t2), FadeOut(a2), FadeIn(b2), run_time=tracker.duration * 0.18)
@@ -414,8 +416,8 @@ class Fractions(Lesson, VoiceoverScene):
                    tex("=", r"\frac{9}{6} + \frac{4}{6}", "=", r"\frac{13}{6}", "=", r"2\,\frac{1}{6}", size=84,
                        colors={5: TARGET_COLOR})).arrange(DOWN, buff=0.9)
         with self.voiceover(file="s3_37", text="With mixed numbers, first change them to improper fractions. One and a half, "
-                            "plus two thirds, is three halves plus two thirds. Nine sixths plus four sixths: thirteen "
-                            "sixths. Two, and one sixth.") as tracker:
+                            "plus two thirds, is three halves plus two thirds. Nine sixths plus four sixths "
+                            "is thirteen sixths, which is two and one sixth.") as tracker:
             self.wait(tracker.duration * 0.22)
             self.play(FadeIn(L[0][0]), run_time=tracker.duration * 0.13)
             self.play(FadeIn(L[0][1:]), run_time=tracker.duration * 0.15)
@@ -459,7 +461,7 @@ class Fractions(Lesson, VoiceoverScene):
         res = tex("5", "+", "10", "+", "15", "=", r"30\,\mathrm{kg}", size=66,
                   colors={2: TARGET_COLOR, 4: NUM_COLOR, 6: GOOD}).move_to(calc)
         with self.voiceover(file="s3_41", text="So, five kilograms of cement, ten of sand, and fifteen of gravel. Together, "
-                            "thirty.") as tracker:
+                            "that makes thirty.") as tracker:
             self.play(FadeOut(calc), run_time=tracker.duration * 0.1)
             self.play(FadeIn(res[:5]), run_time=tracker.duration * 0.4)
             self.play(FadeIn(res[5:]), run_time=tracker.duration * 0.25)
@@ -512,7 +514,7 @@ class Fractions(Lesson, VoiceoverScene):
         x = tex(r"\frac{3}{5}", r"\times 100", "=", r"\frac{300}{5}", "=", "60", r"\;\to\; 60\%", size=84,
                 colors={0: NUM_COLOR, 6: TARGET_COLOR})
         with self.voiceover(file="s3_45", text="To change a fraction to a percentage, multiply it by one hundred. Three fifths "
-                            "times one hundred is three hundred over five. Sixty percent.") as tracker:
+                            "times one hundred is three hundred over five, which equals sixty percent.") as tracker:
             self.play(FadeIn(t), run_time=tracker.duration * 0.15)
             self.wait(tracker.duration * 0.2)
             self.play(FadeIn(x[:2]), run_time=tracker.duration * 0.2)
@@ -523,7 +525,7 @@ class Fractions(Lesson, VoiceoverScene):
         x = tex(r"15\%", r"\text{ of }80", "=", r"\frac{15}{100} \times 80", "=", "12", size=84,
                 colors={0: TARGET_COLOR, 5: GOOD})
         with self.voiceover(file="s3_46", text="And to find a percentage of a number, multiply. Fifteen percent of eighty is "
-                            "fifteen over one hundred, times eighty. Twelve.") as tracker:
+                            "fifteen over one hundred, times eighty, which is twelve.") as tracker:
             self.play(FadeIn(t), run_time=tracker.duration * 0.15)
             self.wait(tracker.duration * 0.2)
             self.play(FadeIn(x[:2]), run_time=tracker.duration * 0.18)

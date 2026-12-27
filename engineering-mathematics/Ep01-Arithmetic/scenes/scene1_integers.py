@@ -25,12 +25,13 @@ class Integers(Lesson, VoiceoverScene):
         self.order()
         self.laws()
         self.rounding()
+        self.revision()
         self.recap()
 
     # ==================================================================== place value
     def place_value(self):
         title = Text("1  Integers", font_size=84, weight=BOLD, color=TARGET_COLOR)
-        with self.voiceover(file="s1_01", text="Section one. Integers.") as tracker:
+        with self.voiceover(file="s1_01", text="Part one. Integers.") as tracker:
             self.play(FadeIn(title, scale=0.9), run_time=tracker.duration * 0.8)
         self.play(FadeOut(title), FadeIn(self.header), run_time=0.5)
 
@@ -144,14 +145,14 @@ class Integers(Lesson, VoiceoverScene):
         h1, h2 = hop(ln, 2, 5, GOOD), hop(ln, 2, -4, ACCENT)
         e1 = tex("2", "+", "3", "=", "5", colors={2: GOOD}).move_to([0, 2.2, 0])
         e2 = tex("2", "-", "6", "=", "-4", colors={2: ACCENT}).move_to([0, 2.2, 0])
-        with self.voiceover(file="s1_11", text="To add, we move right. Two plus three: start at two, move three steps "
-                            "right. Five.") as tracker:
+        with self.voiceover(file="s1_11", text="To add, we move right. Two plus three: start at two, move three steps right, "
+                            "and we get five.") as tracker:
             self.play(FadeIn(ln), FadeIn(e1[:3]), run_time=tracker.duration * 0.25)
             self.play(FadeIn(dot, scale=2), run_time=tracker.duration * 0.15)
             self.play(Create(h1), dot.animate.move_to(ln.n2p(5)), run_time=tracker.duration * 0.35)
             self.play(FadeIn(e1[3:]), run_time=tracker.duration * 0.12)
-        with self.voiceover(file="s1_12", text="To subtract, we move left. Two minus six: start at two, move six "
-                            "steps left. Minus four.") as tracker:
+        with self.voiceover(file="s1_12", text="To subtract, we move left. Two minus six: start at two, move six steps left, "
+                            "and we land on minus four.") as tracker:
             self.play(FadeOut(e1), FadeOut(h1), run_time=tracker.duration * 0.1)
             self.play(FadeIn(e2[:3]), dot.animate.move_to(ln.n2p(2)), run_time=tracker.duration * 0.2)
             self.play(Create(h2), dot.animate.move_to(ln.n2p(-4)), run_time=tracker.duration * 0.4)
@@ -171,14 +172,14 @@ class Integers(Lesson, VoiceoverScene):
                        "adding a debt = losing money", ACCENT)
         m2, t2 = money(-1.2, ("5", "-", "(-3)", "=", "5", "+", "3", "=", "8"), {1: GOOD, 2: GOOD, 5: GOOD, 6: GOOD},
                        "removing a debt = gaining money", GOOD)
-        with self.voiceover(file="s1_14", text="Think of money. Adding a debt of three is the same as losing three. "
-                            "So five plus minus three, is five minus three. Two.") as tracker:
+        with self.voiceover(file="s1_14", text="Think of money. Adding a debt of three is the same as losing three. So five "
+                            "plus minus three is five minus three, which is two.") as tracker:
             self.play(FadeIn(m1[:3]), FadeIn(t1), run_time=tracker.duration * 0.3)
             self.wait(tracker.duration * 0.15)
             self.play(Write(m1[3:7]), run_time=tracker.duration * 0.3)
             self.play(FadeIn(m1[7:]), run_time=tracker.duration * 0.1)
-        with self.voiceover(file="s1_15", text="And subtracting a negative number? Taking away a debt of three is "
-                            "like gaining three. So five minus minus three, is five plus three. Eight.") as tracker:
+        with self.voiceover(file="s1_15", text="And subtracting a negative number? Taking away a debt of three is like gaining "
+                            "three. So five minus minus three is five plus three, which equals eight.") as tracker:
             self.play(FadeIn(m2[:3]), run_time=tracker.duration * 0.15)
             self.play(FadeIn(t2), run_time=tracker.duration * 0.25)
             self.wait(tracker.duration * 0.05)
@@ -191,8 +192,8 @@ class Integers(Lesson, VoiceoverScene):
         h = hop(ln, -3, 2, GOOD)
         e = tex("-3", "-", "(-5)", "=", "-3", "+", "5", "=", "2", size=80,
                 colors={1: GOOD, 2: GOOD, 5: GOOD, 6: GOOD, 8: TARGET_COLOR}).move_to([0, 1.9, 0])
-        with self.voiceover(file="s1_16", text="Let's do one together. Minus three, minus minus five. Minus minus "
-                            "becomes plus. Start at minus three, move five steps right. Two.") as tracker:
+        with self.voiceover(file="s1_16", text="Let's do one together. Minus three, minus minus five. Minus minus becomes "
+                            "plus. Start at minus three, move five steps right, and we arrive at two.") as tracker:
             self.play(FadeIn(e[:3]), run_time=tracker.duration * 0.3)
             self.play(Write(e[3:7]), run_time=tracker.duration * 0.2)
             self.play(FadeIn(ln), FadeIn(dot), run_time=tracker.duration * 0.12)
@@ -214,12 +215,12 @@ class Integers(Lesson, VoiceoverScene):
     def signs(self):
         e = tex(r"3 \times 4", "=", "4 + 4 + 4", "=", "12", size=76, colors={4: TARGET_COLOR}).move_to([0, 1.2, 0])
         f = tex(r"3 \times (-4)", "=", "-4 - 4 - 4", "=", "-12", size=76, colors={4: ACCENT}).move_to([0, -1.0, 0])
-        with self.voiceover(file="s1_18", text="Multiplication is repeated addition. Three times four is four plus "
-                            "four plus four. Twelve.") as tracker:
+        with self.voiceover(file="s1_18", text="Multiplication is repeated addition. Three times four is four plus four plus "
+                            "four, which is twelve.") as tracker:
             self.play(FadeIn(e[0]), run_time=tracker.duration * 0.35)
             self.play(Write(e[1:3]), run_time=tracker.duration * 0.35)
             self.play(FadeIn(e[3:]), run_time=tracker.duration * 0.12)
-        with self.voiceover(file="s1_19", text="So three times minus four is three debts of four. Minus twelve. "
+        with self.voiceover(file="s1_19", text="So three times minus four is three debts of four, and that makes minus twelve. "
                             "Positive times negative gives negative.") as tracker:
             self.play(FadeIn(f[0]), run_time=tracker.duration * 0.2)
             self.play(Write(f[1:3]), run_time=tracker.duration * 0.25)
@@ -240,8 +241,8 @@ class Integers(Lesson, VoiceoverScene):
             r.move_to([0, 2.35 - 0.92 * k, 0])
             r.shift(RIGHT * (0 - r[3].get_x()))
             rows.add(r)
-        with self.voiceover(file="s1_21", text="Follow this pattern. Three times minus two is minus six. Two times "
-                            "minus two, minus four. One times minus two, minus two. Zero times minus two, "
+        with self.voiceover(file="s1_21", text="Follow this pattern. Three times minus two is minus six. Two times minus two "
+                            "is minus four. One times minus two is minus two. And zero times minus two is "
                             "zero.") as tracker:
             self.wait(tracker.duration * 0.12)
             for k in range(4):
@@ -253,8 +254,8 @@ class Integers(Lesson, VoiceoverScene):
                             "by two.") as tracker:
             self.play(LaggedStart(*[FadeIn(d) for d in down[:3]], lag_ratio=0.4), run_time=tracker.duration * 0.45)
             self.play(LaggedStart(*[FadeIn(d) for d in plus[:3]], lag_ratio=0.4), run_time=tracker.duration * 0.4)
-        with self.voiceover(file="s1_23", text="Let's continue. Minus one times minus two must be plus two. Minus two "
-                            "times minus two, plus four. The pattern leaves no other choice.") as tracker:
+        with self.voiceover(file="s1_23", text="Let's continue. Minus one times minus two must be plus two. And minus two "
+                            "times minus two must be plus four. The pattern leaves no other choice.") as tracker:
             self.play(FadeIn(down[3]), FadeIn(plus[3]), FadeIn(rows[4][:4]), run_time=tracker.duration * 0.2)
             self.play(FadeIn(rows[4][4], scale=1.6), run_time=tracker.duration * 0.12)
             self.play(FadeIn(down[4]), FadeIn(plus[4]), FadeIn(rows[5][:4]), run_time=tracker.duration * 0.2)
@@ -335,7 +336,8 @@ class Integers(Lesson, VoiceoverScene):
         a = tex("2", "+", r"3 \times 4", size=100, colors={2: NUM_COLOR}).move_to([0, 2.0, 0])
         b = tex("2", "+", "12", size=100, colors={2: NUM_COLOR}).move_to([0, 0.3, 0])
         c = tex("14", size=110, colors={0: TARGET_COLOR}).move_to([0, -1.5, 0])
-        with self.voiceover(file="s1_31", text="So three times four first. Twelve. Then plus two. Fourteen.") as tracker:
+        with self.voiceover(file="s1_31", text="So we do three times four first, which is twelve. Then we add two, and we get "
+                            "fourteen.") as tracker:
             self.play(FadeIn(a), run_time=tracker.duration * 0.25)
             self.play(TransformFromCopy(a, b), run_time=tracker.duration * 0.25)
             self.play(TransformFromCopy(b, c), run_time=tracker.duration * 0.3)
@@ -458,6 +460,16 @@ class Integers(Lesson, VoiceoverScene):
             self.wait(tracker.duration * 0.15)
             self.play(FadeIn(n[0]), run_time=tracker.duration * 0.25)
             self.play(FadeIn(n[1]), run_time=tracker.duration * 0.25)
+        d = VGroup(tex("(36 \\div 6)", "\\div 3", "=", "2", size=72, colors={0: TARGET_COLOR, 3: GOOD}),
+                   tex("36 \\div", "(6 \\div 3)", "=", "18", size=72, colors={1: TARGET_COLOR, 3: ACCENT})).arrange(DOWN, buff=0.7)
+        with self.voiceover(file="s1_59", text="And it does not work for division. Thirty-six divided by six is six, and six "
+                            "divided by three is two. But if we do six divided by three first, we get "
+                            "thirty-six divided by two, which is eighteen.") as tracker:
+            self.play(FadeOut(n), run_time=tracker.duration * 0.08)
+            self.wait(tracker.duration * 0.1)
+            self.play(FadeIn(d[0]), run_time=tracker.duration * 0.2)
+            self.wait(tracker.duration * 0.15)
+            self.play(FadeIn(d[1]), run_time=tracker.duration * 0.25)
         self.wipe()
 
         # ---- short: distributive law
@@ -483,8 +495,8 @@ class Integers(Lesson, VoiceoverScene):
             self.play(FadeIn(w1), FadeIn(w2), run_time=tracker.duration * 0.15)
         a1, a2 = tex("600", size=72).move_to(A), tex("24", size=72).move_to(B)
         s = tex("600", "+", "24", "=", "624", size=80, colors={0: NUM_COLOR, 2: GOOD, 4: TARGET_COLOR}).move_to([0, -2.75, 0])
-        with self.voiceover(file="s1_47", text="Six times one hundred is six hundred. Six times four is twenty-four. "
-                            "Together, six hundred twenty-four.") as tracker:
+        with self.voiceover(file="s1_47", text="Six times one hundred is six hundred. Six times four is twenty-four. Together, "
+                            "that makes six hundred twenty-four.") as tracker:
             self.play(FadeIn(a1), run_time=tracker.duration * 0.25)
             self.wait(tracker.duration * 0.1)
             self.play(FadeIn(a2), run_time=tracker.duration * 0.2)
@@ -497,6 +509,22 @@ class Integers(Lesson, VoiceoverScene):
                             "multiplying each part, and then adding.") as tracker:
             self.play(FadeIn(t), run_time=tracker.duration * 0.25)
             self.play(Write(r), run_time=tracker.duration * 0.5)
+        self.wipe()
+
+        L = VGroup(tex(r"6 \times 98", "=", r"6 \times (100 - 2)", size=76, colors={0: NUM_COLOR}),
+                   tex("=", "600", "-", "12", size=76, colors={1: NUM_COLOR, 3: ACCENT}),
+                   tex("=", "588", size=76, colors={1: TARGET_COLOR})).arrange(DOWN, buff=0.7)
+        for m in L[1:]:
+            m.shift(RIGHT * (L[0][1].get_x() - m[0].get_x()))
+        L.move_to(ORIGIN)
+        with self.voiceover(file="s1_60", text="It works for subtraction too. Six times ninety-eight is six times one hundred, "
+                            "minus six times two. Six hundred minus twelve equals five hundred eighty- "
+                            "eight.") as tracker:
+            self.wait(tracker.duration * 0.12)
+            self.play(FadeIn(L[0]), run_time=tracker.duration * 0.25)
+            self.wait(tracker.duration * 0.15)
+            self.play(FadeIn(L[1]), run_time=tracker.duration * 0.18)
+            self.play(FadeIn(L[2]), run_time=tracker.duration * 0.15)
         self.wipe()
 
         ok = tex(r"\frac{60 + 12}{6}", "=", r"\frac{60}{6} + \frac{12}{6}", "=", "10 + 2 = 12", size=66,
@@ -587,14 +615,44 @@ class Integers(Lesson, VoiceoverScene):
         self.wipe()
 
     # ==================================================================== back to the map
+    def revision(self):
+        """Everything from this video on one page (also the PNG for the students)."""
+        r = RevisionMap(1)
+
+        def show(tracker, times):
+            """Cards appear in order; times = (wait before, card number), as fractions of the line."""
+            for before, k in times:
+                self.wait(tracker.duration * before)
+                self.play(Create(r.links[k]), FadeIn(r.cards[k]), run_time=tracker.duration * 0.12)
+        with self.voiceover(file="s1_61", text="Now, let's revise everything on one page. We write numbers with place "
+                            "value. And on the number line, further right is bigger.") as tracker:
+            self.play(FadeOut(self.header), FadeIn(r.root, scale=0.8), run_time=tracker.duration * 0.2)
+            show(tracker, ((0.12, 0), (0.12, 1)))
+        self.header = None
+        with self.voiceover(file="s1_62", text="Adding a negative number is the same as subtracting, and subtracting a "
+                            "negative number is the same as adding. When we multiply or divide, same signs give plus, "
+                            "and different signs give minus.") as tracker:
+            show(tracker, ((0.02, 2), (0.4, 3)))
+        with self.voiceover(file="s1_63", text="This is the order of operations. And these three laws help us "
+                            "calculate faster: commutative, associative, and distributive.") as tracker:
+            show(tracker, ((0.02, 4), (0.14, 5)))
+        with self.voiceover(file="s1_64", text="Before you trust a result, round the numbers and estimate. And remember "
+                            "the common mistakes: never divide by zero, and with multiplication and division, go from "
+                            "left to right.") as tracker:
+            show(tracker, ((0.08, 6), (0.18, 7)))
+        with self.voiceover(file="s1_65", text="You can download this map as an image. The link is in the "
+                            "description.") as tracker:
+            self.play(r.root[0].animate.set_stroke(TARGET_COLOR, 6), run_time=tracker.duration * 0.3)
+        self.wait(2)
+        self.wipe()
+
     def recap(self):
         m = ArithmeticMap()
         with self.voiceover(file="s1_57", text="Back to our map. For integers, remember the order: brackets first, then "
                             "multiply and divide, then add and subtract.") as tracker:
-            self.play(FadeOut(self.header), FadeIn(m.shown), run_time=tracker.duration * 0.2)
+            self.play(FadeIn(m.shown), run_time=tracker.duration * 0.2)
             self.play(*m.light(0), run_time=tracker.duration * 0.15)
             self.play(Write(m.rules[0]), run_time=tracker.duration * 0.4)
-        self.header = None
         self.play(FadeOut(m.shown), FadeOut(m.rules[0]), run_time=0.5)
 
         q = self.ask("What is a number made of?")
@@ -606,4 +664,8 @@ class Integers(Lesson, VoiceoverScene):
             self.play(FadeIn(q), run_time=tracker.duration * 0.2)
             self.wait(tracker.duration * 0.15)
             self.play(FadeIn(a, shift=UP * 0.2), run_time=tracker.duration * 0.15)
+        # stays on screen for YouTube's end screen
+        self.play(FadeIn(Text("next video: Arithmetic 1.2", font_size=34, color=MUTED).move_to([0, -2.1, 0])),
+                  run_time=0.5)
+        self.wait(6)
         self.wipe(0.6)

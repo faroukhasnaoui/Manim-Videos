@@ -250,14 +250,14 @@ class Primes(Lesson, VoiceoverScene):
 
         def step(k):
             return [FadeIn(L[k], shift=RIGHT * 0.15), FadeIn(R[k + 1], shift=DOWN * 0.2)]
-        with self.voiceover(file="s2_16", text="Take three hundred sixty. Divide by two: one hundred eighty. By two: "
-                            "ninety. By two again: forty-five.") as tracker:
+        with self.voiceover(file="s2_16", text="Take three hundred sixty. Divide by two, and we get one hundred eighty. By two "
+                            "again, we get ninety. And once more, we get forty-five.") as tracker:
             self.play(FadeIn(R[0]), Create(bar), run_time=tracker.duration * 0.2)
             for k in range(3):
                 self.play(*step(k), run_time=tracker.duration * 0.12)
                 self.wait(tracker.duration * 0.12)
-        with self.voiceover(file="s2_17", text="Forty-five is odd, so we go to three: fifteen. Three again: five. And "
-                            "five divided by five is one. We are finished.") as tracker:
+        with self.voiceover(file="s2_17", text="Forty-five is odd, so we go to three, which gives fifteen. Three again gives "
+                            "five. And five divided by five is one. We are finished.") as tracker:
             self.wait(tracker.duration * 0.18)
             for k in range(3, 6):
                 self.play(*step(k), run_time=tracker.duration * 0.1)
@@ -417,7 +417,7 @@ class Primes(Lesson, VoiceoverScene):
         r = tex(r"\text{LCM} =", r"2 \cdot 2", r"\cdot", r"2 \cdot 2 \cdot 3", r"\cdot", "5", "=", "240", size=60,
                 colors={1: TARGET_COLOR, 5: ORANGE, 7: TARGET_COLOR}).move_to([0, 2.75, 0])
         with self.voiceover(file="s2_33", text="Two times two on the left. Two times two times three in the middle. And five "
-                            "on the right. Two hundred forty.") as tracker:
+                            "on the right. All together, that makes two hundred forty.") as tracker:
             for part, w in ((r[:2], 0.2), (r[2:4], 0.22), (r[4:6], 0.15), (r[6:], 0.15)):
                 self.play(FadeIn(part), run_time=tracker.duration * w)
                 self.wait(tracker.duration * 0.04)
@@ -493,8 +493,9 @@ class Primes(Lesson, VoiceoverScene):
         s2 = VGroup(tex(r"\text{HCF} =", "1", size=72, colors={1: TARGET_COLOR}),
                     tex(r"\text{LCM} = 8 \times 15 =", "120", size=72, colors={1: TARGET_COLOR})).arrange(DOWN, buff=0.7)
         s2.move_to([0, -1.2, 0])
-        with self.voiceover(file="s2_38", text="And sometimes, two numbers share no prime at all, like eight and fifteen. "
-                            "Then the H C F is one, and the L C M is simply the product: one hundred twenty.") as tracker:
+        with self.voiceover(file="s2_38", text="And sometimes, two numbers share no prime at all, like eight and fifteen. Then "
+                            "the H C F is one, and the L C M is simply the product, which is one hundred "
+                            "twenty.") as tracker:
             self.wait(tracker.duration * 0.15)
             self.play(FadeIn(s), run_time=tracker.duration * 0.25)
             self.wait(tracker.duration * 0.05)

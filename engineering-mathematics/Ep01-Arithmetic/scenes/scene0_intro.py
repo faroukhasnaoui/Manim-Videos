@@ -122,16 +122,26 @@ class Intro(Lesson, VoiceoverScene):
             self.play(FadeIn(why[1]), FadeIn(why[2]), run_time=tracker.duration * 0.3)
         self.wipe()
 
-        # ---- the map -------------------------------------------------------------------
-        m = ArithmeticMap()
-        with self.voiceover(file="s0_09", text="Here is the map of what we will learn, in seven sections.") as tracker:
+        # ---- the course map (also the PNG for the students) --------------------------------
+        m = RevisionMap(0)
+        with self.voiceover(file="s0_09", text="Here is the map of what we will learn, video by video.") as tracker:
             self.play(FadeIn(m.root, scale=0.8), run_time=tracker.duration * 0.5)
         with self.voiceover(file="s0_10", text="Integers. Factors and primes. Fractions. Decimals. Powers and roots. "
                             "Standard form. And number systems.") as tracker:
             for k in range(7):
-                self.play(Create(m.links[k]), FadeIn(m.nodes[k]), run_time=tracker.duration * 0.13)
-        with self.voiceover(file="s0_11", text="After each section, we come back here, and add its most important "
-                            "rule. Let's begin with integers.") as tracker:
-            self.wait(tracker.duration * 0.55)
-            self.play(*m.light(0), run_time=tracker.duration * 0.3)
+                self.play(Create(m.links[k]), FadeIn(m.cards[k]), run_time=tracker.duration * 0.13)
+        with self.voiceover(file="s0_11", text="At the end, we practise with exercises. Every video finishes with a map "
+                            "like this one, that you can download. In the next video, we begin with "
+                            "integers.") as tracker:
+            self.play(Create(m.links[7]), FadeIn(m.cards[7]), run_time=tracker.duration * 0.15)
+            self.wait(tracker.duration * 0.58)
+            self.play(m.links[0].animate.set_stroke(width=9), m.cards[0][0].animate.set_stroke(width=8),
+                      run_time=tracker.duration * 0.15)
+        self.wait(1.5)
+        self.wipe(0.6)
+
+        nxt = VGroup(Text("next video", font_size=36, color=MUTED),
+                     Text("1.1  Integers", font_size=72, weight=BOLD, color=TARGET_COLOR)).arrange(DOWN, buff=0.4)
+        self.play(FadeIn(nxt), run_time=0.6)
+        self.wait(6)                                  # time for YouTube's end screen
         self.wipe(0.6)

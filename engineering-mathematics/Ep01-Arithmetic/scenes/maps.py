@@ -1,0 +1,29 @@
+"""The revision maps as pictures for the students, one class per video. No voice, not a scene file.
+
+Render from the project root (Manim-Videos/):
+    make map SERIES=engmath EP=01 V=1.1      # -> Ep01-Arithmetic/output/maps/
+"""
+from manim import *
+
+from style import *
+from arith import *
+
+
+class MapPage(Scene):
+    video = 0
+
+    def construct(self):
+        self.camera.background_color = BG
+        self.add(RevisionMap(self.video).shown)
+        name = f"1.{self.video} · {REVISION[self.video][0]}" if self.video else "· Course map"
+        foot = Text(f"Arithmetic {name}   |   Farouk Hasnaoui   "
+                    "|   @farouk.hasnaoui", font_size=22, color=MUTED)
+        self.add(foot.move_to([0, -3.65, 0]))
+
+
+class Map0(MapPage):
+    video = 0
+
+
+class Map1(MapPage):
+    video = 1
