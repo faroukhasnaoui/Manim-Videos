@@ -88,8 +88,8 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 
 ## Scene 2 · Primes  (47 lines)
 
+- [ ] **s2_01** — Welcome to the Arithmetic series. Today, we are going to explain factors and primes.
 - [ ] **s2_46** — In the last video, we learned how to calculate with integers, and we multiplied numbers to make bigger ones. In this video, we go the other way: we take a number, and see what it is made of.
-- [ ] **s2_01** — Part two. Factors and primes.
 - [ ] **s2_02** — Take twelve dots. We can arrange them in rectangles: one row of twelve, two rows of six, or three rows of four.
 - [ ] **s2_03** — So one, two, three, four, six, and twelve all divide twelve exactly. They are the factors of twelve.
 - [ ] **s2_04** — To find them all, go in pairs. One times twelve, two times six, three times four. The next pair would be four times three, and we already have it. So we stop.

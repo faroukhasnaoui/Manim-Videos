@@ -68,8 +68,17 @@ class Primes(Lesson, VoiceoverScene):
         self.revision()
         self.recap()
 
-    # ==================================================================== the last video
+    # ==================================================================== welcome, and the last video
     def intro(self):
+        series = Text("Arithmetic 1.2", font_size=44, color=MUTED).move_to([0, 1.2, 0])
+        title = Text("Factors and primes", font_size=84, weight=BOLD, color=NUM_COLOR)
+        with self.voiceover(file="s2_01", text="Welcome to the Arithmetic series. Today, we are going to explain factors "
+                            "and primes.") as tracker:
+            self.play(FadeIn(series), run_time=tracker.duration * 0.2)
+            self.wait(tracker.duration * 0.25)
+            self.play(FadeIn(title, scale=0.9), run_time=tracker.duration * 0.3)
+        self.play(FadeOut(title), FadeOut(series), FadeIn(self.header), run_time=0.5)
+
         last = node("last video: Integers", TARGET_COLOR, 6.4, 1.0, 38).move_to([0, 2.0, 0])
         a = tex(r"3 \times 4", "=", "12", size=88, colors={2: TARGET_COLOR}).move_to([0, 0.2, 0])
         b = tex("12", "=", r"\;?", size=88, colors={0: TARGET_COLOR, 2: ACCENT}).move_to([0, -1.5, 0])
@@ -85,11 +94,6 @@ class Primes(Lesson, VoiceoverScene):
 
     # ==================================================================== factors
     def factors(self):
-        title = Text("2  Factors and primes", font_size=76, weight=BOLD, color=NUM_COLOR)
-        with self.voiceover(file="s2_01", text="Part two. Factors and primes.") as tracker:
-            self.play(FadeIn(title, scale=0.9), run_time=tracker.duration * 0.8)
-        self.play(FadeOut(title), FadeIn(self.header), run_time=0.5)
-
         shapes = [dot_grid(1, 12, 0.7, r=0.2), dot_grid(2, 6, 0.7, r=0.2), dot_grid(3, 4, 0.7, r=0.2)]
         labels = [tex(s, size=76, colors={0: TARGET_COLOR}).move_to([0, 2.0, 0]) for s in
                   (r"1 \times 12", r"2 \times 6", r"3 \times 4")]
