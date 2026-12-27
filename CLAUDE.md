@@ -166,7 +166,7 @@ prints the series and episode it chose.
 | `make script / plan / voice / status EP=03` | the voice workflow |
 | `make tts SERIES=engmath EP=01 [S=1,2] [LINES=s1_01] [MODEL=eleven_v4] [DRY=1] [FORCE=1] [YES=1]` | ElevenLabs lines → `voice-ai/` (costs credits) |
 | `make preview / main / map SERIES=engmath EP=01 V=1.1` | one of the `[[videos]]` of `episode.toml`: 480p, 1080p60, or its revision map. Its files go to `output/1.1-Integers/` |
-| `make video / posts SERIES=engmath EP=01 V=1.1` | the full kit of that video: captions (.srt), transcript, map, shorts with covers, thumbnails, posts. `make posts` again after pasting its `youtube_url` |
+| `make video / posts SERIES=engmath EP=01 V=1.1` | the full kit of that video: captions (.srt), transcript, map, shorts, thumbnails, posts. `make posts` again after pasting its `youtube_url` |
 | `make schedule SERIES=engmath EP=01 V=1.1 [START=2027-01-03]` | adds the video, its shorts and posts to `publishing/PLAN.md`, after the last planned video (`tools/calendar_plan.py`; days and hours: `[publishing]` in `channel.toml`) |
 | `make tidy EP=03` | delete drafts from `output/` (previews, raw copies, voice tests); everything to publish stays. Run it after each final video |
 | `make site` | publish `site/` (the students' maps page, must be committed first) to https://faroukhasnaoui.github.io/Manim-Videos/ |

@@ -49,7 +49,7 @@ Farouk.
 18. Ep01 is split into short videos, 1.0 to 1.8: see "YouTube structure" in `docs/SERIES_PLAN.md`.
 19. For each video: build it, show a 480p preview, wait for his approval of the video **and its map**, then
     fill its `[[videos]]` block (title, hook, summary, key_points, tags, thumbnail,
-    chapters) and a `caption` for each of its `[[shorts]]`, run `make video V=` (1080p, transcript, shorts, covers,
+    chapters) and a `caption` for each of its `[[shorts]]`, run `make video V=` (1080p, transcript, shorts,
     thumbnails, posts) and `make schedule V=`, look at the pictures and texts, update the table in `docs/SERIES_PLAN.md`, run `make tidy` (he wants no
     drafts in `output/`), commit and push. Only then start the next video.
     Also add the approved map to the students' page: copy the PNG and a 1200 px JPG to `site/maps/`, add an

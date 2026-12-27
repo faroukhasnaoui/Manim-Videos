@@ -92,11 +92,10 @@ def schedule(ep, start=None):
     sd = d
     for k, p in enumerate(shorts, 1):
         sd = free(sd + timedelta(days=1), "short")
-        cover = rel(p.with_name(p.stem + "-cover.png"))
         what = f"Short {k} of {name}: {p.stem.split('-short')[1].split('-', 1)[1].replace('-', ' ')}"
         add("short", at(sd, cfg["short"]), "YouTube Shorts + X", what, [rel(p)], f"{posts}/youtube.md (Short {k}) and x.md (Post {k})")
-        add("tiktok", at(sd, cfg["tiktok"]), "TikTok", what, [rel(p), cover], f"{posts}/tiktok.md (Short {k})")
-        add("reels", at(sd, cfg["reels"]), "Instagram + Facebook Reels", what, [rel(p), cover],
+        add("tiktok", at(sd, cfg["tiktok"]), "TikTok", what, [rel(p)], f"{posts}/tiktok.md (Short {k})")
+        add("reels", at(sd, cfg["reels"]), "Instagram + Facebook Reels", what, [rel(p)],
             f"{posts}/instagram.md and facebook.md (Short {k})")
 
     items.sort(key=lambda i: i["when"])

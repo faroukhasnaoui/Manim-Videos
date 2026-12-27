@@ -308,17 +308,6 @@ def make_shorts(ep, cfg, main, entries, total, probe):
         print(f"  short {k}: {out.relative_to(ROOT)}  {d:.0f} s{note}")
         made.append({"file": out, "title": s.get("title", ""), "name": name, "duration": d,
                      "caption": s.get("caption", ""), "from": s.get("from"), "to": s.get("to"), "start": t0})
-    if ep.video:            # a cover for each short, instead of one cover for all of them
-        for m in made:
-            frame = m["file"].with_suffix(".frame.png")
-            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{m['start'] + 0.72 * m['duration']:.2f}",
-                            "-i", str(main), "-frames:v", "1", str(frame)], check=True)
-            cover = m["file"].with_name(m["file"].stem + "-cover.png")
-            render_still("Thumbnail", {"title": m["title"], "wrap": max(14, len(m["title"])) if len(m["title"]) < 16 else 14, "badge": cfg["thumbnail"].get("badge", ""),
-                                       "channel": cfg["channel"]["name"], "font": cfg["channel"]["font"],
-                                       "frame_png": str(frame), "safe": SAFE["tiktok"]}, (SHORT_W, SHORT_H), cover, ep)
-            frame.unlink()
-            print(f"  cover: {cover.relative_to(ROOT)}")
     return made
 
 
