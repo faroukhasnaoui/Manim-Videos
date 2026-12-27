@@ -70,7 +70,7 @@ RENDER_FLAGS = $(if $(S),-s $(S)) -q $(Q) --fallback $(FALLBACK) $(if $(OPEN),--
                $(VOICE_ARG) $(YES_ARG) $(VIDEO_ARG)
 
 .DEFAULT_GOAL := help
-.PHONY: map tidy help list check new script plan voice voice-auto tts status scene preview video main shorts thumbs \
+.PHONY: map tidy site help list check new script plan voice voice-auto tts status scene preview video main shorts thumbs \
         posts captions branding all clean
 
 help:
@@ -183,6 +183,10 @@ main: voice-auto
 # delete drafts from output/ (previews, raw copies, voice tests); final videos and maps stay
 tidy:
 	@$(STUDIO) tidy $(WHICH)
+
+# publish the committed site/ folder (students' maps) to GitHub Pages, branch gh-pages
+site:
+	git subtree push --prefix site origin gh-pages
 
 # revision map of one video, as a PNG for the students: make map SERIES=engmath EP=01 V=1.1
 map:

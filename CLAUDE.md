@@ -167,6 +167,7 @@ prints the series and episode it chose.
 | `make tts SERIES=engmath EP=01 [S=1,2] [LINES=s1_01] [MODEL=eleven_v4] [DRY=1] [FORCE=1] [YES=1]` | ElevenLabs lines → `voice-ai/` (costs credits) |
 | `make preview / main / map SERIES=engmath EP=01 V=1.1` | one of the `[[videos]]` of `episode.toml`: 480p, 1080p60, or its revision map as a PNG in `output/maps/` |
 | `make tidy EP=03` | delete drafts from `output/` (previews, raw copies, voice tests); final videos and maps stay. Run it after each final video |
+| `make site` | publish `site/` (the students' maps page, must be committed first) to https://faroukhasnaoui.github.io/Manim-Videos/ |
 | `make new SERIES=engmath N=01 NAME=First-Order-ODEs` | create a new episode folder |
 | `make list [SERIES=engmath]` / `make check` / `make clean EP=03` / `make branding` | misc |
 

@@ -50,6 +50,10 @@ Farouk.
 19. For each video: build it, show a 480p preview, wait for his approval of the video **and its map**, then
     render it in 1080p for YouTube, update the table in `docs/SERIES_PLAN.md`, run `make tidy` (he wants only
     final videos and maps in `output/`), commit and push. Only then start the next video.
+    Also add the approved map to the students' page: copy the PNG and a 1200 px JPG to `site/maps/`, add an
+    `<article>` in `site/index.html`, commit, `make site`. Never publish a map he hasn't approved. Every video
+    description links to https://faroukhasnaoui.github.io/Manim-Videos/ . Later, with 3 or 4 maps: an optional
+    newsletter form there (Kit), offering all the maps as one PDF.
 20. Each video ends with a one-page revision map, then "next video: 1.x" stays on screen for 6 s (YouTube's end
     screen). The map's content is `REVISION` in `scenes/arith.py`, used by the scene and by the students' PNG
     (`scenes/maps.py`).
