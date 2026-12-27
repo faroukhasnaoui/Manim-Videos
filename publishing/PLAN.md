@@ -5,7 +5,7 @@ All times are your computer's local time.
 
 - **Last video planned:** 1.1 Integers, Sunday 03 January 2027
 - **Last post planned:** Sunday 10 January 2027
-- **Still to publish:** 28 of 29 posts
+- **Still to publish:** 22 of 29 posts
 
 ## Why this order
 
@@ -40,7 +40,7 @@ All times are your computer's local time.
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/youtube_1280x720.png`
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/video/Ep01-Arithmetic_1.1-Integers_1080p60.srt`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md`
-- [ ] **11:00 · Facebook** · Page post for 1.0 Introduction <!-- engmath-1.0-page-1 -->
+- [x] **11:00 · Facebook** · Page post for 1.0 Introduction <!-- engmath-1.0-page-1 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/thumbnails/youtube_1280x720.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/facebook.md (page post)`
 - [ ] **11:30 · Facebook** · Page post for 1.1 Integers <!-- engmath-1.1-page-1 -->
@@ -49,20 +49,20 @@ All times are your computer's local time.
 
 ### Monday 04 January 2027
 
-- [ ] **09:00 · LinkedIn** · Post for 1.0 Introduction <!-- engmath-1.0-linkedin-2 -->
+- [x] **09:00 · LinkedIn** · Post for 1.0 Introduction <!-- engmath-1.0-linkedin-2 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic.mp4`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/linkedin.md`
-- [ ] **12:00 · Instagram + Facebook** · Revision map of 1.0 Introduction <!-- engmath-1.0-map-3 -->
+- [x] **12:00 · Instagram + Facebook** · Revision map of 1.0 Introduction <!-- engmath-1.0-map-3 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/Arithmetic-1.0-map.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/instagram.md (map post)`
-- [ ] **18:00 · YouTube Shorts + X** · Short 1 of 1.0 Introduction: why arithmetic <!-- engmath-1.0-short-4 -->
+- [x] **18:00 · YouTube Shorts + X** · Short 1 of 1.0 Introduction: why arithmetic <!-- engmath-1.0-short-4 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic.mp4`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/youtube.md (Short 1) and x.md (Post 1)`
-- [ ] **19:00 · TikTok** · Short 1 of 1.0 Introduction: why arithmetic <!-- engmath-1.0-tiktok-5 -->
+- [x] **19:00 · TikTok** · Short 1 of 1.0 Introduction: why arithmetic <!-- engmath-1.0-tiktok-5 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic.mp4`
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/thumbnails/tiktok_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/tiktok.md (Short 1)`
-- [ ] **20:00 · Instagram + Facebook Reels** · Short 1 of 1.0 Introduction: why arithmetic <!-- engmath-1.0-reels-6 -->
+- [x] **20:00 · Instagram + Facebook Reels** · Short 1 of 1.0 Introduction: why arithmetic <!-- engmath-1.0-reels-6 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic.mp4`
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/instagram.md and facebook.md (Short 1)`
