@@ -165,7 +165,7 @@ title    = "WHY FLIP?"
 subtitle = "Dividing fractions"
 formula  = '3 \div \tfrac{3}{4} = 3 \times \tfrac{4}{3}'
 badge    = "Arithmetic 1.3"
-frame    = "s3_26"
+frame    = 245.4   # seconds: the end of line s3_26, when the result shows
 
 [videos.chapters]        # first voice line of each chapter
 s3_01 = "Introduction"
@@ -338,7 +338,7 @@ caption = "Percent means out of one hundred. After that, it is only a fraction."
 
 [[shorts]]
 name  = "concrete-ratio"
-title = "Mix 30 kg of concrete, 1 : 2 : 3"
+title = "Mix concrete 1:2:3"
 from  = "s3_39"
 to    = "s3_41"
 caption = "Cement, sand and gravel. Count the parts, and find the weight of each one."
