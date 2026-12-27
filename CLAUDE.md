@@ -149,7 +149,8 @@ Manim-Videos/
   `chapters`. After uploading, paste `youtube_url` and run `make posts EP=03`.
 - LinkedIn post format (Farouk's choice): the intro sentence comes from `series.toml`, key points as lines starting with ". " (no arrows),
   the line "I build these videos with Python and Manim, and I record and edit everything with
-  my built in tools." (AI-voiced videos say that the voice is made with ElevenLabs), no closing question.
+  my built in tools." (AI-voiced videos: "…and edit them with my built in tools.";
+  never mention ElevenLabs in a post or description), no closing question.
 
 ## Commands (Makefile)
 

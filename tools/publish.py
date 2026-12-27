@@ -368,10 +368,9 @@ def blocks(*parts):
 MADE_WITH = {   # LinkedIn sentence, by the voice the video was made with
     "me": "I build these videos with Python and Manim, and I record and edit everything with "
           "my built in tools.",
-    "ai": "I build these videos with Python and Manim, and edit them with my built in tools. "
-          "The voice is made with ElevenLabs.",
-    "mix": "I build these videos with Python and Manim, and edit them with my built in tools. "
-           "Part of the voice is made with ElevenLabs."}
+    # never name the voice tool in posts (Farouk's choice)
+    "ai": "I build these videos with Python and Manim, and edit them with my built in tools.",
+    "mix": "I build these videos with Python and Manim, and edit them with my built in tools."}
 
 
 def make_posts(ep, cfg, spans, total, shorts, voice="me", entries=()):
