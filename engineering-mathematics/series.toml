@@ -17,10 +17,11 @@ youtube_title = "{title} | Engineering Mathematics #{n}" # used by `make new`
 # voice of the videos. Change it for one command with VOICE=me, VOICE=ai or VOICE=mix
 [voice]
 default = "ai" # me = my recordings | ai = ElevenLabs | mix = mine, else ai
-model = "eleven_multilingual_v2" # or "eleven_v4"
 similarity = 0.75 # how close to my real voice
-speed = 1.0 # 0.7 to 1.2
+speed = 1.0 # 0.7 to 1.2 (eleven_v4 has no speed setting, so it is not sent)
+tempo = 1.1 # speed-up on this computer, any model: after changing it, run make tts (free)
 stability = 0.5 # higher = steadier, lower = more expressive
+tts_model = "eleven_v4" # or "eleven_multilingual_v2"; for one command: MODEL=...
 voice_id = "JS966ZyPlu5GtSZ6Xg1a" # my ElevenLabs clone
 
 # series-specific fields that `make new` writes into episode.toml

@@ -342,7 +342,16 @@ def blocks(*parts):
     return "\n\n".join(p for p in parts if p)
 
 
-def make_posts(ep, cfg, spans, total, shorts):
+MADE_WITH = {   # LinkedIn sentence, by the voice the video was made with
+    "me": "I build these videos with Python and Manim, and I record and edit everything with "
+          "my built in tools.",
+    "ai": "I build these videos with Python and Manim, and edit them with my built in tools. "
+          "The voice is made with ElevenLabs.",
+    "mix": "I build these videos with Python and Manim, and edit them with my built in tools. "
+           "Part of the voice is made with ElevenLabs."}
+
+
+def make_posts(ep, cfg, spans, total, shorts, voice="me"):
     e, ch, links, series = cfg["episode"], cfg["channel"], cfg["links"], cfg["series"]
     tags = cfg["hashtags"]
     hashtags = lambda n: " ".join(f"#{t}" for t in tags[:n])
@@ -448,8 +457,7 @@ Add an end screen pointing to the next episode and the Shorts.
     # key points as ". point" lines (no arrows), no closing question
     dots = "\n".join(f". {k}" for k in e["key_points"])
     li = blocks(e["hook"], intro, dots,
-                "I build these videos with Python and Manim, and I record and edit everything with "
-                "my built in tools.",
+                MADE_WITH[voice],
                 lines(f"Full video: {yt}", f"Code: {e['code_url']}" if e["code_url"] else ""),
                 hashtags(5))
     write("linkedin.md", f"# LinkedIn\n\nPost with the short `{shorts[0]['file'].name if shorts else 'video'}` "
@@ -506,7 +514,8 @@ After uploading to YouTube, put the link in episode.toml (`youtube_url = "..."`)
 
 
 # ============================================================================ entry point
-def publish(ep, scenes, main, clips, probe, steps=("captions", "shorts", "thumbs", "posts")):
+def publish(ep, scenes, main, clips, probe, steps=("captions", "shorts", "thumbs", "posts"),
+            voice="me"):
     cfg = load_config(ep)
     entries, spans, total = build_timeline(scenes, clips, probe)
     print(f"\nPublishing kit for {ep.name}:")
@@ -523,5 +532,5 @@ def publish(ep, scenes, main, clips, probe, steps=("captions", "shorts", "thumbs
                                "duration": probe(f)})
     thumbs = make_thumbnails(ep, cfg, main, entries, total) if "thumbs" in steps else []
     if "posts" in steps:
-        make_posts(ep, cfg, spans, total, shorts)
+        make_posts(ep, cfg, spans, total, shorts, voice)
     write_checklist(ep, cfg, main, srt, shorts, thumbs)

@@ -17,6 +17,8 @@
 #   VOICE=me     voice of the video: me (recordings) | ai (ElevenLabs) | mix (mine, else ai)
 #                Default: `default` in the [voice] block of series.toml, else me
 #   YES=1        don't ask before spending credits or replacing a video made with another voice
+#   MODEL=eleven_v4     ElevenLabs model for make tts and for VOICE=ai|mix
+#                Default: `tts_model` in the [voice] block of series.toml
 #   LINES=s1_01,s1_05   make tts: only these lines      DRY=1  make tts: only show the plan
 #   DRAFT=1      video/shorts/thumbs/posts in quick 480p, unrecorded lines as silence
 #   ROOMTONE=0     quiet bed under the voice (off): auto = common/roomtone.mp3 | brown | file
@@ -46,6 +48,10 @@ DRY      ?=
 YES      ?=
 # terminals set a LINES variable too, so only `make tts LINES=...` counts
 TTS_LINES = $(if $(filter command,$(origin LINES)),$(LINES))
+# the same for MODEL: a variable of the terminal must never choose what costs credits
+MODEL_ARG = $(if $(filter command,$(origin MODEL)),$(if $(MODEL),--model "$(MODEL)"))
+# one video of an episode that holds several ([[videos]] in episode.toml): V=1.1
+VIDEO_ARG = $(if $(filter command,$(origin V)),$(if $(V),--video "$(V)"))
 ROOMTONE    ?= 0
 ROOMTONE_DB ?= auto
 export ROOMTONE ROOMTONE_DB
@@ -54,17 +60,17 @@ export ROOMTONE ROOMTONE_DB
 PUB_Q  = $(if $(DRAFT),l,$(if $(filter l,$(Q)),h,$(Q)))
 PUB_FB = $(if $(DRAFT),silent,error)
 PUBLISH = $(STUDIO) publish $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB) $(VOICE_ARG) $(YES_ARG)
-VOICE_ARG = $(if $(VOICE),--voice "$(VOICE)")
+VOICE_ARG = $(if $(VOICE),--voice "$(VOICE)") $(MODEL_ARG)
 YES_ARG   = $(if $(YES),--yes)
 
 VOICE_FLAGS  = --speed $(SPEED) --engine $(ENGINE) $(if $(FORCE),--force) \
                --profile $(PROFILE) --reduce $(REDUCE) --sensitivity $(SENSITIVITY) \
                $(if $(TRIM),--trim) $(if $(KEEP_BREATHS),--keep-breaths)
 RENDER_FLAGS = $(if $(S),-s $(S)) -q $(Q) --fallback $(FALLBACK) $(if $(OPEN),--open) \
-               $(VOICE_ARG) $(YES_ARG)
+               $(VOICE_ARG) $(YES_ARG) $(VIDEO_ARG)
 
 .DEFAULT_GOAL := help
-.PHONY: help list check new script plan voice voice-auto tts status scene preview video main shorts thumbs \
+.PHONY: map tidy help list check new script plan voice voice-auto tts status scene preview video main shorts thumbs \
         posts captions branding all clean
 
 help:
@@ -99,6 +105,8 @@ help:
 	@echo "    make tts EP=01             generate new/changed lines -> voice-ai/ (costs credits, asks)"
 	@echo "    make tts EP=01 S=1,2       only some scenes      LINES=s1_01,s1_05  only some lines"
 	@echo "                               FORCE=1  do them again      YES=1  don't ask"
+	@echo "    MODEL=eleven_multilingual_v2   another ElevenLabs model, for make tts and for videos"
+	@echo "                               (default: tts_model in series.toml; one folder per model)"
 	@echo "    VOICE=me|ai|mix            voice of video, main, scene, preview, shorts, thumbs, posts,"
 	@echo "                               captions, status: recordings | ElevenLabs | mine, else ai"
 	@echo "                               (default: [voice] in series.toml)"
@@ -107,6 +115,8 @@ help:
 	@echo "    make scene EP=01 S=0       render scene 0 in 480p and play it"
 	@echo "    make scene EP=01 S=2,3 Q=h render scenes 2 and 3 in 1080p60"
 	@echo "    make scene SERIES=engmath EP=01 S=2   the same in another series"
+	@echo "    make preview EP=01 V=1.1   one of the [[videos]] of episode.toml (also: make main, make map)"
+	@echo "    make tidy EP=01            delete previews and tests, keep final videos and maps"
 	@echo "    make preview EP=01         whole episode in 480p (missing lines are silent)"
 	@echo ""
 	@echo "  Other"
@@ -148,7 +158,7 @@ voice-auto:
 # the only command that calls ElevenLabs (costs credits)
 tts:
 	@$(STUDIO) tts $(WHICH) $(if $(S),-s $(S)) $(if $(TTS_LINES),--lines "$(TTS_LINES)") \
-		$(if $(DRY),--dry) $(if $(FORCE),--force) $(YES_ARG)
+		$(if $(DRY),--dry) $(if $(FORCE),--force) $(YES_ARG) $(MODEL_ARG)
 
 status:
 	@$(STUDIO) status $(WHICH) $(VOICE_ARG)
@@ -168,7 +178,15 @@ video: voice-auto
 
 # only the main YouTube video
 main: voice-auto
-	@$(STUDIO) render $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB) $(VOICE_ARG) $(YES_ARG) $(if $(OPEN),--open)
+	@$(STUDIO) render $(WHICH) -q $(PUB_Q) --fallback $(PUB_FB) $(VOICE_ARG) $(YES_ARG) $(VIDEO_ARG) $(if $(OPEN),--open)
+
+# delete drafts from output/ (previews, raw copies, voice tests); final videos and maps stay
+tidy:
+	@$(STUDIO) tidy $(WHICH)
+
+# revision map of one video, as a PNG for the students: make map SERIES=engmath EP=01 V=1.1
+map:
+	@$(STUDIO) map $(WHICH) $(VIDEO_ARG) $(if $(OPEN),--open)
 
 shorts: voice-auto
 	@$(PUBLISH) --only shorts

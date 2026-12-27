@@ -21,7 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.elevenlabs.io"
 KEY_NAME = "ELEVENLABS_API_KEY"
 FORMATS = ("mp3_44100_192", "mp3_44100_128")       # best first; the second works on every plan
-NO_CONTEXT = ("eleven_v3", "eleven_v4")            # models sent without previous_text / next_text
+OLD_MODEL = "eleven_multilingual_v2"               # used when nothing else is chosen
+# What a model doesn't support is never sent. From the ElevenLabs docs, December 2026.
+NO_SPEED = ("eleven_v4",)                          # v4: only stability and similarity_boost
+NO_CONTEXT = ("eleven_v3",)                        # no previous_text / next_text
 WAITS = (2, 5, 10, 20)                             # seconds between tries (429, 5xx, network)
 TIMEOUT = 180
 LUFS, TRUE_PEAK = -16.0, -1.5                      # same loudness as clean_voice.py
@@ -37,10 +40,19 @@ class FormatRefused(Exception):
 
 
 # ============================================================================ settings and key
-def settings(config):
-    """Checked voice settings from the [voice] block of a series.toml."""
+def model_name(config, wanted=None):
+    """The model: from the command line (MODEL=), else tts_model in series.toml."""
+    name = str(wanted or config.get("tts_model") or config.get("model") or OLD_MODEL).strip()
+    if not re.fullmatch(r"eleven_[a-z0-9_]+", name):   # it is also a folder name
+        raise TTSError(f'"{name}" is not a model name (example: MODEL=eleven_v4)')
+    return name
+
+
+def settings(config, model=None):
+    """Checked voice settings from the [voice] block of a series.toml. Only what the model uses,
+    so changing a setting it ignores never marks a paid line as out of date."""
     s = {"voice_id": str(config.get("voice_id", "")).strip(),
-         "model": str(config.get("model", "eleven_multilingual_v2")).strip()}
+         "model": model_name(config, model)}
     if not re.fullmatch(r"[A-Za-z0-9]+", s["voice_id"]):
         raise TTSError('no valid voice_id in the [voice] block of series.toml')
     for name, default, low, high in (("stability", 0.5, 0, 1), ("similarity", 0.75, 0, 1),
@@ -50,7 +62,18 @@ def settings(config):
             raise TTSError(f"{name} in the [voice] block of series.toml must be a number "
                            f"from {low} to {high}")
         s[name] = float(v)
+    if s["model"].startswith(NO_SPEED):
+        del s["speed"]
     return s
+
+
+def tempo(config):
+    """Local speed-up of the finished audio (ffmpeg, pitch unchanged). It works with every model
+    and is never sent, so it isn't in settings(): changing it costs nothing."""
+    v = config.get("tempo", 1.0)
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0.5 <= v <= 2:
+        raise TTSError("tempo in the [voice] block of series.toml must be a number from 0.5 to 2")
+    return float(v)
 
 
 def line_hash(text, s):
@@ -116,8 +139,9 @@ def _raise_for(status, raw, fmt, key):
 def request_speech(text, s, key, fmt, previous="", following="", log=print):
     """The MP3 bytes of one line. Tries again on 429, 5xx and network problems."""
     body = {"text": text, "model_id": s["model"],
-            "voice_settings": {"stability": s["stability"], "similarity_boost": s["similarity"],
-                               "speed": s["speed"]}}
+            "voice_settings": {"stability": s["stability"], "similarity_boost": s["similarity"]}}
+    if "speed" in s:
+        body["voice_settings"]["speed"] = s["speed"]
     if not s["model"].startswith(NO_CONTEXT):
         if previous:
             body["previous_text"] = previous
@@ -176,16 +200,17 @@ def save_mp3(path, audio):
         tmp.unlink(missing_ok=True)
 
 
-def make_wav(mp3, wav):
+def make_wav(mp3, wav, speed=1.0):
     """MP3 -> 48 kHz mono WAV: same loudness as the cleaned recordings, short fades, 0.25 s of
-    silence at the end. No denoiser, no EQ, no speed-up."""
+    silence at the end, and the local speed-up (tempo). No denoiser, no EQ."""
     import clean_voice
     level = wav.with_name(f".{wav.stem}.level.wav")
     tmp = wav.with_name(f".{wav.stem}.tmp.wav")
     try:
         clean_voice.normalise(mp3, level, [],
                               argparse.Namespace(lufs=LUFS, true_peak=TRUE_PEAK))
-        fades = (f"afade=t=in:d=0.01,areverse,afade=t=in:d=0.03,areverse,"
+        fades = ((f"atempo={speed:.4f}," if speed != 1 else "") +
+                 f"afade=t=in:d=0.01,areverse,afade=t=in:d=0.03,areverse,"
                  f"apad=pad_dur={END_SILENCE}")
         r = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
                             "-i", str(level), "-af", fades, "-ar", "48000", "-ac", "1",

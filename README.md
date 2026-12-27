@@ -104,7 +104,7 @@ are reused).
 | `VOICE=` | Lines used |
 |---|---|
 | `me` | your recordings, from `voice/` |
-| `ai` | ElevenLabs lines, from `voice-ai/` (no recording needed) |
+| `ai` | ElevenLabs lines, from the model's folder in `voice-ai/` (no recording needed) |
 | `mix` | your recording if it exists, otherwise the ElevenLabs line |
 
 It works with `video`, `main`, `scene`, `preview`, `shorts`, `thumbs`, `posts`, `captions` and
@@ -116,12 +116,20 @@ cp -n .env.example .env                   # once (keeps an existing .env): put y
 make tts SERIES=engmath EP=01 DRY=1       # what would be generated (free, works offline)
 make tts SERIES=engmath EP=01             # generate new or changed lines; asks before spending
 make tts SERIES=engmath EP=01 S=1,2       # some scenes     LINES=s1_01,s1_05 for some lines
+make tts SERIES=engmath EP=01 MODEL=eleven_multilingual_v2   # another model
 ```
+
+* The model is `tts_model` in the `[voice]` block of `series.toml`; `MODEL=` changes it for one
+  command. It also works with `scene`, `video`, `status`..., to use the audio of that model.
+* Each model has its own folder, so models never replace each other's audio:
+  `eleven_multilingual_v2` uses `voice-ai/`, the others `voice-ai/<model>/` (`voice-ai/eleven_v4/`).
+* `eleven_v4` has no `speed` setting, so it isn't sent. Use `tempo` in `[voice]` instead: it speeds up
+  the saved audio on your computer. After changing it, run `make tts` again (no credits for lines that are already made).
 
 * Only `make tts` calls ElevenLabs. `FORCE=1` generates the selected lines again, `YES=1` doesn't ask.
 * A line is generated again when its text, the voice_id, the model or the settings change. Until
   then, final videos stop on a line with a new text; drafts use the old audio with a warning.
-* The received MP3 stays in `voice-ai/original/`. `make clean` never deletes `voice-ai/`, but git
+* The received MP3 stays in `original/`, next to the lines. `make clean` never deletes `voice-ai/`, but git
   ignores it, so back it up: generating it again costs credits.
 * Changing `VOICE` rebuilds the video under the same file name. Before replacing a final video made
   with another voice, `make` asks (`YES=1` skips the question).

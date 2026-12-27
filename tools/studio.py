@@ -248,8 +248,24 @@ def voice_mode(ep, wanted=None):
     return mode
 
 
-def ai_manifest(ep):
-    path = ep.ai_dir / ".manifest.json"
+def ai_model(ep, wanted=None):
+    """The ElevenLabs model: from the command line, else from the series."""
+    import elevenlabs as el
+    try:
+        return el.model_name(ep.series.config.get("voice", {}), wanted)
+    except el.TTSError as e:
+        die(str(e))
+
+
+def ai_folder(ep, model):
+    """Each model has its own folder, so a new one never replaces older audio. The first model
+    keeps voice-ai/ itself; the others use voice-ai/<model>/."""
+    import elevenlabs as el
+    return ep.ai_dir if model == el.OLD_MODEL else ep.ai_dir / model
+
+
+def ai_manifest(folder):
+    path = folder / ".manifest.json"
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -260,11 +276,13 @@ def ai_manifest(ep):
 
 class VoiceSource:
     """Which audio file each voice line uses, and the folder manim reads them from."""
-    def __init__(self, ep, wanted=None):
+    def __init__(self, ep, wanted=None, model=None):
         self.ep, self.mode = ep, voice_mode(ep, wanted)
-        self.dir = {"me": ep.voice_dir, "ai": ep.ai_dir}.get(self.mode, ep.media_dir / "voice-mix")
-        folders = {"me": [ep.voice_dir], "ai": [ep.ai_dir]}.get(self.mode, [ep.voice_dir, ep.ai_dir])
-        made = {} if self.mode == "me" else ai_manifest(ep)
+        self.model = None if self.mode == "me" else ai_model(ep, model)
+        ai_dir = ai_folder(ep, self.model) if self.model else None
+        self.dir = {"me": ep.voice_dir, "ai": ai_dir}.get(self.mode, ep.media_dir / "voice-mix")
+        folders = {"me": [ep.voice_dir], "ai": [ai_dir]}.get(self.mode, [ep.voice_dir, ai_dir])
+        made = ai_manifest(ai_dir) if ai_dir else {}
         self.files, self.changed = {}, set()       # changed: AI audio of an older text
         for fid, text, _ in ep.voice_lines():
             wav = next((d / f"{fid}.wav" for d in folders if (d / f"{fid}.wav").exists()), None)
@@ -272,7 +290,8 @@ class VoiceSource:
                 continue
             self.files[fid] = wav
             entry = made.get(fid, {})
-            if wav.parent == ep.ai_dir and (entry.get("text") != text or not entry.get("wav")):
+            if wav.parent == ai_dir and (entry.get("text") != text or not entry.get("wav")
+                                         or entry.get("model") != self.model):
                 self.changed.add(fid)
 
     def prepare(self):
@@ -641,7 +660,7 @@ def cmd_voice(args, ep=None):
 def cmd_status(args):
     ep = pick_episode(args)
     if voice_mode(ep, args.voice) != "me":
-        return status_ai(ep, args.voice)
+        return status_ai(ep, args.voice, args.model)
     mapping, warnings, _ = match(ep)
     manifest = ep.manifest()
     done = missing = 0
@@ -670,10 +689,10 @@ def cmd_status(args):
         print(f"  ! {w}")
 
 
-def status_ai(ep, wanted):
+def status_ai(ep, wanted, model=None):
     """make status with VOICE=ai or VOICE=mix"""
-    src = VoiceSource(ep, wanted)
-    print(f"Voice: {src.mode} ({VOICE_NAMES[src.mode]})")
+    src = VoiceSource(ep, wanted, model)
+    print(f"Voice: {src.mode} ({VOICE_NAMES[src.mode]}), {src.model}")
     total, count = 0.0, 0
     for num, f, classes, lines in ep.scenes():
         print(f"\nScene {num} · {f.name} ({', '.join(classes)})")
@@ -714,6 +733,12 @@ def confirm(question, args, why):
         sys.exit("Stopped, nothing was changed.")
 
 
+def line_id(name):
+    """s1_1 -> s1_01"""
+    m = re.fullmatch(r"s(\d+)_(\d+)", name)
+    return f"s{int(m.group(1))}_{int(m.group(2)):02d}" if m else name
+
+
 def cmd_tts(args):
     """The only command that calls ElevenLabs."""
     import elevenlabs as el
@@ -723,7 +748,7 @@ def cmd_tts(args):
     texts = {fid: t for fid, t, _ in lines}
     chosen = {fid for _, _, _, ls in select_scenes(ep, args.scenes) for fid, _ in ls}
     if args.lines:
-        wanted = {x.strip().lower() for x in args.lines.split(",") if x.strip()}
+        wanted = {line_id(x.strip().lower()) for x in args.lines.split(",") if x.strip()}
         unknown = sorted(wanted - set(ids), key=natural_key)
         if unknown:
             die(f"there is no line {', '.join(unknown)} in the scenes")
@@ -731,22 +756,25 @@ def cmd_tts(args):
     if not chosen:
         die("no line selected (S= and LINES= don't overlap)")
     try:
-        s = el.settings(ep.series.config.get("voice", {}))
+        s = el.settings(ep.series.config.get("voice", {}), args.model)
+        tempo = el.tempo(ep.series.config.get("voice", {}))
     except el.TTSError as e:
         die(str(e))
-    manifest = ai_manifest(ep)
-    wav = lambda fid: ep.ai_dir / f"{fid}.wav"
-    mp3 = lambda fid: ep.ai_dir / "original" / f"{fid}.mp3"
+    folder = ai_folder(ep, s["model"])
+    manifest = ai_manifest(folder)
+    wav = lambda fid: folder / f"{fid}.wav"
+    mp3 = lambda fid: folder / "original" / f"{fid}.mp3"
     hashes = {fid: el.line_hash(texts[fid], s) for fid in ids}
 
-    buy, convert = [], []      # convert: already paid for, only the wav is missing
+    buy, convert = [], []      # convert: already paid for, only the wav is missing or has another tempo
     for fid in ids:
         if fid not in chosen:
             continue
         entry = manifest.get(fid, {})
         if args.force or entry.get("hash") != hashes[fid]:
             buy.append(fid)
-        elif not entry.get("wav") or not wav(fid).exists():
+        elif (not entry.get("wav") or not wav(fid).exists()
+              or entry.get("tempo", 1.0) != tempo):
             (convert if mp3(fid).exists() else buy).append(fid)
     empty = [fid for fid in buy if not texts[fid]]
     if empty:
@@ -754,7 +782,10 @@ def cmd_tts(args):
 
     chars = lambda fids: sum(len(texts[f]) for f in fids)
     print(f"Voice {s['voice_id']}, {s['model']}, stability {s['stability']:g}, "
-          f"similarity {s['similarity']:g}, speed {s['speed']:g}")
+          f"similarity {s['similarity']:g}"
+          + (f", speed {s['speed']:g}" if "speed" in s else " (this model has no speed setting)")
+          + f", tempo {tempo:g}x (local, free)")
+    print(f"Folder: {folder.relative_to(ROOT)}/")
     if args.dry:
         for fid in buy:
             print(f"  {fid:<7} {len(texts[fid]):>4} characters  {texts[fid][:60]}")
@@ -762,6 +793,9 @@ def cmd_tts(args):
     if convert:
         print(f"{len(convert)} line(s) only need the wav again (free): {short_list(convert)}")
     print(f"To generate: {len(buy)} line(s), {chars(buy)} characters.")
+    replaced = [fid for fid in buy if mp3(fid).exists()]
+    if replaced:
+        print(f"  ! this replaces the audio of {len(replaced)} line(s) in that folder")
     if args.dry:
         print("DRY=1: nothing was sent.")
         return
@@ -777,12 +811,12 @@ def cmd_tts(args):
 
         def save(fid, **entry):
             manifest[fid] = {**manifest.get(fid, {}), **entry}
-            el.write_atomic(ep.ai_dir / ".manifest.json",
+            el.write_atomic(folder / ".manifest.json",
                             json.dumps(manifest, indent=1, sort_keys=True, ensure_ascii=False).encode())
 
         for fid in convert:
-            el.make_wav(mp3(fid), wav(fid))
-            save(fid, wav=True)
+            el.make_wav(mp3(fid), wav(fid), tempo)
+            save(fid, wav=True, tempo=tempo)
         fmt = el.FORMATS[0]
         for n, fid in enumerate(buy, 1):
             print(f"  [{n}/{len(buy)}] {fid:<7} {texts[fid][:60]}", flush=True)
@@ -799,16 +833,16 @@ def cmd_tts(args):
             el.save_mp3(mp3(fid), audio)
             made.append(fid)
             save(fid, hash=hashes[fid], text=texts[fid], voice_id=s["voice_id"], model=s["model"],
-                 settings={k: s[k] for k in ("stability", "similarity", "speed")},
+                 settings={k: s[k] for k in ("stability", "similarity", "speed") if k in s},
                  format=fmt, wav=False)
-            el.make_wav(mp3(fid), wav(fid))
-            save(fid, wav=True)
+            el.make_wav(mp3(fid), wav(fid), tempo)
+            save(fid, wav=True, tempo=tempo)
     except el.TTSError as e:
         error = str(e)
     except KeyboardInterrupt:
         error = "stopped by you. The finished lines are saved."
 
-    src = VoiceSource(ep, "ai")
+    src = VoiceSource(ep, "ai", s["model"])
     missing = [fid for fid in ids if fid not in src.files]
     changed = [fid for fid in ids if fid in src.changed]
     print(f"\nGenerated: {len(made)} line(s), {chars(made)} characters.")
@@ -891,7 +925,7 @@ def cmd_scene(args):
     if not args.scenes:
         die("which scene? e.g.  make scene S=0   (numbers, class names, or 0,2,5)")
     scenes = select_scenes(ep, args.scenes)
-    src = VoiceSource(ep, args.voice).prepare()
+    src = VoiceSource(ep, args.voice, args.model).prepare()
     if args.fallback == "error":
         require_voice(ep, scenes, src)
     clips = render(ep, scenes, args.quality, args.fallback, src, open_player=args.open)
@@ -900,8 +934,20 @@ def cmd_scene(args):
         print(f"  {c.relative_to(ROOT)}  ({fmt_s(probe_duration(c))})")
 
 
-def main_video_path(ep, quality, final):
-    return ep.output_dir / "video" / f"{ep.name}_{QUALITY[quality]}{'' if final else '_preview'}.mp4"
+def pick_video(ep, number):
+    """One [[videos]] entry of episode.toml: a folder can hold several YouTube videos."""
+    import tomllib
+    videos = tomllib.loads((ep.path / "episode.toml").read_text(encoding="utf-8")).get("videos", [])
+    for v in videos:
+        if v["number"] == str(number).strip():
+            v["name"] = f"{ep.name}_{v['number']}-" + re.sub(r"\W+", "-", v["title"]).strip("-")
+            return v
+    die(f'video "{number}" not found in {ep.name}/episode.toml. Videos: '
+        + (", ".join(v["number"] for v in videos) or "none"))
+
+
+def main_video_path(ep, quality, final, name=None):
+    return ep.output_dir / "video" / f"{name or ep.name}_{QUALITY[quality]}{'' if final else '_preview'}.mp4"
 
 
 def up_to_date(target, ep, voice_dir=None):
@@ -913,16 +959,16 @@ def up_to_date(target, ep, voice_dir=None):
     return all(p.stat().st_mtime <= target.stat().st_mtime for p in sources)
 
 
-def build_main(ep, scenes, quality, fallback, args, partial=False, reuse=False):
+def build_main(ep, scenes, quality, fallback, args, partial=False, reuse=False, name=None):
     """Render the scenes, join them, add room tone. Returns (video path, scene clips).
 
     The joined scenes are kept as a hidden raw file next to the video, so changing only
     the room tone (common/roomtone.mp3, ROOMTONE, ROOMTONE_DB) remixes without re-rendering."""
     import roomtone
-    src = VoiceSource(ep, args.voice).prepare()
+    src = VoiceSource(ep, args.voice, args.model).prepare()
     voice = src.key(scenes)
     final = fallback == "error" and not partial
-    out = main_video_path(ep, quality, final)
+    out = main_video_path(ep, quality, final, name)
     raw = out.with_name(f".{out.stem}.raw.mp4")
     stamp = out.with_name(f".{out.stem}.roomtone")
     clips = [ep.media_dir / "videos" / f.stem / QUALITY[quality] / f"{c}.mp4"
@@ -978,8 +1024,44 @@ def open_file(path):
 
 def cmd_render(args):
     ep = pick_episode(args)
-    scenes = select_scenes(ep, args.scenes)
-    out, _ = build_main(ep, scenes, args.quality, args.fallback, args, partial=bool(args.scenes))
+    video = pick_video(ep, args.video) if args.video else {}
+    scenes = select_scenes(ep, video.get("scenes") or args.scenes)
+    out, _ = build_main(ep, scenes, args.quality, args.fallback, args,
+                        partial=bool(args.scenes) and not video, name=video.get("name"))
+    if args.open:
+        open_file(out)
+
+
+def cmd_tidy(args):
+    """Delete drafts from output/: previews, raw copies and voice tests. Final videos, maps, shorts,
+    thumbnails and posts stay."""
+    ep = pick_episode(args)
+    video = ep.output_dir / "video"
+    old = [p for p in video.glob("*") if p.is_file() and ("_preview" in p.name or p.name.endswith((".raw.mp4", ".raw.voice")))]
+    old += [p for p in (ep.output_dir / "voice-test").glob("*") if p.is_file()]
+    for p in sorted(old):
+        print(f"  deleted {p.relative_to(ep.output_dir)}")
+        p.unlink()
+    if (ep.output_dir / "voice-test").is_dir() and not any((ep.output_dir / "voice-test").iterdir()):
+        (ep.output_dir / "voice-test").rmdir()
+    print(f"{len(old)} draft file(s) deleted.")
+
+
+def cmd_map(args):
+    """The students' revision map of one video, as a 3840x2160 PNG."""
+    ep = pick_episode(args)
+    video = pick_video(ep, args.video)
+    if not video.get("map"):
+        die(f'video {video["number"]} has no map yet (map = "..." in episode.toml)')
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(COMMON), env.get("PYTHONPATH")]))
+    if subprocess.run(["manim", "render", "-s", "-qk", "--media_dir", str(ep.media_dir), "-o", video["map"],
+                       "scenes/maps.py", video["map"]], cwd=ep.path, env=env).returncode != 0:
+        die("rendering the map failed (see above)")
+    out = ep.output_dir / "maps" / f"{video['name']}_map.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ep.media_dir / "images" / "maps" / f"{video['map']}.png", out)
+    print(f"Map: {out.relative_to(ROOT)}")
     if args.open:
         open_file(out)
 
@@ -995,7 +1077,7 @@ def cmd_publish(args):
         die(f"unknown step {bad[0]} (use captions, shorts, thumbs, posts)")
     started = time.time()
     main, clips = build_main(ep, scenes, args.quality, args.fallback, args, reuse=True)
-    publish.publish(ep, scenes, main, clips, probe_duration, steps)
+    publish.publish(ep, scenes, main, clips, probe_duration, steps, voice=made_with(main).split(":")[0])
     print(f"\nDone in {fmt_s(time.time() - started)}. Next: {ep.path.relative_to(ROOT)}/output/PUBLISH.md")
     if args.open:
         open_file(ep.output_dir)
@@ -1064,6 +1146,11 @@ def main():
 
     def with_voice(p):
         p.add_argument("--voice", default=None, help="me, ai or mix (default: [voice] in series.toml)")
+        return with_model(p)
+
+    def with_model(p):
+        p.add_argument("--model", default=None,
+                       help="ElevenLabs model (default: tts_model in series.toml)")
         return p
 
     def with_yes(p):
@@ -1103,9 +1190,9 @@ def main():
 
     with_voice(with_ep(sub.add_parser("status"))).set_defaults(fn=cmd_status)
 
-    p = with_yes(with_ep(sub.add_parser("tts")))
+    p = with_model(with_yes(with_ep(sub.add_parser("tts"))))
     p.add_argument("-s", "--scenes", default=None, help="only these scenes: 1,2")
-    p.add_argument("--lines", default=None, help="only these lines: s1_01,s1_05")
+    p.add_argument("--lines", default=None, help="only these lines: s1_01,s1_05 (s1_1 works too)")
     p.add_argument("--dry", action="store_true", help="only show the plan")
     p.add_argument("--force", action="store_true", help="generate the selected lines again")
     p.set_defaults(fn=cmd_tts)
@@ -1117,7 +1204,15 @@ def main():
         p.add_argument("--fallback", default=fb, choices=["silent", "gtts", "error"],
                        help="voice for lines not recorded yet (error = refuse)")
         p.add_argument("--open", action="store_true", help="play the result when done")
+        p.add_argument("--video", default=None, help="one of the [[videos]] of episode.toml: 1.0")
         p.set_defaults(fn=fn)
+
+    with_ep(sub.add_parser("tidy")).set_defaults(fn=cmd_tidy)
+
+    p = with_ep(sub.add_parser("map"))
+    p.add_argument("--video", required=True, help="one of the [[videos]] of episode.toml: 1.0")
+    p.add_argument("--open", action="store_true", help="show the picture when done")
+    p.set_defaults(fn=cmd_map)
 
     p = with_yes(with_voice(with_ep(sub.add_parser("publish"))))
     p.add_argument("--only", default=None, help="captions,shorts,thumbs,posts (default: all)")
