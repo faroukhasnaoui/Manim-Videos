@@ -41,7 +41,7 @@ def load_config(ep):
             except tomllib.TOMLDecodeError as e:
                 sys.exit(f"\nError in {p.relative_to(ROOT)}: {e}")
     ch, epc = read(ROOT / "channel.toml"), read(ep.path / "episode.toml")
-    series = {"name": "", "hashtags": [], "linkedin_intro": "", "instagram_cta": "", "maps_url": "", "playlist_url": "",
+    series = {"name": "", "hashtags": [], "linkedin_intro": "", "instagram_cta": "", "maps_url": "",
               **read(ep.path.parent / "series.toml")}
     channel = {"name": "", "handle": "", "tagline": "", "website": "", "font": "",
                **ch.get("channel", {}), "series": series["name"]}
@@ -50,7 +50,7 @@ def load_config(ep):
     episode = {"title": title, "youtube_title": e.get("youtube_title") or title,
                "hook": "", "summary": "", "key_points": [], "leetcode": None,
                "leetcode_url": "", "difficulty": "", "math_topic": "", "code_url": "",
-               "youtube_url": "", "hashtags": [], "tags": [],
+               "youtube_url": "", "playlist_url": "", "hashtags": [], "tags": [],
                "chapter": "", "section": "", "book_refs": [], "prerequisites": [], **e}
     episode["summary"] = " ".join(episode["summary"].split())
     v = ep.video          # one of the [[videos]]: its own texts replace those of the folder
@@ -436,7 +436,7 @@ def make_posts(ep, cfg, spans, total, shorts, voice="me", entries=()):
     desc = "\n\n".join(filter(None, [
         e["hook"], e["summary"],
         f"Free revision map of this video (PNG): {e['map_url']}" if e["map_url"] else "",
-        f"All the videos of the series: {series['playlist_url']}" if series.get("playlist_url") else "",
+        f"All the videos of this course: {e['playlist_url']}" if e["playlist_url"] else "",
         f"In this video:\n{points}" if points else "",
         "Chapters:\n" + "\n".join(chapters) if chapters else "",
         course,

@@ -1,6 +1,7 @@
 # Titles, shorts, thumbnail and post texts for this episode
 
 [episode]
+playlist_url = "https://www.youtube.com/playlist?list=PLcNHHN8WTP1g"   # in the description of each video
 title         = "Arithmetic"
 chapter       = "Algebra Foundations"
 section       = "Lesson 1"
@@ -31,7 +32,7 @@ number = "1.0"
 title  = "Introduction"
 scenes = "0"
 map    = "Map0"
-youtube_url   = ""   # paste after uploading, then: make posts SERIES=engmath EP=01 V=1.0
+youtube_url   = "https://youtu.be/WWC2M4pAoCQ"
 youtube_title = "Arithmetic from Zero: What You Will Learn | Arithmetic 1.0"
 hook    = "Everything in engineering mathematics is built on arithmetic. This series explains it from zero."
 summary = """

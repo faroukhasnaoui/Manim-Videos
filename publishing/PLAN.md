@@ -30,7 +30,7 @@ All times are your computer's local time.
 
 ### Sunday 03 January 2027
 
-- [ ] **10:00 · YouTube** · Video 1.0 Introduction <!-- engmath-1.0-video-0 -->
+- [x] **10:00 · YouTube** · Video 1.0 Introduction <!-- engmath-1.0-video-0 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/video/Ep01-Arithmetic_1.0-Introduction_1080p60.mp4`
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/thumbnails/youtube_1280x720.png`
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/video/Ep01-Arithmetic_1.0-Introduction_1080p60.srt`
