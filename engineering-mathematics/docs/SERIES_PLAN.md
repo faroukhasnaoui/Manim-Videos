@@ -29,7 +29,7 @@ One 40 to 60 minute lesson is too long, so a topic is published as several short
 - **When a topic is complete**, all its videos are also joined as one "Full Course" video.
 - **Later topics:** 2 to 5 videos of about 8 to 12 minutes. Split only where the subject changes.
 - The tables below still count one lesson and one exercises video per topic. The folder stays one per lesson
-  (`Ep01-Arithmetic`), and its videos are the `[[videos]]` of `episode.toml`.
+  (`01-Arithmetic`), and its videos are the `[[videos]]` of `episode.toml`.
 
 | Video | Topic | Scene | Approved | Final 1080p |
 |---|---|---|---|---|

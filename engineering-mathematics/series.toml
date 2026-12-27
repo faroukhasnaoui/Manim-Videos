@@ -13,6 +13,7 @@ hashtags = ["engineering", "math", "engineeringmathematics", "python", "manim"]
 maps_url = "https://faroukhasnaoui.github.io/Manim-Videos/" # the students' revision maps, linked in every description
 instagram_cta = "" # optional last line of Reels captions
 linkedin_intro = "{title}, explained step by step with animations[ (chapter: {chapter})]." 
+folder_prefix = "" # folders are topics: 01-Arithmetic, not Ep01-Arithmetic
 youtube_title = "{title} | Engineering Mathematics #{n}" # used by `make new`
 
 # voice of the videos. Change it for one command with VOICE=me, VOICE=ai or VOICE=mix

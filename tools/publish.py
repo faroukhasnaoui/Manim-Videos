@@ -46,7 +46,7 @@ def load_config(ep):
     channel = {"name": "", "handle": "", "tagline": "", "website": "", "font": "",
                **ch.get("channel", {}), "series": series["name"]}
     e = epc.get("episode", {})
-    title = e.get("title") or re.sub(r"^ep\d+-?", "", ep.name, flags=re.I).replace("-", " ")
+    title = e.get("title") or re.sub(r"^(ep)?\d+-?", "", ep.name, flags=re.I).replace("-", " ")
     episode = {"title": title, "youtube_title": e.get("youtube_title") or title,
                "hook": "", "summary": "", "key_points": [], "leetcode": None,
                "leetcode_url": "", "difficulty": "", "math_topic": "", "code_url": "",

@@ -1,7 +1,7 @@
 # Handoff: Engineering Mathematics series
 
 Written on 27 December 2026 from the chat where Farouk and Claude planned the series and built the first
-part of Ep01. Read it with `CLAUDE.md`, `engineering-mathematics/GUIDE.md` and
+part of Arithmetic. Read it with `CLAUDE.md`, `engineering-mathematics/GUIDE.md` and
 `engineering-mathematics/docs/SERIES_PLAN.md`. If this file and the code disagree, trust the code and tell
 Farouk.
 
@@ -46,7 +46,8 @@ Farouk.
 17. Explain things in simple English, step by step, with the exact commands to run.
 
 **Videos, one at a time (27 December 2026)**
-18. Ep01 is split into short videos, 1.0 to 1.8: see "YouTube structure" in `docs/SERIES_PLAN.md`.
+18. The Arithmetic folder is `01-Arithmetic`, a topic and not an episode (never write "Ep01" for it; `EP=01` in the
+    commands is only its number). It is split into short videos, 1.0 to 1.8: see "YouTube structure" in `docs/SERIES_PLAN.md`.
 19. For each video: build it, show a 480p preview, wait for his approval of the video **and its map**, then
     fill its `[[videos]]` block (title, hook, summary, key_points, tags, thumbnail,
     chapters) and a `caption` for each of its `[[shorts]]`, run `make video V=` (1080p, transcript, shorts,
@@ -93,16 +94,16 @@ Farouk.
 After watching sections 1 and 2, he said the v4 clone is "perfect", with two changes: 1.1x speed, and no
 bare results (see above). v4 audio goes in `voice-ai/eleven_v4/`; the old v2 audio stays in `voice-ai/`. The records there show it was made with Eddie, not with the clone as written below.
 
-**Before that decision.** On 26 December all 211 lines of Ep01 were generated with a quick clone of Farouk's own
+**Before that decision.** On 26 December all 211 lines of Arithmetic were generated with a quick clone of Farouk's own
 voice (`eleven_multilingual_v2`, stability 0.5, similarity 0.75, speed 1.0). He liked it but said it sometimes
 sounds like AI. He was going to compare it with ElevenLabs voices: Eddie `l7kNoIfnJKPg7779LI2t`, Wyatt
 `FrS6cKLB1wg4WYgPa9GW` and Max `Gfpl8Yo74Is0W6cPUWWT`. A professional clone of his own voice was the other
 option. **Ask him what he chose before generating any more voice.** Switching voice costs about 24,800
 credits for the lines that exist now, so back up `voice-ai/` first.
 
-## 4. Ep01: Arithmetic
+## 4. Arithmetic
 
-Files: `engineering-mathematics/Ep01-Arithmetic/`. Helpers are in `scenes/arith.py`.
+Files: `engineering-mathematics/01-Arithmetic/`. Helpers are in `scenes/arith.py`.
 
 | Scene | Section | Lines | Status |
 |---|---|---|---|
@@ -170,7 +171,7 @@ Check that this covers everything in Stroud's Programme F.1.
 
 ## 5. Small things still open
 
-- Commit the Ep01 folder, `GUIDE.md` and `docs/SERIES_PLAN.md` if they aren't in Git yet. Never commit PDFs,
+- Commit the `01-Arithmetic` folder, `GUIDE.md` and `docs/SERIES_PLAN.md` if they aren't in Git yet. Never commit PDFs,
   audio or `.env`.
 
 ## 6. Commands
@@ -190,7 +191,7 @@ make video   SERIES=engmath EP=01                 # final, when the lesson is co
 
 ## 7. Next steps
 
-1. Check the state of the project: `git status`, `make list`, and that scenes 0 to 4 of Ep01 exist.
+1. Check the state of the project: `git status`, `make list`, and that scenes 0 to 4 of Arithmetic exist.
 2. Ask Farouk which voice he chose, and if he has corrections for sections 1 to 4.
 3. Build section 5, then 6, 7 and 8, one at a time, with his approval after each.
 4. Generate the missing voice, render the final video and shorts, and prepare the posts.

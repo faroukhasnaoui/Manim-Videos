@@ -1,7 +1,7 @@
 """The revision maps as pictures for the students, one class per video. No voice, not a scene file.
 
 Render from the project root (Manim-Videos/):
-    make map SERIES=engmath EP=01 V=1.1      # -> Ep01-Arithmetic/output/1.1-Integers/
+    make map SERIES=engmath EP=01 V=1.1      # -> 01-Arithmetic/output/1.1-Integers/
 """
 from manim import *
 

@@ -107,7 +107,7 @@ class Series:
 
     def episodes(self):
         eps = [Episode(p, self) for p in self.path.iterdir()
-               if p.is_dir() and re.match(r"ep\d+", p.name, re.I) and (p / "scenes").is_dir()]
+               if p.is_dir() and re.match(r"ep\d+|\d+-", p.name, re.I) and (p / "scenes").is_dir()]
         return sorted(eps, key=lambda e: (e.number, e.name))
 
 
@@ -149,7 +149,7 @@ class Episode:
         self.path = Path(path)
         self.series = series or Series(self.path.parent)
         self.name = self.path.name
-        m = re.match(r"ep(\d+)", self.name, re.I)
+        m = re.match(r"(?:ep)?(\d+)", self.name, re.I)      # Ep03-Perfect-Squares or 01-Arithmetic
         self.number = int(m.group(1)) if m else 0
         self.scenes_dir = self.path / "scenes"
         self.record_dir = self.path / "record"
@@ -449,7 +449,7 @@ def cmd_new(args):
     if not num:
         die("give the episode number, e.g.  make new N=02 NAME=Valid-Parentheses")
     name = re.sub(r"[^A-Za-z0-9_-]+", "-", args.title).strip("-") or "Untitled"
-    path = series.path / f"Ep{num:02d}-{name}"
+    path = series.path / f"{series.config.get('folder_prefix', 'Ep')}{num:02d}-{name}"
     print(f"[{series.name}] {path.name}", flush=True)
     if path.exists():
         die(f"{path.relative_to(ROOT)} already exists")
@@ -943,7 +943,7 @@ def pick_video(ep, number):
     for v in videos:
         if v["number"] == str(number).strip():
             slug = re.sub(r"\W+", "-", v["title"]).strip("-")
-            v["name"] = f"{ep.name}_{v['number']}-{slug}"
+            v["name"] = f"{ep.name.split('-', 1)[-1]}-{v['number']}-{slug}"      # Arithmetic-1.1-Integers
             # everything of this video goes to its own folder: output/1.1-Integers/
             ep.video, ep.output_dir = v, ep.path / "output" / f"{v['number']}-{slug}"
             ep.prefix = f"{ep.name.split('-', 1)[-1]}-{v['number']}"
