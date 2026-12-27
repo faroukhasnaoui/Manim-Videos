@@ -77,6 +77,9 @@ Farouk.
 - `voice-ai/` is ignored by Git and costs credits to remake. Never delete it.
 - Write narration for a voice: numbers in words ("zero point six two five"), `H C F` and `L C M` with
   spaces, short sentences of different lengths.
+- **Every video from 1.2 on starts with one short line about the last one** ("In the last video, we learned...
+  In this video, we..."), before the title.
+- Before a new topic, one short line leads to it ("Now, let's see the next idea: ..."). It is outside the short.
 - The last voice line of a video says that the answer comes in the next video ("...we need factors and primes,
   which we will see in the next video.").
 - **Never say a result alone as its own sentence** ("...is five plus three. Eight."): it sounds unnatural.

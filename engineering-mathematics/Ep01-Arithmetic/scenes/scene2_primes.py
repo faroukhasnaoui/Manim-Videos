@@ -56,6 +56,7 @@ class Primes(Lesson, VoiceoverScene):
         self.camera.background_color = BG
         self.set_speech_service(RecordedVoice())
         self.header = section_header("2 · Factors and primes")
+        self.intro()
         self.factors()
         self.sieve()
         self.made_of()
@@ -66,6 +67,21 @@ class Primes(Lesson, VoiceoverScene):
         self.compare()
         self.revision()
         self.recap()
+
+    # ==================================================================== the last video
+    def intro(self):
+        last = node("last video: Integers", TARGET_COLOR, 6.4, 1.0, 38).move_to([0, 2.0, 0])
+        a = tex(r"3 \times 4", "=", "12", size=88, colors={2: TARGET_COLOR}).move_to([0, 0.2, 0])
+        b = tex("12", "=", r"\;?", size=88, colors={0: TARGET_COLOR, 2: ACCENT}).move_to([0, -1.5, 0])
+        with self.voiceover(file="s2_46", text="In the last video, we learned how to calculate with integers, and we "
+                            "multiplied numbers to make bigger ones. In this video, we go the other way: we take a "
+                            "number, and see what it is made of.") as tracker:
+            self.play(FadeIn(last), run_time=tracker.duration * 0.12)
+            self.wait(tracker.duration * 0.2)
+            self.play(FadeIn(a), run_time=tracker.duration * 0.12)
+            self.wait(tracker.duration * 0.3)
+            self.play(FadeIn(b), run_time=tracker.duration * 0.12)
+        self.wipe()
 
     # ==================================================================== factors
     def factors(self):
@@ -209,7 +225,7 @@ class Primes(Lesson, VoiceoverScene):
                        "a1": (2, -2.1, -1.1, "a"), "a2": (2, -0.7, -1.1, "a"), "b1": (3, 0.7, -1.1, "b"),
                        "b2": (5, 2.1, -1.1, "b")}, np.array([3.4, 0.1, 0]))
         with self.voiceover(file="s2_13", text="What if we start differently? Sixty is also four times fifteen. Four is "
-                            "two times two, and fifteen is three times five. The same primes!") as tracker:
+                            "two times two, and fifteen is three times five, which gives us the same primes.") as tracker:
             self.play(FadeIn(b2["r"]), run_time=tracker.duration * 0.15)
             self.wait(tracker.duration * 0.05)
             for keys in (("a", "b"), ("a1", "a2"), ("b1", "b2")):
@@ -387,6 +403,15 @@ class Primes(Lesson, VoiceoverScene):
         def lamp(x, color, text):
             c = Circle(radius=0.75, stroke_color=color, stroke_width=6, fill_color=color, fill_opacity=0.15).move_to([x, 0.8, 0])
             return VGroup(c, tex(text, size=52, colors={0: color}).next_to(c, DOWN, buff=0.4))
+        t = VGroup(node("biggest shared factor", MUTED, 8.2, 1.1, 42),
+                   node("next: smallest shared multiple", TARGET_COLOR, 8.2, 1.1, 42)).arrange(DOWN, buff=0.6)
+        with self.voiceover(file="s2_47", text="We found the biggest factor that two numbers share. Now, let's see the "
+                            "next idea: the smallest multiple that they share.") as tracker:
+            self.play(FadeIn(t[0]), run_time=tracker.duration * 0.2)
+            self.wait(tracker.duration * 0.3)
+            self.play(FadeIn(t[1], shift=DOWN * 0.2), run_time=tracker.duration * 0.2)
+        self.wipe()
+
         A, B = lamp(-2.8, TARGET_COLOR, r"\text{every }48\,\mathrm{s}"), lamp(2.8, ORANGE, r"\text{every }60\,\mathrm{s}")
         ask = Text("When do they blink together again?", font_size=46, weight=BOLD).move_to([0, -2.4, 0])
         with self.voiceover(file="s2_30", text="Two lights blink together now. One blinks every forty-eight seconds, the "

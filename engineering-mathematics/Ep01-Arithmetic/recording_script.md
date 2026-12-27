@@ -1,6 +1,6 @@
 # Ep01 Arithmetic · Recording script
 
-**271 lines in total.** One line = one recording, in this order.
+**273 lines in total.** One line = one recording, in this order.
 Leave about 0.2 s of silence at the start and end of each take.
 Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 
@@ -86,8 +86,9 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s1_57** — Back to our map. For integers, remember the order: brackets first, then multiply and divide, then add and subtract.
 - [ ] **s1_58** — We saw how to multiply numbers to make a bigger one. But can we go backwards? What is a number made of? To answer that, we need factors and primes, which we will see in the next video.
 
-## Scene 2 · Primes  (45 lines)
+## Scene 2 · Primes  (47 lines)
 
+- [ ] **s2_46** — In the last video, we learned how to calculate with integers, and we multiplied numbers to make bigger ones. In this video, we go the other way: we take a number, and see what it is made of.
 - [ ] **s2_01** — Part two. Factors and primes.
 - [ ] **s2_02** — Take twelve dots. We can arrange them in rectangles: one row of twelve, two rows of six, or three rows of four.
 - [ ] **s2_03** — So one, two, three, four, six, and twelve all divide twelve exactly. They are the factors of twelve.
@@ -100,7 +101,7 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s2_10** — What is the number sixty made of?
 - [ ] **s2_11** — Let's split it. Sixty is six times ten. Six is two times three. Ten is two times five.
 - [ ] **s2_12** — Now every branch ends in a prime number, so we stop. Sixty is two times two times three times five.
-- [ ] **s2_13** — What if we start differently? Sixty is also four times fifteen. Four is two times two, and fifteen is three times five. The same primes!
+- [ ] **s2_13** — What if we start differently? Sixty is also four times fifteen. Four is two times two, and fifteen is three times five, which gives us the same primes.
 - [ ] **s2_14** — This always happens. Every whole number above one is built from primes, in only one way. This is the fundamental theorem of arithmetic.
 - [ ] **s2_15** — For big numbers, here is a method that always works. Divide by the smallest prime, as many times as you can. Then go to the next prime.
 - [ ] **s2_16** — Take three hundred sixty. Divide by two, and we get one hundred eighty. By two again, we get ninety. And once more, we get forty-five.
@@ -117,6 +118,7 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s2_27** — Put the primes in two circles. The ones they share go in the middle: two, two, and three.
 - [ ] **s2_28** — Multiply the middle. Two times two times three is twelve.
 - [ ] **s2_29** — So each piece is twelve metres. We get four pieces from the first cable, and five from the second. Nothing is left over.
+- [ ] **s2_47** — We found the biggest factor that two numbers share. Now, let's see the next idea: the smallest multiple that they share.
 - [ ] **s2_30** — Two lights blink together now. One blinks every forty-eight seconds, the other every sixty seconds. When will they blink together again?
 - [ ] **s2_31** — We need a time that is a multiple of forty-eight, and also of sixty. The smallest one is the lowest common multiple, or L C M.
 - [ ] **s2_32** — Put the primes of both numbers in two circles again, with the shared ones in the middle. This time, multiply everything you see.
