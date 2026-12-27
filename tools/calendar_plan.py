@@ -94,8 +94,8 @@ def schedule(ep, start=None):
         sd = free(sd + timedelta(days=1), "short")
         what = f"Short {k} of {name}: {p.stem.split('-short')[1].split('-', 1)[1].replace('-', ' ')}"
         add("short", at(sd, cfg["short"]), "YouTube Shorts + X", what, [rel(p)], f"{posts}/youtube.md (Short {k}) and x.md (Post {k})")
-        add("tiktok", at(sd, cfg["tiktok"]), "TikTok", what, [rel(p)], f"{posts}/tiktok.md (Short {k})")
-        add("reels", at(sd, cfg["reels"]), "Instagram + Facebook Reels", what, [rel(p)],
+        add("tiktok", at(sd, cfg["tiktok"]), "TikTok", what, [rel(p), rel(out / "thumbnails/tiktok_1080x1920.png")], f"{posts}/tiktok.md (Short {k})")
+        add("reels", at(sd, cfg["reels"]), "Instagram + Facebook Reels", what, [rel(p), rel(out / "thumbnails/vertical_1080x1920.png")],
             f"{posts}/instagram.md and facebook.md (Short {k})")
 
     items.sort(key=lambda i: i["when"])

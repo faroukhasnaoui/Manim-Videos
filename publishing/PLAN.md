@@ -60,9 +60,11 @@ All times are your computer's local time.
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/youtube.md (Short 1) and x.md (Post 1)`
 - [ ] **19:00 · TikTok** · Short 1 of 1.0 Introduction: why arithmetic <!-- engmath-1.0-tiktok-5 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/thumbnails/tiktok_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/tiktok.md (Short 1)`
 - [ ] **20:00 · Instagram + Facebook Reels** · Short 1 of 1.0 Introduction: why arithmetic <!-- engmath-1.0-reels-6 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/shorts/Arithmetic-1.0-short1-why-arithmetic.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/instagram.md and facebook.md (Short 1)`
 
 ### Tuesday 05 January 2027
@@ -78,9 +80,11 @@ All times are your computer's local time.
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 1) and x.md (Post 1)`
 - [ ] **19:00 · TikTok** · Short 1 of 1.1 Integers: minus times minus <!-- engmath-1.1-tiktok-5 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short1-minus-times-minus.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/tiktok_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 1)`
 - [ ] **20:00 · Instagram + Facebook Reels** · Short 1 of 1.1 Integers: minus times minus <!-- engmath-1.1-reels-6 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short1-minus-times-minus.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 1)`
 
 ### Wednesday 06 January 2027
@@ -90,9 +94,11 @@ All times are your computer's local time.
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 2) and x.md (Post 2)`
 - [ ] **19:00 · TikTok** · Short 2 of 1.1 Integers: subtract a negative <!-- engmath-1.1-tiktok-8 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short2-subtract-a-negative.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/tiktok_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 2)`
 - [ ] **20:00 · Instagram + Facebook Reels** · Short 2 of 1.1 Integers: subtract a negative <!-- engmath-1.1-reels-9 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short2-subtract-a-negative.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 2)`
 
 ### Thursday 07 January 2027
@@ -102,9 +108,11 @@ All times are your computer's local time.
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 3) and x.md (Post 3)`
 - [ ] **19:00 · TikTok** · Short 3 of 1.1 Integers: order of operations <!-- engmath-1.1-tiktok-11 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short3-order-of-operations.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/tiktok_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 3)`
 - [ ] **20:00 · Instagram + Facebook Reels** · Short 3 of 1.1 Integers: order of operations <!-- engmath-1.1-reels-12 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short3-order-of-operations.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 3)`
 
 ### Friday 08 January 2027
@@ -114,9 +122,11 @@ All times are your computer's local time.
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 4) and x.md (Post 4)`
 - [ ] **19:00 · TikTok** · Short 4 of 1.1 Integers: left to right <!-- engmath-1.1-tiktok-14 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short4-left-to-right.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/tiktok_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 4)`
 - [ ] **20:00 · Instagram + Facebook Reels** · Short 4 of 1.1 Integers: left to right <!-- engmath-1.1-reels-15 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short4-left-to-right.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 4)`
 
 ### Saturday 09 January 2027
@@ -126,9 +136,11 @@ All times are your computer's local time.
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 5) and x.md (Post 5)`
 - [ ] **19:00 · TikTok** · Short 5 of 1.1 Integers: distributive law <!-- engmath-1.1-tiktok-17 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short5-distributive-law.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/tiktok_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 5)`
 - [ ] **20:00 · Instagram + Facebook Reels** · Short 5 of 1.1 Integers: distributive law <!-- engmath-1.1-reels-18 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short5-distributive-law.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 5)`
 
 ### Sunday 10 January 2027
@@ -138,7 +150,9 @@ All times are your computer's local time.
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 6) and x.md (Post 6)`
 - [ ] **19:00 · TikTok** · Short 6 of 1.1 Integers: check the calculator <!-- engmath-1.1-tiktok-20 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short6-check-the-calculator.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/tiktok_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/tiktok.md (Short 6)`
 - [ ] **20:00 · Instagram + Facebook Reels** · Short 6 of 1.1 Integers: check the calculator <!-- engmath-1.1-reels-21 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short6-check-the-calculator.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 6)`
