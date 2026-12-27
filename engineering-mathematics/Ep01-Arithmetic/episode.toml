@@ -99,6 +99,7 @@ s1_61 = "Revision map"
 number = "1.2"
 title  = "Factors and primes"
 scenes = "2"
+map    = "Map2"
 
 [[videos]]
 number = "1.3"

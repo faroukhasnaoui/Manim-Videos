@@ -1,6 +1,6 @@
 # Ep01 Arithmetic · Recording script
 
-**266 lines in total.** One line = one recording, in this order.
+**271 lines in total.** One line = one recording, in this order.
 Leave about 0.2 s of silence at the start and end of each take.
 Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 
@@ -86,9 +86,9 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s1_57** — Back to our map. For integers, remember the order: brackets first, then multiply and divide, then add and subtract.
 - [ ] **s1_58** — We saw how to multiply numbers to make a bigger one. But can we go backwards? What is a number made of? To answer that, we need factors and primes, which we will see in the next video.
 
-## Scene 2 · Primes  (40 lines)
+## Scene 2 · Primes  (45 lines)
 
-- [ ] **s2_01** — Section two. Factors and primes.
+- [ ] **s2_01** — Part two. Factors and primes.
 - [ ] **s2_02** — Take twelve dots. We can arrange them in rectangles: one row of twelve, two rows of six, or three rows of four.
 - [ ] **s2_03** — So one, two, three, four, six, and twelve all divide twelve exactly. They are the factors of twelve.
 - [ ] **s2_04** — To find them all, go in pairs. One times twelve, two times six, three times four. The next pair would be four times three, and we already have it. So we stop.
@@ -105,7 +105,7 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s2_15** — For big numbers, here is a method that always works. Divide by the smallest prime, as many times as you can. Then go to the next prime.
 - [ ] **s2_16** — Take three hundred sixty. Divide by two, and we get one hundred eighty. By two again, we get ninety. And once more, we get forty-five.
 - [ ] **s2_17** — Forty-five is odd, so we go to three, which gives fifteen. Three again gives five. And five divided by five is one. We are finished.
-- [ ] **s2_18** — So three hundred sixty is two times two times two, times three times three, times five. We write it shorter with powers. The small number says how many times. We will study them in section five.
+- [ ] **s2_18** — So three hundred sixty is two times two times two, times three times three, times five. We write it shorter with powers. The small number says how many times. We will study them later in this course.
 - [ ] **s2_19** — We saw that every number has only one list of primes. And this explains something strange.
 - [ ] **s2_20** — Why is one not a prime number?
 - [ ] **s2_21** — Suppose it was prime. Then six is two times three. But also one times two times three. And one times one times two times three. It never ends.
@@ -126,8 +126,13 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s2_36** — Here is a useful check. The H C F times the L C M equals the product of the two numbers. Twelve times two hundred forty is two thousand eight hundred eighty. And forty-eight times sixty is the same.
 - [ ] **s2_37** — A common mistake is to mix them. The H C F divides both numbers, so it is never bigger than the smaller one. The L C M is a multiple of both, so it is never smaller than the bigger one.
 - [ ] **s2_38** — And sometimes, two numbers share no prime at all, like eight and fifteen. Then the H C F is one, and the L C M is simply the product, which is one hundred twenty.
+- [ ] **s2_41** — Now, let's revise everything on one page. Factors divide a number exactly, and we find them in pairs. A prime number has exactly two factors: one and itself.
+- [ ] **s2_42** — Every whole number above one is built from primes, in only one way. To find them, divide by the smallest prime as many times as you can, then go to the next one.
+- [ ] **s2_43** — For the H C F, multiply the primes that both numbers share. For the L C M, multiply all the primes, but count the shared ones only once.
+- [ ] **s2_44** — To check your work, multiply the H C F by the L C M. You must get the product of the two numbers. And remember the common mistakes: one is not a prime number, and don't mix the H C F with the L C M.
+- [ ] **s2_45** — You can download this map as an image. The link is in the description.
 - [ ] **s2_39** — Back to our map. Remember: every number is built from primes, in only one way. The shared primes give the H C F, and all of them give the L C M.
-- [ ] **s2_40** — We saw that twelve divided by four is three. But what is three divided by four? No integer works. To answer that, we need fractions.
+- [ ] **s2_40** — We saw that twelve divided by four is three. But what is three divided by four? No integer works. To answer that, we need fractions, which we will see in the next video.
 
 ## Scene 3 · Fractions  (53 lines)
 

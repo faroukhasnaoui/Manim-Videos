@@ -103,6 +103,24 @@ REVISION = {
         ("Common mistakes", ACCENT, [r"12 \div 0 \;\text{ has no answer}",
                                      r"12 \div 4 \times 2 = 6,\;\text{ not }\; 12 \div (4 \times 2)"]),
     ]),
+    2: ("Factors\nand primes", [
+        ("Factors", TARGET_COLOR, [r"12 = 1 \times 12 = 2 \times 6 = 3 \times 4",
+                                   r"\text{factors of 12: } 1, 2, 3, 4, 6, 12"]),
+        ("Prime numbers", GOOD, [r"\text{exactly two factors: 1 and itself}",
+                                 r"2, 3, 5, 7, 11, 13, 17, 19, 23, 29 \ldots"]),
+        ("Built from primes", NUM_COLOR, [r"60 = 2 \cdot 2 \cdot 3 \cdot 5", r"\text{in only one way}"]),
+        ("Division method", PURPLE, [r"360 \overset{2}{\to} 180 \overset{2}{\to} 90 \overset{2}{\to} 45 "
+                                     r"\overset{3}{\to} 15 \overset{3}{\to} 5 \overset{5}{\to} 1",
+                                     r"360 = 2^3 \cdot 3^2 \cdot 5"]),
+        ("Highest common factor", TARGET_COLOR, [r"48 = 2^4 \cdot 3\qquad 60 = 2^2 \cdot 3 \cdot 5",
+                                                      r"\text{HCF} = 2 \cdot 2 \cdot 3 = 12\;\text{ (shared)}"]),
+        ("Lowest common multiple", ORANGE, [r"\text{all primes, shared ones once}",
+                                                 r"\text{LCM} = 2^4 \cdot 3 \cdot 5 = 240"]),
+        ("Check", NUM_COLOR, [r"\text{HCF} \times \text{LCM} = \text{product}",
+                              r"12 \times 240 = 48 \times 60 = 2880"]),
+        ("Common mistakes", ACCENT, [r"1 \text{ is not a prime number}",
+                                     r"\text{HCF} \le 48\qquad \text{LCM} \ge 60"]),
+    ]),
 }
 
 
@@ -114,7 +132,8 @@ class RevisionMap:
 
     def __init__(self, video):
         name, data = REVISION[video]
-        self.root = node(name, WHITE, 2.5, 1.1, 34).move_to([0, 0.25, 0])
+        lines = VGroup(*[Text(t, font_size=34, weight=BOLD) for t in name.split("\n")]).arrange(DOWN, buff=0.12)
+        self.root = node(lines, WHITE, 2.5, 1.1 + 0.4 * (len(lines) - 1)).move_to([0, 0.25, 0])
         self.cards, self.links = [], []
         for k, (title, color, rows) in enumerate(data):
             side, y = (LEFT if k < 4 else RIGHT), 2.95 - 1.8 * (k % 4)
@@ -149,6 +168,13 @@ class Lesson:
         if q.width > 12.5:
             q.scale_to_fit_width(12.5)
         return q
+
+
+    def show_cards(self, r, tracker, times):
+        """Cards of a RevisionMap appear in order; times = (wait before, card number), as fractions of the line."""
+        for before, k in times:
+            self.wait(tracker.duration * before)
+            self.play(Create(r.links[k]), FadeIn(r.cards[k]), run_time=tracker.duration * 0.12)
 
 
 def up(q, y=2.65, height=0.5):

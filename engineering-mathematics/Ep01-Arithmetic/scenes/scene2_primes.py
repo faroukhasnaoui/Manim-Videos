@@ -64,12 +64,13 @@ class Primes(Lesson, VoiceoverScene):
         self.hcf()
         self.lcm()
         self.compare()
+        self.revision()
         self.recap()
 
     # ==================================================================== factors
     def factors(self):
         title = Text("2  Factors and primes", font_size=76, weight=BOLD, color=NUM_COLOR)
-        with self.voiceover(file="s2_01", text="Section two. Factors and primes.") as tracker:
+        with self.voiceover(file="s2_01", text="Part two. Factors and primes.") as tracker:
             self.play(FadeIn(title, scale=0.9), run_time=tracker.duration * 0.8)
         self.play(FadeOut(title), FadeIn(self.header), run_time=0.5)
 
@@ -268,7 +269,7 @@ class Primes(Lesson, VoiceoverScene):
                  colors={1: NUM_COLOR, 3: GOOD, 5: PURPLE}).move_to([3.1, -0.8, 0])
         with self.voiceover(file="s2_18", text="So three hundred sixty is two times two times two, times three times "
                             "three, times five. We write it shorter with powers. The small number says how many times. "
-                            "We will study them in section five.") as tracker:
+                            "We will study them later in this course.") as tracker:
             self.play(FadeIn(e1), run_time=tracker.duration * 0.3)
             self.wait(tracker.duration * 0.12)
             self.play(TransformFromCopy(e1, e2), run_time=tracker.duration * 0.2)
@@ -503,25 +504,56 @@ class Primes(Lesson, VoiceoverScene):
             self.play(FadeIn(s2[1]), run_time=tracker.duration * 0.2)
         self.wipe()
 
+    # ==================================================================== revision map
+    def revision(self):
+        """Everything from this video on one page (also the PNG for the students)."""
+        r = RevisionMap(2)
+        with self.voiceover(file="s2_41", text="Now, let's revise everything on one page. Factors divide a number "
+                            "exactly, and we find them in pairs. A prime number has exactly two factors: one and "
+                            "itself.") as tracker:
+            self.play(FadeOut(self.header), FadeIn(r.root, scale=0.8), run_time=tracker.duration * 0.18)
+            self.show_cards(r, tracker, ((0.08, 0), (0.22, 1)))
+        self.header = None
+        with self.voiceover(file="s2_42", text="Every whole number above one is built from primes, in only one way. To find "
+                            "them, divide by the smallest prime as many times as you can, then go to the next "
+                            "one.") as tracker:
+            self.show_cards(r, tracker, ((0.05, 2), (0.3, 3)))
+        with self.voiceover(file="s2_43", text="For the H C F, multiply the primes that both numbers share. For the L C M, "
+                            "multiply all the primes, but count the shared ones only once.") as tracker:
+            self.show_cards(r, tracker, ((0.02, 4), (0.3, 5)))
+        with self.voiceover(file="s2_44", text="To check your work, multiply the H C F by the L C M. You must get the "
+                            "product of the two numbers. And remember the common mistakes: one is not a prime number, "
+                            "and don't mix the H C F with the L C M.") as tracker:
+            self.show_cards(r, tracker, ((0.05, 6), (0.36, 7)))
+        with self.voiceover(file="s2_45", text="You can download this map as an image. The link is in the "
+                            "description.") as tracker:
+            self.play(r.root[0].animate.set_stroke(TARGET_COLOR, 6), run_time=tracker.duration * 0.3)
+        self.wait(2)
+        self.wipe()
+
     # ==================================================================== back to the map
     def recap(self):
         m = ArithmeticMap(done=1)
         with self.voiceover(file="s2_39", text="Back to our map. Remember: every number is built from primes, in only one "
                             "way. The shared primes give the H C F, and all of them give the L C M.") as tracker:
-            self.play(FadeOut(self.header), FadeIn(m.shown), run_time=tracker.duration * 0.15)
+            self.play(FadeIn(m.shown), run_time=tracker.duration * 0.15)
             self.play(*m.light(1), run_time=tracker.duration * 0.12)
             self.play(Write(m.rules[1]), run_time=tracker.duration * 0.3)
-        self.header = None
         self.play(FadeOut(m.shown), FadeOut(m.rules[1]), run_time=0.5)
 
         e = VGroup(tex(r"12 \div 4", "=", "3", size=84, colors={2: GOOD}),
                    tex(r"3 \div 4", "=", r"\;?", size=84, colors={2: ACCENT})).arrange(DOWN, buff=0.7).move_to([0, 0.8, 0])
         a = Text("fractions", font_size=54, color=GOOD, weight=BOLD).move_to([0, -2.0, 0])
         with self.voiceover(file="s2_40", text="We saw that twelve divided by four is three. But what is three divided by "
-                            "four? No integer works. To answer that, we need fractions.") as tracker:
+                            "four? No integer works. To answer that, we need fractions, which we will see "
+                            "in the next video.") as tracker:
             self.play(FadeIn(e[0]), run_time=tracker.duration * 0.25)
             self.wait(tracker.duration * 0.05)
             self.play(FadeIn(e[1]), run_time=tracker.duration * 0.2)
             self.wait(tracker.duration * 0.2)
             self.play(FadeIn(a, shift=UP * 0.2), run_time=tracker.duration * 0.15)
+        # stays on screen for YouTube's end screen
+        self.play(FadeIn(Text("next video: Arithmetic 1.3", font_size=34, color=MUTED).move_to([0, -2.9, 0])),
+                  run_time=0.5)
+        self.wait(6)
         self.wipe(0.6)
