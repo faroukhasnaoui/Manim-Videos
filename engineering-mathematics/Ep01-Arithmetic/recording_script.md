@@ -84,7 +84,7 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s1_64** — Before you trust a result, round the numbers and estimate. And remember the common mistakes: never divide by zero, and with multiplication and division, go from left to right.
 - [ ] **s1_65** — You can download this map as an image. The link is in the description.
 - [ ] **s1_57** — Back to our map. For integers, remember the order: brackets first, then multiply and divide, then add and subtract.
-- [ ] **s1_58** — We saw how to multiply numbers to make a bigger one. But can we go backwards? What is a number made of? To answer that, we need factors and primes.
+- [ ] **s1_58** — We saw how to multiply numbers to make a bigger one. But can we go backwards? What is a number made of? To answer that, we need factors and primes, which we will see in the next video.
 
 ## Scene 2 · Primes  (40 lines)
 

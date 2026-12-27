@@ -659,7 +659,7 @@ class Integers(Lesson, VoiceoverScene):
         a = Text("factors and primes", font_size=46, color=NUM_COLOR, weight=BOLD).move_to([0, -1.2, 0])
         with self.voiceover(file="s1_58", text="We saw how to multiply numbers to make a bigger one. But can we go "
                             "backwards? What is a number made of? To answer that, we need factors and "
-                            "primes.") as tracker:
+                            "primes, which we will see in the next video.") as tracker:
             self.wait(tracker.duration * 0.35)
             self.play(FadeIn(q), run_time=tracker.duration * 0.2)
             self.wait(tracker.duration * 0.15)
