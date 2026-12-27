@@ -5,7 +5,7 @@ All times are your computer's local time.
 
 - **Last video planned:** 1.1 Integers, Sunday 03 January 2027
 - **Last post planned:** Sunday 10 January 2027
-- **Still to publish:** 22 of 29 posts
+- **Still to publish:** 21 of 29 posts
 
 ## Why this order
 
@@ -35,7 +35,7 @@ All times are your computer's local time.
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/thumbnails/youtube_1280x720.png`
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/video/Ep01-Arithmetic_1.0-Introduction_1080p60.srt`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.0-Introduction/posts/youtube.md`
-- [ ] **10:30 · YouTube** · Video 1.1 Integers <!-- engmath-1.1-video-0 -->
+- [x] **10:30 · YouTube** · Video 1.1 Integers <!-- engmath-1.1-video-0 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/video/Ep01-Arithmetic_1.1-Integers_1080p60.mp4`
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/youtube_1280x720.png`
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/video/Ep01-Arithmetic_1.1-Integers_1080p60.srt`

@@ -60,7 +60,7 @@ title  = "Integers"
 scenes = "1"
 map    = "Map1"
 same_day_as   = "1.0"   # published together, so the introduction has a next video
-youtube_url   = ""   # paste after uploading, then: make posts SERIES=engmath EP=01 V=1.1
+youtube_url   = "https://youtu.be/SKKdt-rUvjM"
 youtube_title = "Integers: Why Minus Times Minus Is Plus | Arithmetic 1.1"
 hook    = "Why does minus times minus give plus? Every rule of integers, with the reason behind it."
 summary = """
