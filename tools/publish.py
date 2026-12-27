@@ -138,7 +138,18 @@ def build_timeline(scenes, clips, probe):
                                 "fid": None, "scene": num})
             spans.append((num, f, offset, dur))
             offset += dur
-    for e in entries:       # written with spaces only for the AI voice
+    # "H C F" and "L C M" are written with spaces only for the AI voice. A subtitle can end in the
+    # middle of the letters: then all of them go to the first one.
+    for a, b in zip(entries, entries[1:]):
+        for word in ("H C F", "L C M"):
+            for cut in (word[:1], word[:3]):
+                rest = word[len(cut) + 1:]
+                if re.search(rf"\b{cut}$", a["text"]) and re.match(rf"{rest}\b", b["text"]):
+                    a["text"], b["text"] = f"{a['text']} {rest}", b["text"][len(rest):].lstrip()
+                    if b["text"][:1] in (",", "."):
+                        a["text"], b["text"] = a["text"] + b["text"][0], b["text"][1:].lstrip()
+    entries = [e for e in entries if e["text"]]
+    for e in entries:
         e["text"] = re.sub(r"\bH C F\b", "HCF", re.sub(r"\bL C M\b", "LCM", e["text"]))
     return entries, spans, offset
 

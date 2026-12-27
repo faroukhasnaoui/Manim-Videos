@@ -190,6 +190,34 @@
   "done": true
  },
  {
+  "id": "engmath-1.2-video-0",
+  "video": "engmath-1.2",
+  "kind": "video",
+  "when": "2027-01-06T16:00",
+  "where": "YouTube",
+  "what": "Video 1.2 Factors and primes",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/video/Ep01-Arithmetic_1.2-Factors-and-primes_1080p60.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/youtube_1280x720.png",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/video/Ep01-Arithmetic_1.2-Factors-and-primes_1080p60.srt"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-page-1",
+  "video": "engmath-1.2",
+  "kind": "page",
+  "when": "2027-01-06T17:00",
+  "where": "Facebook",
+  "what": "Page post for 1.2 Factors and primes",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/youtube_1280x720.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/facebook.md (page post)",
+  "done": false
+ },
+ {
   "id": "engmath-1.1-short-7",
   "video": "engmath-1.1",
   "kind": "short",
@@ -229,6 +257,32 @@
   ],
   "text": "engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 2)",
   "done": true
+ },
+ {
+  "id": "engmath-1.2-linkedin-2",
+  "video": "engmath-1.2",
+  "kind": "linkedin",
+  "when": "2027-01-07T09:00",
+  "where": "LinkedIn",
+  "what": "Post for 1.2 Factors and primes",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short1-prime-factors.mp4"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/linkedin.md",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-map-3",
+  "video": "engmath-1.2",
+  "kind": "map",
+  "when": "2027-01-07T12:00",
+  "where": "Instagram + Facebook",
+  "what": "Revision map of 1.2 Factors and primes",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/Arithmetic-1.2-map.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md (map post)",
+  "done": false
  },
  {
   "id": "engmath-1.1-short-10",
@@ -393,5 +447,251 @@
   ],
   "text": "engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 6)",
   "done": true
+ },
+ {
+  "id": "engmath-1.2-short-4",
+  "video": "engmath-1.2",
+  "kind": "short",
+  "when": "2027-01-11T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 1 of 1.2 Factors and primes: prime factors",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short1-prime-factors.mp4"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 1) and x.md (Post 1)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-tiktok-5",
+  "video": "engmath-1.2",
+  "kind": "tiktok",
+  "when": "2027-01-11T19:00",
+  "where": "TikTok",
+  "what": "Short 1 of 1.2 Factors and primes: prime factors",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short1-prime-factors.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 1)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-reels-6",
+  "video": "engmath-1.2",
+  "kind": "reels",
+  "when": "2027-01-11T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 1 of 1.2 Factors and primes: prime factors",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short1-prime-factors.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 1)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-short-7",
+  "video": "engmath-1.2",
+  "kind": "short",
+  "when": "2027-01-12T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 2 of 1.2 Factors and primes: find the primes",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short2-find-the-primes.mp4"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 2) and x.md (Post 2)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-tiktok-8",
+  "video": "engmath-1.2",
+  "kind": "tiktok",
+  "when": "2027-01-12T19:00",
+  "where": "TikTok",
+  "what": "Short 2 of 1.2 Factors and primes: find the primes",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short2-find-the-primes.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 2)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-reels-9",
+  "video": "engmath-1.2",
+  "kind": "reels",
+  "when": "2027-01-12T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 2 of 1.2 Factors and primes: find the primes",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short2-find-the-primes.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 2)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-short-10",
+  "video": "engmath-1.2",
+  "kind": "short",
+  "when": "2027-01-13T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 3 of 1.2 Factors and primes: one is not prime",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short3-one-is-not-prime.mp4"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 3) and x.md (Post 3)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-tiktok-11",
+  "video": "engmath-1.2",
+  "kind": "tiktok",
+  "when": "2027-01-13T19:00",
+  "where": "TikTok",
+  "what": "Short 3 of 1.2 Factors and primes: one is not prime",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short3-one-is-not-prime.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 3)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-reels-12",
+  "video": "engmath-1.2",
+  "kind": "reels",
+  "when": "2027-01-13T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 3 of 1.2 Factors and primes: one is not prime",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short3-one-is-not-prime.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 3)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-short-13",
+  "video": "engmath-1.2",
+  "kind": "short",
+  "when": "2027-01-14T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 4 of 1.2 Factors and primes: hcf",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short4-hcf.mp4"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 4) and x.md (Post 4)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-tiktok-14",
+  "video": "engmath-1.2",
+  "kind": "tiktok",
+  "when": "2027-01-14T19:00",
+  "where": "TikTok",
+  "what": "Short 4 of 1.2 Factors and primes: hcf",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short4-hcf.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 4)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-reels-15",
+  "video": "engmath-1.2",
+  "kind": "reels",
+  "when": "2027-01-14T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 4 of 1.2 Factors and primes: hcf",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short4-hcf.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 4)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-short-16",
+  "video": "engmath-1.2",
+  "kind": "short",
+  "when": "2027-01-15T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 5 of 1.2 Factors and primes: lcm",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short5-lcm.mp4"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 5) and x.md (Post 5)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-tiktok-17",
+  "video": "engmath-1.2",
+  "kind": "tiktok",
+  "when": "2027-01-15T19:00",
+  "where": "TikTok",
+  "what": "Short 5 of 1.2 Factors and primes: lcm",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short5-lcm.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 5)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-reels-18",
+  "video": "engmath-1.2",
+  "kind": "reels",
+  "when": "2027-01-15T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 5 of 1.2 Factors and primes: lcm",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short5-lcm.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 5)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-short-19",
+  "video": "engmath-1.2",
+  "kind": "short",
+  "when": "2027-01-16T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 6 of 1.2 Factors and primes: check hcf lcm",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short6-check-hcf-lcm.mp4"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 6) and x.md (Post 6)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-tiktok-20",
+  "video": "engmath-1.2",
+  "kind": "tiktok",
+  "when": "2027-01-16T19:00",
+  "where": "TikTok",
+  "what": "Short 6 of 1.2 Factors and primes: check hcf lcm",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short6-check-hcf-lcm.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 6)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.2-reels-21",
+  "video": "engmath-1.2",
+  "kind": "reels",
+  "when": "2027-01-16T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 6 of 1.2 Factors and primes: check hcf lcm",
+  "files": [
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short6-check-hcf-lcm.mp4",
+   "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 6)",
+  "done": false
  }
 ]

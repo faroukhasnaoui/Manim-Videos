@@ -3,9 +3,9 @@
 Made by `make schedule`. Tick `[x]` what is published: your ticks are kept when new videos are added.
 All times are your computer's local time.
 
-- **Last video planned:** 1.1 Integers, Sunday 03 January 2027
-- **Last post planned:** Sunday 10 January 2027
-- **Still to publish:** 0 of 29 posts
+- **Last video planned:** 1.2 Factors and primes, Wednesday 06 January 2027
+- **Last post planned:** Saturday 16 January 2027
+- **Still to publish:** 22 of 51 posts
 
 ## Why this order
 
@@ -89,6 +89,14 @@ All times are your computer's local time.
 
 ### Wednesday 06 January 2027
 
+- [ ] **16:00 · YouTube** · Video 1.2 Factors and primes <!-- engmath-1.2-video-0 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/video/Ep01-Arithmetic_1.2-Factors-and-primes_1080p60.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/youtube_1280x720.png`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/video/Ep01-Arithmetic_1.2-Factors-and-primes_1080p60.srt`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md`
+- [ ] **17:00 · Facebook** · Page post for 1.2 Factors and primes <!-- engmath-1.2-page-1 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/youtube_1280x720.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/facebook.md (page post)`
 - [x] **18:00 · YouTube Shorts + X** · Short 2 of 1.1 Integers: subtract a negative <!-- engmath-1.1-short-7 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short2-subtract-a-negative.mp4`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 2) and x.md (Post 2)`
@@ -103,6 +111,12 @@ All times are your computer's local time.
 
 ### Thursday 07 January 2027
 
+- [ ] **09:00 · LinkedIn** · Post for 1.2 Factors and primes <!-- engmath-1.2-linkedin-2 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short1-prime-factors.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/linkedin.md`
+- [ ] **12:00 · Instagram + Facebook** · Revision map of 1.2 Factors and primes <!-- engmath-1.2-map-3 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/Arithmetic-1.2-map.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md (map post)`
 - [x] **18:00 · YouTube Shorts + X** · Short 3 of 1.1 Integers: order of operations <!-- engmath-1.1-short-10 -->
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short3-order-of-operations.mp4`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 3) and x.md (Post 3)`
@@ -156,3 +170,87 @@ All times are your computer's local time.
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short6-check-the-calculator.mp4`
   - file: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/Ep01-Arithmetic/output/1.1-Integers/posts/instagram.md and facebook.md (Short 6)`
+
+### Monday 11 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 1 of 1.2 Factors and primes: prime factors <!-- engmath-1.2-short-4 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short1-prime-factors.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 1) and x.md (Post 1)`
+- [ ] **19:00 · TikTok** · Short 1 of 1.2 Factors and primes: prime factors <!-- engmath-1.2-tiktok-5 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short1-prime-factors.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 1)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 1 of 1.2 Factors and primes: prime factors <!-- engmath-1.2-reels-6 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short1-prime-factors.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 1)`
+
+### Tuesday 12 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 2 of 1.2 Factors and primes: find the primes <!-- engmath-1.2-short-7 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short2-find-the-primes.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 2) and x.md (Post 2)`
+- [ ] **19:00 · TikTok** · Short 2 of 1.2 Factors and primes: find the primes <!-- engmath-1.2-tiktok-8 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short2-find-the-primes.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 2)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 2 of 1.2 Factors and primes: find the primes <!-- engmath-1.2-reels-9 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short2-find-the-primes.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 2)`
+
+### Wednesday 13 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 3 of 1.2 Factors and primes: one is not prime <!-- engmath-1.2-short-10 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short3-one-is-not-prime.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 3) and x.md (Post 3)`
+- [ ] **19:00 · TikTok** · Short 3 of 1.2 Factors and primes: one is not prime <!-- engmath-1.2-tiktok-11 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short3-one-is-not-prime.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 3)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 3 of 1.2 Factors and primes: one is not prime <!-- engmath-1.2-reels-12 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short3-one-is-not-prime.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 3)`
+
+### Thursday 14 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 4 of 1.2 Factors and primes: hcf <!-- engmath-1.2-short-13 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short4-hcf.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 4) and x.md (Post 4)`
+- [ ] **19:00 · TikTok** · Short 4 of 1.2 Factors and primes: hcf <!-- engmath-1.2-tiktok-14 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short4-hcf.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 4)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 4 of 1.2 Factors and primes: hcf <!-- engmath-1.2-reels-15 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short4-hcf.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 4)`
+
+### Friday 15 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 5 of 1.2 Factors and primes: lcm <!-- engmath-1.2-short-16 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short5-lcm.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 5) and x.md (Post 5)`
+- [ ] **19:00 · TikTok** · Short 5 of 1.2 Factors and primes: lcm <!-- engmath-1.2-tiktok-17 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short5-lcm.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 5)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 5 of 1.2 Factors and primes: lcm <!-- engmath-1.2-reels-18 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short5-lcm.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 5)`
+
+### Saturday 16 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 6 of 1.2 Factors and primes: check hcf lcm <!-- engmath-1.2-short-19 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short6-check-hcf-lcm.mp4`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 6) and x.md (Post 6)`
+- [ ] **19:00 · TikTok** · Short 6 of 1.2 Factors and primes: check hcf lcm <!-- engmath-1.2-tiktok-20 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short6-check-hcf-lcm.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/tiktok.md (Short 6)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 6 of 1.2 Factors and primes: check hcf lcm <!-- engmath-1.2-reels-21 -->
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short6-check-hcf-lcm.mp4`
+  - file: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/Ep01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 6)`

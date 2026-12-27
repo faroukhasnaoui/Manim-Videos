@@ -100,6 +100,42 @@ number = "1.2"
 title  = "Factors and primes"
 scenes = "2"
 map    = "Map2"
+youtube_url   = ""   # paste after uploading, then: make posts SERIES=engmath EP=01 V=1.2
+youtube_title = "Prime Numbers, HCF and LCM in Pictures | Arithmetic 1.2"
+hook    = "What is a number made of? Every whole number above 1 is built from primes, in only one way."
+summary = """
+Factors and primes, explained step by step with pictures: how to find primes, how to open any number into its primes,
+why 1 is not prime, and how to find the HCF and the LCM of two numbers with two circles.
+"""
+key_points = [
+  "Factors, and what a prime number is",
+  "How to find all the primes up to 30",
+  "Every number is built from primes, in only one way",
+  "The division method, for big numbers",
+  "The highest common factor (HCF) and the lowest common multiple (LCM)",
+  "A quick check: HCF × LCM = the product of the two numbers",
+]
+hashtags = ["primenumbers", "learnmath"]
+tags     = ["prime numbers", "prime factorization", "HCF and LCM", "highest common factor", "lowest common multiple", "GCD", "factors", "why 1 is not prime", "arithmetic", "engineering mathematics"]
+
+[videos.thumbnail]
+title    = "MADE OF PRIMES"
+subtitle = "HCF and LCM"
+formula  = '60 = 2 \cdot 2 \cdot 3 \cdot 5'
+badge    = "Arithmetic 1.2"
+frame    = "s2_13"
+
+[videos.chapters]        # first voice line of each chapter
+s2_01 = "Introduction"
+s2_02 = "Factors and prime numbers"
+s2_07 = "Finding the primes"
+s2_10 = "What is a number made of?"
+s2_15 = "The division method"
+s2_19 = "Why 1 is not a prime number"
+s2_23 = "Highest common factor (HCF)"
+s2_47 = "Lowest common multiple (LCM)"
+s2_35 = "HCF and LCM together"
+s2_41 = "Revision map"
 
 [[videos]]
 number = "1.3"
@@ -186,24 +222,42 @@ name  = "prime-factors"
 title = "What is a number made of?"
 from  = "s2_10"
 to    = "s2_14"
+caption = "Split it in two different ways, and you always end with the same primes."
+
+[[shorts]]
+name  = "find-the-primes"
+title = "Find every prime up to 30"
+from  = "s2_07"
+to    = "s2_09"
+caption = "Remove the multiples of 2, 3 and 5. The numbers that are left are prime."
 
 [[shorts]]
 name  = "one-is-not-prime"
 title = "Why 1 is not a prime number"
 from  = "s2_20"
 to    = "s2_22"
+caption = "If 1 was prime, the number 6 would have endless lists of primes."
 
 [[shorts]]
 name  = "hcf"
 title = "HCF in one picture"
 from  = "s2_24"
 to    = "s2_29"
+caption = "Two cables, 48 m and 60 m. What is the longest equal piece, with nothing left over?"
 
 [[shorts]]
 name  = "lcm"
 title = "LCM in one picture"
 from  = "s2_30"
 to    = "s2_34"
+caption = "One light blinks every 48 s, the other every 60 s. When do they blink together again?"
+
+[[shorts]]
+name  = "check-hcf-lcm"
+title = "Check your HCF and LCM"
+from  = "s2_36"
+to    = "s2_36"
+caption = "Multiply them. You must get the product of the two numbers."
 
 [[shorts]]
 name  = "flip-the-fraction"

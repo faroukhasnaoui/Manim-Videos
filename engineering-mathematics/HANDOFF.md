@@ -108,7 +108,7 @@ Files: `engineering-mathematics/Ep01-Arithmetic/`. Helpers are in `scenes/arith.
 |---|---|---|---|
 | 0 | Introduction: why we need arithmetic | s0_01 to s0_11 | video 1.0, approved, final made |
 | 1 | Integers | s1_01 to s1_65 | video 1.1, approved, final made |
-| 2 | Factors and primes | s2_01 to s2_40 | built, approved |
+| 2 | Factors and primes | s2_01 to s2_47 | video 1.2, approved, final made |
 | 3 | Fractions, ratios and percentages | s3_01 to s3_53 | built, approved |
 | 4 | Decimals | s4_01 to s4_49 | built, no edits requested yet |
 | 5 | Powers and roots | s5_01 to s5_48 | draft built before the plan, voiced; Farouk is reviewing it |
