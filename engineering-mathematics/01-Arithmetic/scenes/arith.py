@@ -186,6 +186,16 @@ class Lesson:
         return q
 
 
+    def see(self, topic, number):
+        """Small sign "topic: video 1.2" in the top right, just under the place of YouTube's card (the link that
+        Farouk adds in YouTube Studio, see [[videos.cards]] in episode.toml)."""
+        t = VGroup(Text(topic, font_size=26, weight=BOLD, color=TARGET_COLOR),
+                   Text(f"video {number}", font_size=26), MathTex(r"\nearrow", font_size=40, color=TARGET_COLOR))
+        t.arrange(RIGHT, buff=0.2)
+        box = RoundedRectangle(width=t.width + 0.5, height=0.62, corner_radius=0.15, stroke_color=TARGET_COLOR,
+                               stroke_width=2, fill_color=CARD, fill_opacity=1)
+        return VGroup(box, t).move_to([6.75 - box.width / 2, 2.75, 0])
+
     def show_cards(self, r, tracker, times):
         """Cards of a RevisionMap appear in order; times = (wait before, card number), as fractions of the line."""
         for before, k in times:

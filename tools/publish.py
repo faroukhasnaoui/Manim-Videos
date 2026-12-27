@@ -73,7 +73,9 @@ def load_config(ep):
     shorts = [s for s in epc.get("shorts", []) if not v or s.get("from", "").startswith(own_scenes)]
     return {"channel": channel, "series": series, "links": ch.get("links", {}), "episode": episode,
             "hashtags": tags, "chapters": {str(k): v for k, v in epc.get("chapters", {}).items()},
-            "line_chapters": v.get("chapters", {}), "thumbnail": thumb, "shorts": shorts, "number": ep.number}
+            "line_chapters": v.get("chapters", {}),
+            "cards": [{**c, **{k: w.get(k, "") for k in ("title", "youtube_url")}} for c in v.get("cards", [])
+                      for w in epc.get("videos", []) if w["number"] == c["video"]], "thumbnail": thumb, "shorts": shorts, "number": ep.number}
 
 
 # ============================================================================ timeline
@@ -420,6 +422,12 @@ def make_posts(ep, cfg, spans, total, shorts, voice="me", entries=()):
     elif len(chapters) < 3 or any(d < 10 for *_, d in spans):
         warnings.append("YouTube chapters need 3+ chapters of 10 s or more")
 
+    cards = [(line_span(entries, c["line"]), c) for c in cfg["cards"]]     # links that pop up in the video
+    cards = "".join(f"\n| {fmt_clock(a + (b - a) * c.get('at', 0))} | {c['video']} {c['title']} | {c['youtube_url'] or 'not uploaded yet'} "
+                    f"| {c['teaser']} |" for (a, b), c in cards)
+    if cards:
+        cards = ("\n## Info cards (YouTube Studio → the video → Editor → Info cards → Video)\n\nThe other video must be public "
+                 "first.\n\n| Time | Video | Link | Teaser text |\n|---|---|---|---|" + cards + "\n")
     say = lambda s: s.get("caption") or e["hook"]          # each short can have its own caption
     get_map = f"Free revision map: {e['map_url']}" if e["map_url"] else ""
 
@@ -480,7 +488,7 @@ def make_posts(ep, cfg, spans, total, shorts, voice="me", entries=()):
 Upload: `output/video/*.mp4`, thumbnail `output/thumbnails/youtube_1280x720.png`,
 subtitles `output/video/*.srt` (Subtitles → Upload file → With timing).
 Add an end screen pointing to the next episode and the Shorts.
-
+{cards}
 ## Shorts (upload as Shorts, vertical){yt_shorts}
 """)
 

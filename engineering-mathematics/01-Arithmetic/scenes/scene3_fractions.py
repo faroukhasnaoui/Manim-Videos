@@ -219,7 +219,8 @@ class Fractions(Lesson, VoiceoverScene):
                             "find it: the highest common factor. Here, it is twelve.") as tracker:
             self.play(g.animate.scale(0.8).move_to([-4.0, 0, 0]), run_time=tracker.duration * 0.15)
             self.wait(tracker.duration * 0.2)
-            self.play(FadeIn(p[0]), FadeIn(p[1]), run_time=tracker.duration * 0.3)
+            self.play(FadeIn(p[0]), FadeIn(p[1]), FadeIn(self.see("HCF", "1.2"), shift=LEFT * 0.3),
+                      run_time=tracker.duration * 0.3)
             self.play(FadeIn(p[2]), run_time=tracker.duration * 0.15)
         self.wipe(0.4)
         s = tex(r"\frac{84}{120}", "=", r"\frac{84 \div 12}{120 \div 12}", "=", r"\frac{7}{10}", size=96,
@@ -423,8 +424,11 @@ class Fractions(Lesson, VoiceoverScene):
         c = VGroup(Text("best common denominator", font_size=40, weight=BOLD), MathTex("=", font_size=80),
                    Text("LCM", font_size=54, weight=BOLD, color=TARGET_COLOR)).arrange(RIGHT, buff=0.4)
         with self.voiceover(file="s3_35", text="The best common denominator is the lowest common multiple of the two "
-                            "denominators. We learned to find it in the last video.") as tracker:
-            self.play(FadeIn(c), run_time=tracker.duration * 0.45)
+                            "denominators. We learned to find it in the last video. For more "
+                            "explanation, go to video one point two.") as tracker:
+            self.play(FadeIn(c), run_time=tracker.duration * 0.3)
+            self.wait(tracker.duration * 0.2)
+            self.play(FadeIn(self.see("LCM", "1.2"), shift=LEFT * 0.3), run_time=tracker.duration * 0.1)
         self.wipe()
         L = VGroup(tex(r"\frac{5}{12} - \frac{3}{8}", size=80),
                    tex(r"\text{LCM of }12\text{ and }8 =", "24", size=54, colors={1: TARGET_COLOR}),

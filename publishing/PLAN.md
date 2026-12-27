@@ -3,9 +3,9 @@
 Made by `make schedule`. Tick `[x]` what is published: your ticks are kept when new videos are added.
 All times are your computer's local time.
 
-- **Last video planned:** 1.2 Factors and primes, Wednesday 06 January 2027
-- **Last post planned:** Saturday 16 January 2027
-- **Still to publish:** 0 of 51 posts
+- **Last video planned:** 1.3 Fractions, ratios and percentages, Sunday 10 January 2027
+- **Last post planned:** Friday 22 January 2027
+- **Still to publish:** 22 of 73 posts
 
 ## Why this order
 
@@ -159,6 +159,14 @@ All times are your computer's local time.
 
 ### Sunday 10 January 2027
 
+- [ ] **10:00 · YouTube** · Video 1.3 Fractions, ratios and percentages <!-- engmath-1.3-video-0 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/video/Arithmetic-1.3-Fractions-ratios-and-percentages_1080p60.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/youtube_1280x720.png`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/video/Arithmetic-1.3-Fractions-ratios-and-percentages_1080p60.srt`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/youtube.md`
+- [ ] **11:00 · Facebook** · Page post for 1.3 Fractions, ratios and percentages <!-- engmath-1.3-page-1 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/youtube_1280x720.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/facebook.md (page post)`
 - [x] **18:00 · YouTube Shorts + X** · Short 6 of 1.1 Integers: check the calculator <!-- engmath-1.1-short-19 -->
   - file: `engineering-mathematics/01-Arithmetic/output/1.1-Integers/shorts/Arithmetic-1.1-short6-check-the-calculator.mp4`
   - text: `engineering-mathematics/01-Arithmetic/output/1.1-Integers/posts/youtube.md (Short 6) and x.md (Post 6)`
@@ -173,6 +181,12 @@ All times are your computer's local time.
 
 ### Monday 11 January 2027
 
+- [ ] **09:00 · LinkedIn** · Post for 1.3 Fractions, ratios and percentages <!-- engmath-1.3-linkedin-2 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short1-flip-the-fraction.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/linkedin.md`
+- [ ] **12:00 · Instagram + Facebook** · Revision map of 1.3 Fractions, ratios and percentages <!-- engmath-1.3-map-3 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/Arithmetic-1.3-map.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/instagram.md (map post)`
 - [x] **18:00 · YouTube Shorts + X** · Short 1 of 1.2 Factors and primes: prime factors <!-- engmath-1.2-short-4 -->
   - file: `engineering-mathematics/01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short1-prime-factors.mp4`
   - text: `engineering-mathematics/01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 1) and x.md (Post 1)`
@@ -254,3 +268,87 @@ All times are your computer's local time.
   - file: `engineering-mathematics/01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short6-check-hcf-lcm.mp4`
   - file: `engineering-mathematics/01-Arithmetic/output/1.2-Factors-and-primes/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 6)`
+
+### Sunday 17 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 1 of 1.3 Fractions, ratios and percentages: flip the fraction <!-- engmath-1.3-short-4 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short1-flip-the-fraction.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/youtube.md (Short 1) and x.md (Post 1)`
+- [ ] **19:00 · TikTok** · Short 1 of 1.3 Fractions, ratios and percentages: flip the fraction <!-- engmath-1.3-tiktok-5 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short1-flip-the-fraction.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/tiktok.md (Short 1)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 1 of 1.3 Fractions, ratios and percentages: flip the fraction <!-- engmath-1.3-reels-6 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short1-flip-the-fraction.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/instagram.md and facebook.md (Short 1)`
+
+### Monday 18 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 2 of 1.3 Fractions, ratios and percentages: fraction of a fraction <!-- engmath-1.3-short-7 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short2-fraction-of-a-fraction.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/youtube.md (Short 2) and x.md (Post 2)`
+- [ ] **19:00 · TikTok** · Short 2 of 1.3 Fractions, ratios and percentages: fraction of a fraction <!-- engmath-1.3-tiktok-8 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short2-fraction-of-a-fraction.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/tiktok.md (Short 2)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 2 of 1.3 Fractions, ratios and percentages: fraction of a fraction <!-- engmath-1.3-reels-9 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short2-fraction-of-a-fraction.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/instagram.md and facebook.md (Short 2)`
+
+### Tuesday 19 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 3 of 1.3 Fractions, ratios and percentages: common denominator <!-- engmath-1.3-short-10 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short3-common-denominator.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/youtube.md (Short 3) and x.md (Post 3)`
+- [ ] **19:00 · TikTok** · Short 3 of 1.3 Fractions, ratios and percentages: common denominator <!-- engmath-1.3-tiktok-11 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short3-common-denominator.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/tiktok.md (Short 3)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 3 of 1.3 Fractions, ratios and percentages: common denominator <!-- engmath-1.3-reels-12 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short3-common-denominator.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/instagram.md and facebook.md (Short 3)`
+
+### Wednesday 20 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 4 of 1.3 Fractions, ratios and percentages: percent <!-- engmath-1.3-short-13 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short4-percent.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/youtube.md (Short 4) and x.md (Post 4)`
+- [ ] **19:00 · TikTok** · Short 4 of 1.3 Fractions, ratios and percentages: percent <!-- engmath-1.3-tiktok-14 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short4-percent.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/tiktok.md (Short 4)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 4 of 1.3 Fractions, ratios and percentages: percent <!-- engmath-1.3-reels-15 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short4-percent.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/instagram.md and facebook.md (Short 4)`
+
+### Thursday 21 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 5 of 1.3 Fractions, ratios and percentages: concrete ratio <!-- engmath-1.3-short-16 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short5-concrete-ratio.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/youtube.md (Short 5) and x.md (Post 5)`
+- [ ] **19:00 · TikTok** · Short 5 of 1.3 Fractions, ratios and percentages: concrete ratio <!-- engmath-1.3-tiktok-17 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short5-concrete-ratio.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/tiktok.md (Short 5)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 5 of 1.3 Fractions, ratios and percentages: concrete ratio <!-- engmath-1.3-reels-18 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short5-concrete-ratio.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/instagram.md and facebook.md (Short 5)`
+
+### Friday 22 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 6 of 1.3 Fractions, ratios and percentages: percent trap <!-- engmath-1.3-short-19 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short6-percent-trap.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/youtube.md (Short 6) and x.md (Post 6)`
+- [ ] **19:00 · TikTok** · Short 6 of 1.3 Fractions, ratios and percentages: percent trap <!-- engmath-1.3-tiktok-20 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short6-percent-trap.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/tiktok.md (Short 6)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 6 of 1.3 Fractions, ratios and percentages: percent trap <!-- engmath-1.3-reels-21 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short6-percent-trap.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/instagram.md and facebook.md (Short 6)`

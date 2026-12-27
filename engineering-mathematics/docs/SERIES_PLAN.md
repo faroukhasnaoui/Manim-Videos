@@ -36,7 +36,7 @@ One 40 to 60 minute lesson is too long, so a topic is published as several short
 | 1.0 | Introduction and course map | 0 | [x] | [x] |
 | 1.1 | Integers | 1 | [x] | [x] |
 | 1.2 | Factors and primes | 2 | [x] | [x] |
-| 1.3 | Fractions, ratios and percentages | 3 | [ ] | [ ] |
+| 1.3 | Fractions, ratios and percentages | 3 | [x] | [x] |
 | 1.4 | Decimals | 4 | [ ] | [ ] |
 | 1.5 | Powers and roots | 5 | [ ] | [ ] |
 | 1.6 | Standard form and accuracy | 6 | [ ] | [ ] |

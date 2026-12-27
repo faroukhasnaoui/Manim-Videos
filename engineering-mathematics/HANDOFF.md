@@ -82,6 +82,10 @@ Farouk.
   to explain ...", then one short line about the last video ("In the last video, we learned... In this video,
   we..."). Never "Part two" or "Section two".
 - Before a new topic, one short line leads to it ("Now, let's see the next idea: ..."). It is outside the short.
+- **When a video uses something from an older one, say it** ("We learned to find it in the last video. For more
+  explanation, go to video one point two.") **and show `self.see("LCM", "1.2")`**, a small sign in the top right. Add
+  the same place to `[[videos.cards]]`: `posts/youtube.md` then lists the info cards (at most 5) that he adds by hand
+  in YouTube Studio. The YouTube API can't add cards. One spoken mention per video is enough.
 - The last voice line of a video says that the answer comes in the next video ("...we need factors and primes,
   which we will see in the next video.").
 - **Never say a result alone as its own sentence** ("...is five plus three. Eight."): it sounds unnatural.
@@ -110,7 +114,7 @@ Files: `engineering-mathematics/01-Arithmetic/`. Helpers are in `scenes/arith.py
 | 0 | Introduction: why we need arithmetic | s0_01 to s0_11 | video 1.0, approved, final made |
 | 1 | Integers | s1_01 to s1_65 | video 1.1, approved, final made |
 | 2 | Factors and primes | s2_01 to s2_47 | video 1.2, approved, final made |
-| 3 | Fractions, ratios and percentages | s3_01 to s3_53 | built, approved |
+| 3 | Fractions, ratios and percentages | s3_01 to s3_60 | video 1.3, approved, final made |
 | 4 | Decimals | s4_01 to s4_49 | built, no edits requested yet |
 | 5 | Powers and roots | s5_01 to s5_48 | draft built before the plan, voiced; Farouk is reviewing it |
 | 6 | Standard form and accuracy | | to do |
