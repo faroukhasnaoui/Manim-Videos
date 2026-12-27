@@ -4,11 +4,10 @@ Short rules that keep every episode consistent.
 
 ## Audience
 - Who: engineering students, engineers and software developers.
-- Assumed knowledge: algebra, trigonometry, exponentials and logarithms, basic derivatives and
-  integrals (Stroud, Part I: Programmes F.1 to F.13), and reading simple Python.
-- Not assumed: differential equations, matrices, complex numbers, Laplace or Fourier transforms.
-  Introduce them, or point to the episode that does.
-- List anything else an episode needs in `prerequisites` in its `episode.toml`.
+- The series starts from zero. A lesson may use only what earlier lessons taught (the order is in
+  `docs/SERIES_PLAN.md`).
+- If a topic needs another video, say so before it starts, and list it in `prerequisites` in
+  `episode.toml`.
 
 ## Notation
 The two books differ in places. The videos always use this:
@@ -30,34 +29,32 @@ The two books differ in places. The videos always use this:
 Use SI units, and show the unit of every number that comes from a real system.
 
 ## Teaching style
-- Start from a real engineering question, then the picture, then the formula.
-- One idea per scene, with one fully worked example in the episode.
-- Show every algebra step that changes the equation. Move the terms instead of rewriting the line.
-- After each result, say what it means for the real system, and check the units or a simple limit
-  (t = 0, t → ∞).
+Farouk's full rules are in `HANDOFF.md`, section 2.
+- Educational and direct: no hype, no story-style hook, no trailer.
+- Cover everything in the book's programme, and explain why each rule works. A long video is fine.
+- Each topic: picture, then rule, then worked example, then a common mistake when there is one.
+- Show every step that changes the calculation or the equation.
+- For a result about a real system, say what it means, and check the units.
 - Short, plain sentences that are easy to record.
-- Check every result with code (SymPy or a numerical solver) before it goes into a video.
+- Check every result with code before it goes into a video.
 - Connect topics with a question, when there is a real one: "We saw [known idea]. But why / how /
   what if [question]? To answer that, we need [new topic]." Don't force it.
 - Prerequisites: if a lesson or a topic needs another video, say so before it starts ("To understand
   this well, first watch [lesson]"), show its title on screen, and list it in `prerequisites`.
 - Always say and show the name of a theorem, law or method (Pythagoras' theorem, the fundamental
   theorem of arithmetic...).
+- No practice questions inside a lesson: the exercises video has them.
 - Build every topic so it can be cut into a short (30 to 60 s): it stands alone, starts and ends on a
   clean screen, and uses large, centred visuals. "We saw that..." is its own voice line, outside the
   short. Add a `[[shorts]]` entry for each one in `episode.toml`.
-- End every lesson with the full mind map, then announce the exercises video and the next lesson.
 
-Usual scenes:
+Scenes of a lesson:
 
 | Scene | Content |
 |---|---|
-| 0 | Hook: a real system and a question about it |
-| 1 | From the system to an equation |
-| 2 | The picture: a graph, direction field or animation, before any solving |
-| 3 | The method, step by step |
-| 4 | Worked example, then a short Python check |
-| 5 | What it means, common mistake, next episode + outro |
+| 0 | Why we need this topic, then the mind map |
+| 1, 2, ... | One section of the lesson each. It ends on the mind map: its branch lights up with its key rule, then a question leads to the next section |
+| last | The complete mind map as a summary, the exercises video, and the question that leads to the next lesson |
 
 ## Book references
 Put the exact section used in `book_refs` in `episode.toml`. It appears in the YouTube description.

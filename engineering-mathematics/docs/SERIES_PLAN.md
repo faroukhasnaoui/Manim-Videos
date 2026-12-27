@@ -16,6 +16,33 @@
 - **Episode numbers** run straight through, Ep01 to Ep84. The series name goes in `chapter` in
   `episode.toml`.
 
+## YouTube structure (decided 27 December 2026)
+
+One 40 to 60 minute lesson is too long, so a topic is published as several short videos.
+
+- **Main playlist = the part** ("Algebra Foundations"), with every video in order.
+- **Topic playlist** ("Arithmetic"), with only that topic's videos. A video can be in both.
+- **Numbers:** topic.video. 1.0 is the introduction, the last number is the exercises.
+- **Every video** ends with a one-page revision map, also given to students as a PNG. The introduction has the
+  course map.
+- **Titles:** topic first, series last: `Prime Numbers, HCF and LCM, Explained Visually | Arithmetic 1.2`.
+- **When a topic is complete**, all its videos are also joined as one "Full Course" video.
+- **Later topics:** 2 to 5 videos of about 8 to 12 minutes. Split only where the subject changes.
+- The tables below still count one lesson and one exercises video per topic. The folder stays one per lesson
+  (`Ep01-Arithmetic`), and its videos are the `[[videos]]` of `episode.toml`.
+
+| Video | Topic | Scene | Approved | Final 1080p |
+|---|---|---|---|---|
+| 1.0 | Introduction and course map | 0 | [x] | [x] |
+| 1.1 | Integers | 1 | [ ] | [ ] |
+| 1.2 | Factors and primes | 2 | [ ] | [ ] |
+| 1.3 | Fractions, ratios and percentages | 3 | [ ] | [ ] |
+| 1.4 | Decimals | 4 | [ ] | [ ] |
+| 1.5 | Powers and roots | 5 | [ ] | [ ] |
+| 1.6 | Standard form and accuracy | 6 | [ ] | [ ] |
+| 1.7 | Number systems, and the final summary | 7, 8 | [ ] | [ ] |
+| 1.8 | Exercises | Ep02 | [ ] | [ ] |
+
 ## Overview
 
 | # | Series | Videos | Episodes |

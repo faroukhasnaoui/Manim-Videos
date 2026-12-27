@@ -17,6 +17,9 @@ published as a main video, vertical shorts, thumbnails and social posts.
 
 One command builds everything: `make video SERIES=leetcode EP=03`.
 
+**Working on Engineering Mathematics? Read `engineering-mathematics/HANDOFF.md` first, in every new
+session.** It has Farouk's rules for the lessons, what is done, and what comes next.
+
 ## Folder layout
 
 ```
@@ -82,6 +85,9 @@ Manim-Videos/
   about it. Default: `[voice] default` in `series.toml`, else `me`. engmath uses `ai`, leetcode `me`.
 - **Only `make tts` may call ElevenLabs** (it costs credits). Never run it without Farouk's OK;
   `DRY=1` is free. Never open, print or commit `.env`.
+- Model: `tts_model` in `[voice]`, or `MODEL=` for one command (`tts`, and every command that takes
+  `VOICE=`). `eleven_multilingual_v2` lives in `voice-ai/`, any other model in `voice-ai/<model>/`,
+  each with its own manifest. `eleven_v4` gets only stability and similarity_boost (no speed).
 - Hidden `.voice` files next to each video and scene clip store the voice they were made with. A
   missing file means `me`. Replacing a final video made with another voice asks first (`YES=1`).
 - A line is generated again when its text, voice_id, model or settings change. Final videos stop
@@ -143,7 +149,7 @@ Manim-Videos/
   `chapters`. After uploading, paste `youtube_url` and run `make posts EP=03`.
 - LinkedIn post format (Farouk's choice): the intro sentence comes from `series.toml`, key points as lines starting with ". " (no arrows),
   the line "I build these videos with Python and Manim, and I record and edit everything with
-  my built in tools.", no closing question.
+  my built in tools." (AI-voiced videos say that the voice is made with ElevenLabs), no closing question.
 
 ## Commands (Makefile)
 
@@ -158,7 +164,9 @@ prints the series and episode it chose.
 | `make scene EP=03 S=0,2 [Q=h] [OPEN=0]` | render scenes (plays them unless OPEN=0) |
 | `make preview EP=03` | whole episode in 480p |
 | `make script / plan / voice / status EP=03` | the voice workflow |
-| `make tts SERIES=engmath EP=01 [S=1,2] [LINES=s1_01] [DRY=1] [FORCE=1] [YES=1]` | ElevenLabs lines → `voice-ai/` (costs credits) |
+| `make tts SERIES=engmath EP=01 [S=1,2] [LINES=s1_01] [MODEL=eleven_v4] [DRY=1] [FORCE=1] [YES=1]` | ElevenLabs lines → `voice-ai/` (costs credits) |
+| `make preview / main / map SERIES=engmath EP=01 V=1.1` | one of the `[[videos]]` of `episode.toml`: 480p, 1080p60, or its revision map as a PNG in `output/maps/` |
+| `make tidy EP=03` | delete drafts from `output/` (previews, raw copies, voice tests); final videos and maps stay. Run it after each final video |
 | `make new SERIES=engmath N=01 NAME=First-Order-ODEs` | create a new episode folder |
 | `make list [SERIES=engmath]` / `make check` / `make clean EP=03` / `make branding` | misc |
 
