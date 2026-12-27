@@ -30,6 +30,7 @@ class Fractions(Lesson, VoiceoverScene):
         self.camera.background_color = BG
         self.set_speech_service(RecordedVoice())
         self.header = section_header("3 · Fractions")
+        self.intro()
         self.meaning()
         self.equivalent()
         self.multiply()
@@ -38,16 +39,42 @@ class Fractions(Lesson, VoiceoverScene):
         self.ratios()
         self.percentages()
         self.trap()
+        self.revision()
         self.recap()
+
+    # ==================================================================== welcome, and the last video
+    def intro(self):
+        series = Text("Arithmetic 1.3", font_size=44, color=MUTED).move_to([0, 1.3, 0])
+        title = VGroup(Text("Fractions", font_size=84, weight=BOLD, color=GOOD),
+                       Text("ratios and percentages", font_size=48, color=MUTED)).arrange(DOWN, buff=0.4)
+        title.move_to([0, -0.4, 0])
+        with self.voiceover(file="s3_01", text="Welcome to the Arithmetic series. Today, we are going to explain fractions, "
+                            "ratios, and percentages.") as tracker:
+            self.play(FadeIn(series), run_time=tracker.duration * 0.18)
+            self.wait(tracker.duration * 0.27)
+            self.play(FadeIn(title[0], scale=0.9), run_time=tracker.duration * 0.2)
+            self.play(FadeIn(title[1]), run_time=tracker.duration * 0.15)
+        self.play(FadeOut(title), FadeOut(series), FadeIn(self.header), run_time=0.5)
+
+        last = node("last video: Factors and primes", NUM_COLOR, 8.4, 1.0, 38).move_to([0, 2.0, 0])
+        rows = VGroup(*[VGroup(node(n, c, 2.2, 0.95, 42), Text("→", font_size=48, color=MUTED), Text(t, font_size=44))
+                        .arrange(RIGHT, buff=0.5) for n, c, t in
+                        (("HCF", TARGET_COLOR, "to simplify fractions"), ("LCM", ORANGE, "to add fractions"))])
+        rows.arrange(DOWN, buff=0.6, aligned_edge=LEFT).move_to([0, -0.7, 0])
+        with self.voiceover(file="s3_54", text="In the last video, we opened numbers into their primes, and found the highest "
+                            "common factor and the lowest common multiple. In this video, we use both of them to "
+                            "calculate with fractions.") as tracker:
+            self.play(FadeIn(last), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.18)
+            self.play(FadeIn(rows[0][0]), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.06)
+            self.play(FadeIn(rows[1][0]), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.12)
+            self.play(FadeIn(rows[0][1:]), FadeIn(rows[1][1:]), run_time=tracker.duration * 0.12)
+        self.wipe()
 
     # ==================================================================== what a fraction is
     def meaning(self):
-        title = VGroup(Text("3  Fractions", font_size=80, weight=BOLD, color=GOOD),
-                       Text("ratios and percentages", font_size=44, color=MUTED)).arrange(DOWN, buff=0.4)
-        with self.voiceover(file="s3_01", text="Section three. Fractions, ratios, and percentages.") as tracker:
-            self.play(FadeIn(title, scale=0.9), run_time=tracker.duration * 0.6)
-        self.play(FadeOut(title), FadeIn(self.header), run_time=0.5)
-
         cols = [NUM_COLOR, TARGET_COLOR, GOOD, PURPLE]
         ys = [1.7, 0.4, -0.9]
         whole = VGroup(*[Rectangle(width=6.4, height=0.9, stroke_color=WHITE, stroke_width=3, fill_color=ORANGE,
@@ -188,7 +215,7 @@ class Fractions(Lesson, VoiceoverScene):
                    tex("120 =", r"2 \cdot 2 \cdot 3", r"\cdot\, 2 \cdot 5", size=62, colors={1: TARGET_COLOR}),
                    tex(r"\text{HCF} =", "12", size=62, colors={1: TARGET_COLOR})).arrange(DOWN, buff=0.55, aligned_edge=LEFT)
         p.move_to([2.2, 0, 0])
-        with self.voiceover(file="s3_15", text="What is the biggest number that divides both? In section two, we learned to "
+        with self.voiceover(file="s3_15", text="What is the biggest number that divides both? In the last video, we learned to "
                             "find it: the highest common factor. Here, it is twelve.") as tracker:
             self.play(g.animate.scale(0.8).move_to([-4.0, 0, 0]), run_time=tracker.duration * 0.15)
             self.wait(tracker.duration * 0.2)
@@ -396,7 +423,7 @@ class Fractions(Lesson, VoiceoverScene):
         c = VGroup(Text("best common denominator", font_size=40, weight=BOLD), MathTex("=", font_size=80),
                    Text("LCM", font_size=54, weight=BOLD, color=TARGET_COLOR)).arrange(RIGHT, buff=0.4)
         with self.voiceover(file="s3_35", text="The best common denominator is the lowest common multiple of the two "
-                            "denominators. We learned to find it in section two.") as tracker:
+                            "denominators. We learned to find it in the last video.") as tracker:
             self.play(FadeIn(c), run_time=tracker.duration * 0.45)
         self.wipe()
         L = VGroup(tex(r"\frac{5}{12} - \frac{3}{8}", size=80),
@@ -551,6 +578,15 @@ class Fractions(Lesson, VoiceoverScene):
 
     # ==================================================================== short: percent of what?
     def trap(self):
+        t = VGroup(node("percent of a number", MUTED, 8.2, 1.1, 42),
+                   node("next: a common mistake", ACCENT, 8.2, 1.1, 42)).arrange(DOWN, buff=0.6)
+        with self.voiceover(file="s3_60", text="Now we can find a percentage of any number. But let's see one more thing: a "
+                            "mistake that many people make.") as tracker:
+            self.play(FadeIn(t[0]), run_time=tracker.duration * 0.2)
+            self.wait(tracker.duration * 0.3)
+            self.play(FadeIn(t[1], shift=DOWN * 0.2), run_time=tracker.duration * 0.2)
+        self.wipe()
+
         q = VGroup(tex(r"+20\%", size=110, colors={0: GOOD}), Text("then", font_size=46, color=MUTED),
                    tex(r"-20\%", size=110, colors={0: ACCENT})).arrange(RIGHT, buff=0.7).move_to([0, 0.8, 0])
         a = Text("the same price?", font_size=52, weight=BOLD).move_to([0, -1.4, 0])
@@ -588,23 +624,53 @@ class Fractions(Lesson, VoiceoverScene):
             self.play(FadeIn(p, scale=0.9), run_time=tracker.duration * 0.25)
         self.wipe()
 
+    # ==================================================================== revision map
+    def revision(self):
+        """Everything from this video on one page (also the PNG for the students)."""
+        r = RevisionMap(3)
+        with self.voiceover(file="s3_55", text="Now, let's revise everything on one page. A fraction is a division: the "
+                            "numerator is at the top, and the denominator is at the bottom. When the top is bigger, we "
+                            "can write it as a mixed number.") as tracker:
+            self.play(FadeOut(self.header), FadeIn(r.root, scale=0.8), run_time=tracker.duration * 0.16)
+            self.show_cards(r, tracker, ((0.06, 0), (0.28, 1)))
+        self.header = None
+        with self.voiceover(file="s3_56", text="To simplify, divide the top and the bottom by their H C F. To multiply, "
+                            "multiply the tops, and multiply the bottoms.") as tracker:
+            self.show_cards(r, tracker, ((0.02, 2), (0.36, 3)))
+        with self.voiceover(file="s3_57", text="To divide, flip the second fraction, and multiply. To add or subtract, first "
+                            "write both fractions with the same denominator.") as tracker:
+            self.show_cards(r, tracker, ((0.02, 4), (0.3, 5)))
+        with self.voiceover(file="s3_58", text="For a ratio, count the parts. For a percentage, write it over one hundred, and "
+                            "multiply. And remember the common mistakes: never add the denominators, and always ask: "
+                            "percent of what?") as tracker:
+            self.show_cards(r, tracker, ((0.02, 6), (0.33, 7)))
+        with self.voiceover(file="s3_59", text="You can download this map as an image. The link is in the "
+                            "description.") as tracker:
+            self.play(r.root[0].animate.set_stroke(TARGET_COLOR, 6), run_time=tracker.duration * 0.3)
+        self.wait(2)
+        self.wipe()
+
     # ==================================================================== back to the map
     def recap(self):
         m = ArithmeticMap(done=2)
         with self.voiceover(file="s3_52", text="Back to our map. For fractions, remember: to divide, flip the second fraction "
                             "and multiply. And before you add, make the pieces equal.") as tracker:
-            self.play(FadeOut(self.header), FadeIn(m.shown), run_time=tracker.duration * 0.15)
+            self.play(FadeIn(m.shown), run_time=tracker.duration * 0.15)
             self.play(*m.light(2), run_time=tracker.duration * 0.12)
             self.play(Write(m.rules[2]), run_time=tracker.duration * 0.3)
-        self.header = None
         self.play(FadeOut(m.shown), FadeOut(m.rules[2]), run_time=0.5)
         q = VGroup(frac(5, 8, 130, NUM_COLOR), Text("or", font_size=50, color=MUTED), frac(7, 11, 130, GOOD),
                    Text("?", font_size=90, weight=BOLD)).arrange(RIGHT, buff=0.7).move_to([0, 0.7, 0])
         a = Text("decimals", font_size=54, weight=BOLD, color=ACCENT).move_to([0, -2.0, 0])
         with self.voiceover(file="s3_53", text="We can now calculate with fractions. But which one is bigger, five eighths or "
-                            "seven elevenths? It is hard to see. To answer that quickly, we need decimals.") as tracker:
+                            "seven elevenths? It is hard to see. To answer that quickly, we need decimals, which we "
+                            "will see in the next video.") as tracker:
             self.wait(tracker.duration * 0.25)
             self.play(FadeIn(q), run_time=tracker.duration * 0.25)
             self.wait(tracker.duration * 0.28)
             self.play(FadeIn(a, shift=UP * 0.2), run_time=tracker.duration * 0.12)
+        # stays on screen for YouTube's end screen
+        self.play(FadeIn(Text("next video: Arithmetic 1.4", font_size=34, color=MUTED).move_to([0, -2.9, 0])),
+                  run_time=0.5)
+        self.wait(6)
         self.wipe(0.6)

@@ -141,6 +141,7 @@ s2_41 = "Revision map"
 number = "1.3"
 title  = "Fractions, ratios and percentages"
 scenes = "3"
+map    = "Map3"
 
 [[videos]]
 number = "1.4"

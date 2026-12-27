@@ -1,6 +1,6 @@
-# Ep01 Arithmetic · Recording script
+# 01 Arithmetic · Recording script
 
-**273 lines in total.** One line = one recording, in this order.
+**280 lines in total.** One line = one recording, in this order.
 Leave about 0.2 s of silence at the start and end of each take.
 Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 
@@ -136,9 +136,10 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s2_39** — Back to our map. Remember: every number is built from primes, in only one way. The shared primes give the H C F, and all of them give the L C M.
 - [ ] **s2_40** — We saw that twelve divided by four is three. But what is three divided by four? No integer works. To answer that, we need fractions, which we will see in the next video.
 
-## Scene 3 · Fractions  (53 lines)
+## Scene 3 · Fractions  (60 lines)
 
-- [ ] **s3_01** — Section three. Fractions, ratios, and percentages.
+- [ ] **s3_01** — Welcome to the Arithmetic series. Today, we are going to explain fractions, ratios, and percentages.
+- [ ] **s3_54** — In the last video, we opened numbers into their primes, and found the highest common factor and the lowest common multiple. In this video, we use both of them to calculate with fractions.
 - [ ] **s3_02** — Three divided by four. Imagine three bars of chocolate, shared by four people.
 - [ ] **s3_03** — Cut each bar into four equal parts. Each person takes one part from each bar. So each person gets three quarters of a bar.
 - [ ] **s3_04** — Three divided by four is the fraction three over four. A fraction is simply a division.
@@ -152,7 +153,7 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s3_12** — Look at this bar. Two thirds are coloured. Now cut each third in two, and we have four sixths. Cut each part again, and we have eight twelfths. The coloured part never changed.
 - [ ] **s3_13** — When we multiply the top and the bottom by the same number, we multiply by one. So the value stays the same. These are equivalent fractions.
 - [ ] **s3_14** — We can also go the other way: divide the top and the bottom by the same number, to make the fraction simpler. Take eighty-four over one hundred twenty.
-- [ ] **s3_15** — What is the biggest number that divides both? In section two, we learned to find it: the highest common factor. Here, it is twelve.
+- [ ] **s3_15** — What is the biggest number that divides both? In the last video, we learned to find it: the highest common factor. Here, it is twelve.
 - [ ] **s3_16** — Eighty-four divided by twelve is seven. One hundred twenty divided by twelve is ten. So the fraction is seven tenths. It cannot be simpler. We call this lowest terms.
 - [ ] **s3_17** — Now, multiplication. In mathematics, the word of means multiply. Half of a half is a quarter.
 - [ ] **s3_18** — What is two thirds of four fifths? Draw one whole. Cut it into five columns, and colour four.
@@ -172,7 +173,7 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s3_32** — Let's check. Two fifths is less than one half. But we started with one half, and added something. So it cannot be right.
 - [ ] **s3_33** — The problem is the size of the pieces. A half and a third are different pieces, so we cannot count them together.
 - [ ] **s3_34** — So cut both into sixths. One half is three sixths. One third is two sixths. Now the pieces are equal, and we can count them, which gives five sixths.
-- [ ] **s3_35** — The best common denominator is the lowest common multiple of the two denominators. We learned to find it in section two.
+- [ ] **s3_35** — The best common denominator is the lowest common multiple of the two denominators. We learned to find it in the last video.
 - [ ] **s3_36** — Five twelfths minus three eighths. The L C M of twelve and eight is twenty-four. Ten over twenty-four, minus nine over twenty-four, is one over twenty-four.
 - [ ] **s3_37** — With mixed numbers, first change them to improper fractions. One and a half, plus two thirds, is three halves plus two thirds. Nine sixths plus four sixths is thirteen sixths, which is two and one sixth.
 - [ ] **s3_38** — A fraction compares a part with the whole. But how do we compare the parts with each other? We use a ratio.
@@ -185,12 +186,18 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s3_45** — To change a fraction to a percentage, multiply it by one hundred. Three fifths times one hundred is three hundred over five, which equals sixty percent.
 - [ ] **s3_46** — And to find a percentage of a number, multiply. Fifteen percent of eighty is fifteen over one hundred, times eighty, which is twelve.
 - [ ] **s3_47** — Engineers use this every day. This resistor is two hundred ohms, with a tolerance of five percent. Five percent of two hundred is ten. So its real value is between one hundred ninety and two hundred ten ohms.
+- [ ] **s3_60** — Now we can find a percentage of any number. But let's see one more thing: a mistake that many people make.
 - [ ] **s3_48** — A price goes up by twenty percent, and then down by twenty percent. Do we get the same price back?
 - [ ] **s3_49** — Start with one hundred. Twenty percent of one hundred is twenty. So it goes up to one hundred twenty.
 - [ ] **s3_50** — Now, twenty percent down. But this time, it is twenty percent of one hundred twenty. That is twenty-four. So we get ninety-six, not one hundred.
 - [ ] **s3_51** — The percentage is the same, but the whole has changed. So always ask: percent of what?
+- [ ] **s3_55** — Now, let's revise everything on one page. A fraction is a division: the numerator is at the top, and the denominator is at the bottom. When the top is bigger, we can write it as a mixed number.
+- [ ] **s3_56** — To simplify, divide the top and the bottom by their H C F. To multiply, multiply the tops, and multiply the bottoms.
+- [ ] **s3_57** — To divide, flip the second fraction, and multiply. To add or subtract, first write both fractions with the same denominator.
+- [ ] **s3_58** — For a ratio, count the parts. For a percentage, write it over one hundred, and multiply. And remember the common mistakes: never add the denominators, and always ask: percent of what?
+- [ ] **s3_59** — You can download this map as an image. The link is in the description.
 - [ ] **s3_52** — Back to our map. For fractions, remember: to divide, flip the second fraction and multiply. And before you add, make the pieces equal.
-- [ ] **s3_53** — We can now calculate with fractions. But which one is bigger, five eighths or seven elevenths? It is hard to see. To answer that quickly, we need decimals.
+- [ ] **s3_53** — We can now calculate with fractions. But which one is bigger, five eighths or seven elevenths? It is hard to see. To answer that quickly, we need decimals, which we will see in the next video.
 
 ## Scene 4 · Decimals  (49 lines)
 

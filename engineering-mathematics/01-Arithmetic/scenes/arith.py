@@ -121,6 +121,22 @@ REVISION = {
         ("Common mistakes", ACCENT, [r"1 \text{ is not a prime number}",
                                      r"\text{HCF} \le 48\qquad \text{LCM} \ge 60"]),
     ]),
+    3: ("Fractions", [
+        ("Fraction = division", TARGET_COLOR, [r"3 \div 4 = \tfrac{3}{4}",
+                                               r"3 \text{: numerator},\;\; 4 \text{: denominator}"]),
+        ("Mixed numbers", NUM_COLOR, [r"\tfrac{7}{4} = \tfrac{4}{4} + \tfrac{3}{4} = 1\,\tfrac{3}{4}", r"\text{big top: more than } 1"]),
+        ("Simplify", GOOD, [r"\tfrac{84}{120} = \tfrac{7}{10}", r"\text{divide both by the HCF: } 12"]),
+        ("Multiply", PURPLE, [r"\tfrac{2}{3} \times \tfrac{4}{5} = \tfrac{8}{15}",
+                              r"\text{top} \times \text{top},\;\; \text{bottom} \times \text{bottom}"]),
+        ("Divide", TARGET_COLOR, [r"\tfrac{2}{5} \div \tfrac{3}{7} = \tfrac{2}{5} \times \tfrac{7}{3} = \tfrac{14}{15}",
+                                  r"\text{flip the second, multiply}"]),
+        ("Add and subtract", ORANGE, [r"\tfrac{1}{2} + \tfrac{1}{3} = \tfrac{3}{6} + \tfrac{2}{6} = \tfrac{5}{6}",
+                                      r"\text{same denominator first (LCM)}"]),
+        ("Ratios and percentages", NUM_COLOR, [r"30\,\text{kg in } 1:2:3 \;\to\; 5,\, 10,\, 15\,\text{kg}",
+                                               r"15\% \text{ of } 80 = \tfrac{15}{100} \times 80 = 12"]),
+        ("Common mistakes", ACCENT, [r"\tfrac{1}{2} + \tfrac{1}{3} \neq \tfrac{2}{5}",
+                                     r"+20\%,\text{ then } -20\%\text{: } 100 \to 96"]),
+    ]),
 }
 
 
