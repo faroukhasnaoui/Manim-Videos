@@ -100,7 +100,7 @@ number = "1.2"
 title  = "Factors and primes"
 scenes = "2"
 map    = "Map2"
-youtube_url   = ""   # paste after uploading, then: make posts SERIES=engmath EP=01 V=1.2
+youtube_url   = "https://youtu.be/5Z6fq9jzGOk"
 youtube_title = "Prime Numbers, HCF and LCM in Pictures | Arithmetic 1.2"
 hook    = "What is a number made of? Every whole number above 1 is built from primes, in only one way."
 summary = """
