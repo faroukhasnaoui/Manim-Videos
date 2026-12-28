@@ -200,6 +200,25 @@ def save_mp3(path, audio):
         tmp.unlink(missing_ok=True)
 
 
+def leftover(path):
+    """Where a leftover sound starts, in seconds, or None. Sometimes the voice finishes its sentence, then starts a new
+    sound, and the file stops in the middle of it: silence, then a short burst that reaches the end of the file."""
+    import wave
+    import numpy as np
+    with wave.open(str(path)) as w:
+        rate = w.getframerate()
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels())[:, 0].astype(float)
+    n = rate // 100                                                                # blocks of 10 ms
+    rms = np.array([np.sqrt(np.mean(x[i:i + n] ** 2)) + 1e-3 for i in range(0, len(x) - n + 1, n)])
+    db = 20 * np.log10(rms / rms.max())
+    if len(db) < 40 or db[-1] < -40:                                               # it ends in silence: fine
+        return None
+    quiet = np.where(db[-25:] < -55)[0]
+    if not len(quiet) or 24 - quiet[-1] > 15 or (db[-25:][max(0, quiet[-1] - 3):quiet[-1] + 1] > -55).any():
+        return None
+    return (len(db) - 24 + quiet[-1]) * n / rate
+
+
 def make_wav(mp3, wav, speed=1.0):
     """MP3 -> 48 kHz mono WAV: same loudness as the cleaned recordings, short fades, 0.25 s of
     silence at the end, and the local speed-up (tempo). No denoiser, no EQ."""
@@ -209,7 +228,8 @@ def make_wav(mp3, wav, speed=1.0):
     try:
         clean_voice.normalise(mp3, level, [],
                               argparse.Namespace(lufs=LUFS, true_peak=TRUE_PEAK))
-        fades = ((f"atempo={speed:.4f}," if speed != 1 else "") +
+        cut = leftover(level)
+        fades = ((f"atrim=end={cut:.3f}," if cut else "") + (f"atempo={speed:.4f}," if speed != 1 else "") +
                  f"afade=t=in:d=0.01,areverse,afade=t=in:d=0.03,areverse,"
                  f"apad=pad_dur={END_SILENCE}")
         r = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
