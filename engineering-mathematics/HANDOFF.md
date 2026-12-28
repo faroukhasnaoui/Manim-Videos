@@ -69,6 +69,12 @@ Farouk.
     - Change the words in each video. No hype, no begging, no "smash the button", no "share and comment".
     - It is its own voice line, the last one, after the question that leads to the next video. So it stays outside the
       shorts. Small "Like" and "Subscribe" signs appear with it, with "next video: 1.x" (`self.like_subscribe()` in `scenes/arith.py`), and leave room for the end screen.
+23. **Music** (Farouk, 28 December 2026): our own marimba piece, made by `tools/music.py`. Each `[[videos]]` block chooses it:
+    - `music = "lesson"`: under the welcome sentence, gone before the explanation, and again after the last word. Never
+      under the explanation. Its shorts get a very quiet bed. Use it for every lesson from 1.3 on.
+    - `music = "intro"`: under the whole video. **Every introduction video of a series uses it**, because it is not a
+      lesson. Its shorts have no music.
+    - 1.1 and 1.2 have no music: they were already scheduled. Don't add the line to them, or they are mixed again.
 
 ## 3. Voice and credits
 
