@@ -676,5 +676,13 @@ class Fractions(Lesson, VoiceoverScene):
         # stays on screen for YouTube's end screen
         self.play(FadeIn(Text("next video: Arithmetic 1.4", font_size=34, color=MUTED).move_to([0, -2.9, 0])),
                   run_time=0.5)
+        like, sub = self.like_subscribe()
+        with self.voiceover(file="s3_61", text="If this video helped you understand fractions, hit the like button. And "
+                            "subscribe, so we can learn decimals together in the next video.") as tracker:
+            self.play(q.animate.scale(0.75).move_to([0, 0.45, 0]), run_time=tracker.duration * 0.12)   # room for the signs
+            self.wait(tracker.duration * 0.18)
+            self.play(FadeIn(like, scale=0.8), run_time=tracker.duration * 0.08)
+            self.wait(tracker.duration * 0.08)
+            self.play(FadeIn(sub, scale=0.8), run_time=tracker.duration * 0.08)
         self.wait(6)
         self.wipe(0.6)

@@ -196,6 +196,21 @@ class Lesson:
                                stroke_width=2, fill_color=CARD, fill_opacity=1)
         return VGroup(box, t).move_to([6.75 - box.width / 2, 2.75, 0])
 
+    def like_subscribe(self, y=2.85):
+        """The "Like" and "Subscribe" signs for the last voice line of a video (HANDOFF.md, rule 22)."""
+        hand = VGroup(RoundedRectangle(width=0.30, height=0.30, corner_radius=0.07).move_to([0.10, -0.03, 0]),
+                      Polygon([-0.05, 0.05, 0], [0.07, 0.32, 0], [0.16, 0.30, 0], [0.13, 0.05, 0]).round_corners(0.03),
+                      RoundedRectangle(width=0.09, height=0.30, corner_radius=0.02).move_to([-0.15, -0.03, 0]))
+        hand.set_stroke(width=0).set_fill(WHITE, 1)
+
+        def pill(content, stroke, fill):
+            box = RoundedRectangle(width=content.width + 0.7, height=0.72, corner_radius=0.36, stroke_color=stroke,
+                                   stroke_width=3, fill_color=fill, fill_opacity=1)
+            return VGroup(box, content.move_to(box))
+        like = pill(VGroup(hand, Text("Like", font_size=32, weight=BOLD)).arrange(RIGHT, buff=0.2), NUM_COLOR, CARD)
+        sub = pill(Text("Subscribe", font_size=32, weight=BOLD), ACCENT, ACCENT)
+        return VGroup(like, sub).arrange(RIGHT, buff=0.5).move_to([0, y, 0])
+
     def show_cards(self, r, tracker, times):
         """Cards of a RevisionMap appear in order; times = (wait before, card number), as fractions of the line."""
         for before, k in times:

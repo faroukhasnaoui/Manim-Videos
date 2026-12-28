@@ -1,6 +1,6 @@
 # 01 Arithmetic · Recording script
 
-**280 lines in total.** One line = one recording, in this order.
+**281 lines in total.** One line = one recording, in this order.
 Leave about 0.2 s of silence at the start and end of each take.
 Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 
@@ -136,7 +136,7 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s2_39** — Back to our map. Remember: every number is built from primes, in only one way. The shared primes give the H C F, and all of them give the L C M.
 - [ ] **s2_40** — We saw that twelve divided by four is three. But what is three divided by four? No integer works. To answer that, we need fractions, which we will see in the next video.
 
-## Scene 3 · Fractions  (60 lines)
+## Scene 3 · Fractions  (61 lines)
 
 - [ ] **s3_01** — Welcome to the Arithmetic series. Today, we are going to explain fractions, ratios, and percentages.
 - [ ] **s3_54** — In the last video, we opened numbers into their primes, and found the highest common factor and the lowest common multiple. In this video, we use both of them to calculate with fractions.
@@ -173,7 +173,7 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s3_32** — Let's check. Two fifths is less than one half. But we started with one half, and added something. So it cannot be right.
 - [ ] **s3_33** — The problem is the size of the pieces. A half and a third are different pieces, so we cannot count them together.
 - [ ] **s3_34** — So cut both into sixths. One half is three sixths. One third is two sixths. Now the pieces are equal, and we can count them, which gives five sixths.
-- [ ] **s3_35** — The best common denominator is the lowest common multiple of the two denominators. We learned to find it in the last video.
+- [ ] **s3_35** — The best common denominator is the lowest common multiple of the two denominators. We learned to find it in the last video. For more explanation, go to video one point two.
 - [ ] **s3_36** — Five twelfths minus three eighths. The L C M of twelve and eight is twenty-four. Ten over twenty-four, minus nine over twenty-four, is one over twenty-four.
 - [ ] **s3_37** — With mixed numbers, first change them to improper fractions. One and a half, plus two thirds, is three halves plus two thirds. Nine sixths plus four sixths is thirteen sixths, which is two and one sixth.
 - [ ] **s3_38** — A fraction compares a part with the whole. But how do we compare the parts with each other? We use a ratio.
@@ -198,6 +198,7 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s3_59** — You can download this map as an image. The link is in the description.
 - [ ] **s3_52** — Back to our map. For fractions, remember: to divide, flip the second fraction and multiply. And before you add, make the pieces equal.
 - [ ] **s3_53** — We can now calculate with fractions. But which one is bigger, five eighths or seven elevenths? It is hard to see. To answer that quickly, we need decimals, which we will see in the next video.
+- [ ] **s3_61** — If this video helped you understand fractions, hit the like button. And subscribe, so we can learn decimals together in the next video.
 
 ## Scene 4 · Decimals  (49 lines)
 
