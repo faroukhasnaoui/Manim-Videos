@@ -75,6 +75,9 @@ Farouk.
     - `music = "intro"`: under the whole video. **Every introduction video of a series uses it**, because it is not a
       lesson. Its shorts have no music.
     - 1.1 and 1.2 have no music: they were already scheduled. Don't add the line to them, or they are mixed again.
+24. **Calendar reminders** (Farouk, 28 December 2026): each topic (playlist) has one file, `publishing/reminders/<topic>.ics`,
+    made by `tools/reminders.py`. `make schedule` updates it. When something comes up that he must do by hand later, add it as
+    `todo = ["..."]` to that video, run `make reminders`, commit, and tell him what changed. Keep it short: only what we talked about.
 
 ## 3. Voice and credits
 

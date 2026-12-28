@@ -70,7 +70,7 @@ RENDER_FLAGS = $(if $(S),-s $(S)) -q $(Q) --fallback $(FALLBACK) $(if $(OPEN),--
                $(VOICE_ARG) $(YES_ARG) $(VIDEO_ARG)
 
 .DEFAULT_GOAL := help
-.PHONY: schedule map tidy site help list check new script plan voice voice-auto tts status scene preview video main shorts thumbs \
+.PHONY: schedule reminders map tidy site help list check new script plan voice voice-auto tts status scene preview video main shorts thumbs \
         posts captions branding all clean
 
 help:
@@ -117,6 +117,7 @@ help:
 	@echo "    make scene SERIES=engmath EP=01 S=2   the same in another series"
 	@echo "    make preview EP=01 V=1.1   one of the [[videos]] of episode.toml (also: make main, make map)"
 	@echo "    make schedule EP=01 V=1.1  add it to the publishing calendar (publishing/PLAN.md)"
+	@echo "    make reminders EP=01       calendar file (.ics) with the YouTube tasks of this topic"
 	@echo "    make tidy EP=01            delete previews and tests, keep final videos and maps"
 	@echo "    make preview EP=01         whole episode in 480p (missing lines are silent)"
 	@echo ""
@@ -183,6 +184,9 @@ main: voice-auto
 
 # add a video, its shorts and posts to publishing/PLAN.md, after the last planned video
 # (START=2027-01-03 = not before this day)
+reminders:
+	@$(STUDIO) reminders $(WHICH)
+
 schedule:
 	@$(STUDIO) schedule $(WHICH) $(VIDEO_ARG) $(if $(START),--start "$(START)")
 

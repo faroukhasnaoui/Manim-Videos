@@ -1099,6 +1099,14 @@ def cmd_schedule(args):
     ep = pick_episode(args)
     pick_video(ep, args.video)
     calendar_plan.schedule(ep, args.start)
+    print()
+    cmd_reminders(args)
+
+
+def cmd_reminders(args):
+    """publishing/reminders/<topic>.ics: what to do by hand in YouTube Studio, day by day."""
+    import reminders
+    reminders.write(pick_episode(args))
 
 
 def cmd_publish(args):
@@ -1251,6 +1259,9 @@ def main():
     p.add_argument("--video", required=True, help="one of the [[videos]] of episode.toml: 1.0")
     p.add_argument("--open", action="store_true", help="show the picture when done")
     p.set_defaults(fn=cmd_map)
+
+    p = with_ep(sub.add_parser("reminders"))
+    p.set_defaults(fn=cmd_reminders)
 
     p = with_ep(sub.add_parser("schedule"))
     p.add_argument("--video", required=True, help="one of the [[videos]] of episode.toml: 1.0")
