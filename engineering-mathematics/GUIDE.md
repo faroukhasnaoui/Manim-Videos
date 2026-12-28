@@ -54,7 +54,7 @@ Scenes of a lesson:
 |---|---|
 | 0 | Why we need this topic, then the mind map |
 | 1, 2, ... | One section of the lesson each. It ends on the mind map: its branch lights up with its key rule, then a question leads to the next section |
-| last | The complete mind map as a summary, the exercises video, and the question that leads to the next lesson |
+| last | The complete mind map as a summary, the exercises video, the question that leads to the next lesson, then one natural line about the like button and subscribing (`HANDOFF.md`, rule 22) |
 
 ## Book references
 Put the exact section used in `book_refs` in `episode.toml`. It appears in the YouTube description.

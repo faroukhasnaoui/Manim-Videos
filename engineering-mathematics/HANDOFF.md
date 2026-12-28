@@ -62,6 +62,13 @@ Farouk.
     (`scenes/maps.py`).
 21. When you reach a video, replace "Section two", "in section five" and similar in its lines: s2_01, s2_18,
     s3_01, s3_15, s3_35, s4_01, s4_45, s5_01.
+22. **Every video from now on ends by mentioning the like button and the subscription, in a natural way** (Farouk, 28 December 2026).
+    - One or two short, calm sentences, linked to what the viewer just learned or to the next video. For example: "If this
+      video helped you understand decimals, hit the like button. And subscribe, so we can learn powers together in
+      the next video."
+    - Change the words in each video. No hype, no begging, no "smash the button", no "share and comment".
+    - It is its own voice line, the last one, after the question that leads to the next video. So it stays outside the
+      shorts. Small "Like" and "Subscribe" signs appear with it, with "next video: 1.x" (`self.like_subscribe()` in `scenes/arith.py`), and leave room for the end screen.
 
 ## 3. Voice and credits
 
@@ -86,7 +93,7 @@ Farouk.
   explanation, go to video one point two.") **and show `self.see("LCM", "1.2")`**, a small sign in the top right. Add
   the same place to `[[videos.cards]]`: `posts/youtube.md` then lists the info cards (at most 5) that he adds by hand
   in YouTube Studio. The YouTube API can't add cards. One spoken mention per video is enough.
-- The last voice line of a video says that the answer comes in the next video ("...we need factors and primes,
+- The voice line before the subscription (rule 22) says that the answer comes in the next video ("...we need factors and primes,
   which we will see in the next video.").
 - **Never say a result alone as its own sentence** ("...is five plus three. Eight."): it sounds unnatural.
   Join it: "which is eight", "which equals eight", "and we get eight", "that makes eight". Vary them.
@@ -114,7 +121,7 @@ Files: `engineering-mathematics/01-Arithmetic/`. Helpers are in `scenes/arith.py
 | 0 | Introduction: why we need arithmetic | s0_01 to s0_11 | video 1.0, approved, final made |
 | 1 | Integers | s1_01 to s1_65 | video 1.1, approved, final made |
 | 2 | Factors and primes | s2_01 to s2_47 | video 1.2, approved, final made |
-| 3 | Fractions, ratios and percentages | s3_01 to s3_60 | video 1.3, approved, final made |
+| 3 | Fractions, ratios and percentages | s3_01 to s3_61 | video 1.3, approved, final made |
 | 4 | Decimals | s4_01 to s4_49 | built, no edits requested yet |
 | 5 | Powers and roots | s5_01 to s5_48 | draft built before the plan, voiced; Farouk is reviewing it |
 | 6 | Standard form and accuracy | | to do |
