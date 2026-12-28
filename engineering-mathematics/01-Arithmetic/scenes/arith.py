@@ -137,6 +137,24 @@ REVISION = {
         ("Common mistakes", ACCENT, [r"\tfrac{1}{2} + \tfrac{1}{3} \neq \tfrac{2}{5}",
                                      r"+20\%,\text{ then } -20\%\text{: } 100 \to 96"]),
     ]),
+    4: ("Decimals", [
+        ("Place value", TARGET_COLOR, [r"3.125 = 3 + \tfrac{1}{10} + \tfrac{2}{100} + \tfrac{5}{1000}",
+                                       r"\text{each place is worth 10 times less}"]),
+        ("Compare", NUM_COLOR, [r"0.636\ldots > 0.625\text{, so } \tfrac{7}{11} > \tfrac{5}{8}",
+                                r"\text{digit by digit, from the left}"]),
+        ("Calculate", GOOD, [r"2.50 + 0.75 = 3.25\qquad 0.3 \times 0.2 = 0.06",
+                             r"1.2 \div 0.4 = 12 \div 4 = 3"]),
+        ("Round", PURPLE, [r"\pi \approx 3.14\;\;\text{(2 decimal places)}",
+                           r"0.004567 \approx 0.0046\;\;\text{(2 significant figures)}"]),
+        ("Stops or repeats?", TARGET_COLOR, [r"\tfrac{3}{8} = 0.375\qquad \tfrac{3}{11} = 0.\dot{2}\dot{7}",
+                                             r"\text{stops: only 2s and 5s in the denominator}"]),
+        ("Repeating to fraction", ORANGE, [r"100x - x = 27.\dot{2}\dot{7} - 0.\dot{2}\dot{7}",
+                                           r"99x = 27 \;\to\; x = \tfrac{27}{99} = \tfrac{3}{11}"]),
+        ("Real numbers", NUM_COLOR, [r"\text{rational: stops or repeats, like } \tfrac{3}{8}",
+                                     r"\text{irrational: } \sqrt{2},\; \pi,\; e"]),
+        ("Common mistakes", ACCENT, [r"0.45 > 0.398\;\;\text{(longer is not bigger)}",
+                                     r"2.446 \to 2.4,\;\text{ not } 2.45 \to 2.5"]),
+    ]),
 }
 
 

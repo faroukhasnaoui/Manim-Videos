@@ -1,6 +1,6 @@
 # 01 Arithmetic · Recording script
 
-**281 lines in total.** One line = one recording, in this order.
+**297 lines in total.** One line = one recording, in this order.
 Leave about 0.2 s of silence at the start and end of each take.
 Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 
@@ -200,30 +200,39 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s3_53** — We can now calculate with fractions. But which one is bigger, five eighths or seven elevenths? It is hard to see. To answer that quickly, we need decimals, which we will see in the next video.
 - [ ] **s3_61** — If this video helped you understand fractions, hit the like button. And subscribe, so we can learn decimals together in the next video.
 
-## Scene 4 · Decimals  (49 lines)
+## Scene 4 · Decimals  (65 lines)
 
-- [ ] **s4_01** — Section four. Decimals.
+- [ ] **s4_01** — Welcome to the Arithmetic series. Today, we are going to explain decimals.
+- [ ] **s4_50** — In the last video, we learned to calculate with fractions. In this video, we write them in another way, as decimals. It makes them easy to compare, to calculate with, and to round.
 - [ ] **s4_02** — We know place value: hundreds, tens, units. Each time we move one place to the right, the value is divided by ten.
 - [ ] **s4_03** — But why stop at the units? Go one more place to the right, and divide by ten again. Tenths. Then hundredths. Then thousandths.
 - [ ] **s4_04** — The decimal point separates the whole part from the small parts. So three point one two five is three units, one tenth, two hundredths, and five thousandths.
-- [ ] **s4_05** — On the number line, each new digit is like a zoom. Three point one two five is between three point one and three point two. Zoom in: it is between three point one two and three point one three. Zoom again: here it is.
+- [ ] **s4_05** — On the number line, each new digit works like a zoom. Three point one two five is somewhere between three point one and three point two. If we zoom in there, it is between three point one two and three point one three. And if we zoom in once more, we find it exactly in the middle.
+- [ ] **s4_51** — At the end of the last video, we asked which of two fractions is bigger. Now we can answer.
 - [ ] **s4_06** — Which one is bigger, five eighths or seven elevenths?
 - [ ] **s4_07** — A fraction is a division, so let's divide. Five divided by eight is zero point six two five.
 - [ ] **s4_08** — Seven divided by eleven is zero point six three six, and it goes on.
 - [ ] **s4_09** — Now compare the digits from the left. The first one is the same: six and six. The second one: two and three. Three is bigger, so seven elevenths is bigger.
 - [ ] **s4_10** — A common mistake: a longer decimal is not always bigger. Zero point four five is bigger than zero point three nine eight, because four tenths is more than three tenths.
 - [ ] **s4_11** — How do we find these digits by hand? Five is smaller than eight, so we write zero, and the point. Then, at each step, we add a zero to the remainder and divide.
-- [ ] **s4_12** — Fifty divided by eight is six, remainder two. Twenty divided by eight is two, remainder four. Forty divided by eight is five, remainder zero. We are finished.
+- [ ] **s4_12** — Fifty divided by eight is six, remainder two. Twenty divided by eight is two, remainder four. Forty divided by eight is five, and this time the remainder is zero, so the division stops, and five eighths is exactly zero point six two five.
 - [ ] **s4_13** — Going back is easy when the decimal stops. Zero point three seven five is three hundred seventy-five thousandths. Divide the top and the bottom by one hundred twenty-five, and we get three eighths.
+- [ ] **s4_52** — Now, let's calculate with decimals. To add or subtract, write the points in one column. Then tenths go with tenths, and hundredths go with hundredths.
+- [ ] **s4_53** — Two point five, plus zero point seven five. There are no hundredths in two point five, so we write a zero there. Then we add as usual, and we get three point two five.
+- [ ] **s4_54** — What is zero point three times zero point two? Many people say zero point six, because three times two is six. But this can't be right: we take only a small part of zero point three, so the answer must be smaller than zero point three.
+- [ ] **s4_55** — To find the right answer, let's write them as fractions: three tenths times two tenths. We multiply the tops, and we multiply the bottoms, which gives six hundredths, or zero point zero six.
+- [ ] **s4_56** — Here is the picture. Cut a square into one hundred small squares. Take three tenths of the width, and two tenths of the height. They share six small squares, out of one hundred.
+- [ ] **s4_57** — So here is the rule. Multiply without the points: three times two is six. Then count the digits after the points. One, and one, so the answer has two digits after the point.
+- [ ] **s4_58** — To divide, make the second number whole. For one point two divided by zero point four, multiply both numbers by ten. The value stays the same, like with equivalent fractions. So it is twelve divided by four, which is three.
 - [ ] **s4_14** — Some decimals are very long. So how many digits do we keep? There are two ways to round: decimal places, and significant figures.
 - [ ] **s4_15** — For decimal places, count the digits after the point. Then look at the next digit. If it is five or more, round up. If it is less than five, keep the digits as they are.
 - [ ] **s4_16** — Take pi: three point one four one five nine, and so on. To two decimal places, the next digit is one. So we get three point one four. To four decimal places, the next digit is nine. So we round up, and we get three point one four one six.
 - [ ] **s4_17** — For significant figures, start counting at the first digit that is not zero. The zeros before it only show the position.
 - [ ] **s4_18** — To two significant figures, we keep four and five. The next digit is six, so we round up, and we get zero point zero zero four six.
 - [ ] **s4_19** — It works for big numbers too. Forty-eight thousand, two hundred seventy-three, to two significant figures, is forty-eight thousand. The zeros keep the other digits in their place.
-- [ ] **s4_20** — And the zero at the end? Two point five and two point five zero are the same number. But for a measurement, the extra zero means more precision: we know the hundredths too.
+- [ ] **s4_20** — And what about a zero at the end? Two point five and two point five zero are the same number. But when we measure something, that zero gives us information. Two point five metres is measured to the nearest ten centimetres, but two point five zero metres is measured to the nearest centimetre, so it is more precise.
 - [ ] **s4_21** — One warning: never round twice. Two point four four six, to one decimal place, is two point four. If you round to two point four five first, and then again, you get two point five. That is wrong.
-- [ ] **s4_22** — We saw that five eighths stops, but seven elevenths goes on forever, with the same digits.
+- [ ] **s4_22** — We saw that five eighths stops after three digits. But seven elevenths goes on forever, and the same two digits come back again and again.
 - [ ] **s4_23** — Why do some fractions repeat forever?
 - [ ] **s4_24** — Let's divide one by seven, and watch the remainders. Ten divided by seven is one, remainder three. Thirty divided by seven is four, remainder two. Then six, four, five, and one again.
 - [ ] **s4_25** — We are back at the start. So the same digits must come again, forever: one, four, two, eight, five, seven.
@@ -243,14 +252,21 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s4_39** — Does every endless decimal repeat?
 - [ ] **s4_40** — Draw a square with sides of one. Now build a bigger square on its diagonal. It is made of four halves of the first square. So its area is two.
 - [ ] **s4_41** — So the diagonal is a number that, times itself, gives two. We call it the square root of two. It is one point four one four two one, and so on.
-- [ ] **s4_42** — Can it be a fraction, a over b? Then a times a would equal two times b times b.
-- [ ] **s4_43** — Open both sides into primes, and count the twos. In a times a, everything appears twice, so the number of twos is even. On the right, there is one extra two, so it is odd.
-- [ ] **s4_44** — But a number has only one list of primes. So this is impossible, and no fraction works. The square root of two never stops, and never repeats. We call it irrational.
-- [ ] **s4_45** — Two theorems are hiding here. The list of primes is the fundamental theorem of arithmetic, from section two. And the diagonal of the square is a first case of Pythagoras' theorem. We will study it in the lesson on trigonometry.
+- [ ] **s4_42** — Can the square root of two be a fraction, a over b? Let's suppose it can. First, multiply both sides by b. Then multiply each side by itself. The square root of two times itself is two, so we get two times b times b equals a times a.
+- [ ] **s4_43** — Now, let's count how many twos are inside each side. Take twelve, for example: it is made of two twos and a three. In twelve times twelve, everything comes twice, so there are four twos. It is the same for any number: times itself, the twos come in pairs, so their number is always even.
+- [ ] **s4_65** — So a times a has an even number of twos, and b times b too. But on the left, there is one more two in front, and an even number plus one is odd.
+- [ ] **s4_44** — The two sides are equal, so they are the same number. But a number can't have an odd and an even number of twos at the same time, because two is a prime, and every number is built from primes in only one way. This is the fundamental theorem of arithmetic. We explained it in video one point two, so if it's not clear, I recommend that you go back and watch it.
+- [ ] **s4_66** — So no fraction can be the square root of two. Its decimal never stops and never repeats, and we call it irrational.
 - [ ] **s4_46** — Pi is irrational too, and so is the number e, which we will meet later. We can never write all their digits, so in calculations we round them.
 - [ ] **s4_47** — Now we can see the whole family. Natural numbers, inside the integers, inside the rational numbers. Next to them, the irrational numbers. Together, they are the real numbers, and they fill the whole number line.
+- [ ] **s4_59** — Now, let's revise everything on one page. After the point come tenths, hundredths, and thousandths. To compare two decimals, start from the left.
+- [ ] **s4_60** — To add, write the points in one column. To multiply, count the digits after the points. And to round, look at the next digit: five or more, round up.
+- [ ] **s4_61** — A decimal stops when the denominator, in lowest terms, has only twos and fives. If it repeats, multiply by a power of ten, and subtract.
+- [ ] **s4_62** — Rational and irrational numbers together are the real numbers. And remember the common mistakes: a longer decimal is not always bigger, and never round twice.
+- [ ] **s4_63** — This map is also an image that you can download. The link is in the description.
 - [ ] **s4_48** — Back to our map. Remember: a decimal that stops or repeats is always a fraction. If it never stops and never repeats, it is irrational.
-- [ ] **s4_49** — We saw that repeated addition gives multiplication. But what does repeated multiplication give? To answer that, we need powers.
+- [ ] **s4_49** — We saw that repeated addition gives multiplication. But what does repeated multiplication give? To answer that, we need powers, which we will see in the next video.
+- [ ] **s4_64** — If decimals are clearer for you now, hit the like button. And if you want to continue with powers and roots, subscribe, and we will learn them together.
 
 ## Scene 5 · Powers  (48 lines)
 

@@ -585,6 +585,34 @@
   "done": true
  },
  {
+  "id": "engmath-1.4-video-0",
+  "video": "engmath-1.4",
+  "kind": "video",
+  "when": "2027-01-13T16:00",
+  "where": "YouTube",
+  "what": "Video 1.4 Decimals",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/video/Arithmetic-1.4-Decimals_1080p60.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/youtube_1280x720.png",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/video/Arithmetic-1.4-Decimals_1080p60.srt"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-page-1",
+  "video": "engmath-1.4",
+  "kind": "page",
+  "when": "2027-01-13T17:00",
+  "where": "Facebook",
+  "what": "Page post for 1.4 Decimals",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/youtube_1280x720.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/facebook.md (page post)",
+  "done": false
+ },
+ {
   "id": "engmath-1.2-short-10",
   "video": "engmath-1.2",
   "kind": "short",
@@ -624,6 +652,32 @@
   ],
   "text": "engineering-mathematics/01-Arithmetic/output/1.2-Factors-and-primes/posts/instagram.md and facebook.md (Short 3)",
   "done": true
+ },
+ {
+  "id": "engmath-1.4-linkedin-2",
+  "video": "engmath-1.4",
+  "kind": "linkedin",
+  "when": "2027-01-14T09:00",
+  "where": "LinkedIn",
+  "what": "Post for 1.4 Decimals",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short1-compare-fractions.mp4"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/linkedin.md",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-map-3",
+  "video": "engmath-1.4",
+  "kind": "map",
+  "when": "2027-01-14T12:00",
+  "where": "Instagram + Facebook",
+  "what": "Revision map of 1.4 Decimals",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/Arithmetic-1.4-map.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md (map post)",
+  "done": false
  },
  {
   "id": "engmath-1.2-short-13",
@@ -993,5 +1047,251 @@
   ],
   "text": "engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/instagram.md and facebook.md (Short 6)",
   "done": true
+ },
+ {
+  "id": "engmath-1.4-short-4",
+  "video": "engmath-1.4",
+  "kind": "short",
+  "when": "2027-01-23T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 1 of 1.4 Decimals: compare fractions",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short1-compare-fractions.mp4"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 1) and x.md (Post 1)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-tiktok-5",
+  "video": "engmath-1.4",
+  "kind": "tiktok",
+  "when": "2027-01-23T19:00",
+  "where": "TikTok",
+  "what": "Short 1 of 1.4 Decimals: compare fractions",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short1-compare-fractions.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 1)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-reels-6",
+  "video": "engmath-1.4",
+  "kind": "reels",
+  "when": "2027-01-23T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 1 of 1.4 Decimals: compare fractions",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short1-compare-fractions.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 1)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-short-7",
+  "video": "engmath-1.4",
+  "kind": "short",
+  "when": "2027-01-24T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 2 of 1.4 Decimals: small product",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short2-small-product.mp4"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 2) and x.md (Post 2)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-tiktok-8",
+  "video": "engmath-1.4",
+  "kind": "tiktok",
+  "when": "2027-01-24T19:00",
+  "where": "TikTok",
+  "what": "Short 2 of 1.4 Decimals: small product",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short2-small-product.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 2)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-reels-9",
+  "video": "engmath-1.4",
+  "kind": "reels",
+  "when": "2027-01-24T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 2 of 1.4 Decimals: small product",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short2-small-product.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 2)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-short-10",
+  "video": "engmath-1.4",
+  "kind": "short",
+  "when": "2027-01-25T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 3 of 1.4 Decimals: why decimals repeat",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short3-why-decimals-repeat.mp4"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 3) and x.md (Post 3)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-tiktok-11",
+  "video": "engmath-1.4",
+  "kind": "tiktok",
+  "when": "2027-01-25T19:00",
+  "where": "TikTok",
+  "what": "Short 3 of 1.4 Decimals: why decimals repeat",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short3-why-decimals-repeat.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 3)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-reels-12",
+  "video": "engmath-1.4",
+  "kind": "reels",
+  "when": "2027-01-25T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 3 of 1.4 Decimals: why decimals repeat",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short3-why-decimals-repeat.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 3)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-short-13",
+  "video": "engmath-1.4",
+  "kind": "short",
+  "when": "2027-01-26T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 4 of 1.4 Decimals: repeating to fraction",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short4-repeating-to-fraction.mp4"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 4) and x.md (Post 4)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-tiktok-14",
+  "video": "engmath-1.4",
+  "kind": "tiktok",
+  "when": "2027-01-26T19:00",
+  "where": "TikTok",
+  "what": "Short 4 of 1.4 Decimals: repeating to fraction",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short4-repeating-to-fraction.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 4)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-reels-15",
+  "video": "engmath-1.4",
+  "kind": "reels",
+  "when": "2027-01-26T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 4 of 1.4 Decimals: repeating to fraction",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short4-repeating-to-fraction.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 4)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-short-16",
+  "video": "engmath-1.4",
+  "kind": "short",
+  "when": "2027-01-27T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 5 of 1.4 Decimals: nines",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short5-nines.mp4"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 5) and x.md (Post 5)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-tiktok-17",
+  "video": "engmath-1.4",
+  "kind": "tiktok",
+  "when": "2027-01-27T19:00",
+  "where": "TikTok",
+  "what": "Short 5 of 1.4 Decimals: nines",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short5-nines.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 5)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-reels-18",
+  "video": "engmath-1.4",
+  "kind": "reels",
+  "when": "2027-01-27T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 5 of 1.4 Decimals: nines",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short5-nines.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 5)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-short-19",
+  "video": "engmath-1.4",
+  "kind": "short",
+  "when": "2027-01-28T18:00",
+  "where": "YouTube Shorts + X",
+  "what": "Short 6 of 1.4 Decimals: irrational",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short6-irrational.mp4"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 6) and x.md (Post 6)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-tiktok-20",
+  "video": "engmath-1.4",
+  "kind": "tiktok",
+  "when": "2027-01-28T19:00",
+  "where": "TikTok",
+  "what": "Short 6 of 1.4 Decimals: irrational",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short6-irrational.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 6)",
+  "done": false
+ },
+ {
+  "id": "engmath-1.4-reels-21",
+  "video": "engmath-1.4",
+  "kind": "reels",
+  "when": "2027-01-28T20:00",
+  "where": "Instagram + Facebook Reels",
+  "what": "Short 6 of 1.4 Decimals: irrational",
+  "files": [
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short6-irrational.mp4",
+   "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png"
+  ],
+  "text": "engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 6)",
+  "done": false
  }
 ]

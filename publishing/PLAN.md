@@ -3,9 +3,9 @@
 Made by `make schedule`. Tick `[x]` what is published: your ticks are kept when new videos are added.
 All times are your computer's local time.
 
-- **Last video planned:** 1.3 Fractions, ratios and percentages, Sunday 10 January 2027
-- **Last post planned:** Friday 22 January 2027
-- **Still to publish:** 0 of 73 posts
+- **Last video planned:** 1.4 Decimals, Wednesday 13 January 2027
+- **Last post planned:** Thursday 28 January 2027
+- **Still to publish:** 22 of 95 posts
 
 ## Why this order
 
@@ -215,6 +215,14 @@ All times are your computer's local time.
 
 ### Wednesday 13 January 2027
 
+- [ ] **16:00 · YouTube** · Video 1.4 Decimals <!-- engmath-1.4-video-0 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/video/Arithmetic-1.4-Decimals_1080p60.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/youtube_1280x720.png`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/video/Arithmetic-1.4-Decimals_1080p60.srt`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md`
+- [ ] **17:00 · Facebook** · Page post for 1.4 Decimals <!-- engmath-1.4-page-1 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/youtube_1280x720.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/facebook.md (page post)`
 - [x] **18:00 · YouTube Shorts + X** · Short 3 of 1.2 Factors and primes: one is not prime <!-- engmath-1.2-short-10 -->
   - file: `engineering-mathematics/01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short3-one-is-not-prime.mp4`
   - text: `engineering-mathematics/01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 3) and x.md (Post 3)`
@@ -229,6 +237,12 @@ All times are your computer's local time.
 
 ### Thursday 14 January 2027
 
+- [ ] **09:00 · LinkedIn** · Post for 1.4 Decimals <!-- engmath-1.4-linkedin-2 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short1-compare-fractions.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/linkedin.md`
+- [ ] **12:00 · Instagram + Facebook** · Revision map of 1.4 Decimals <!-- engmath-1.4-map-3 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/Arithmetic-1.4-map.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md (map post)`
 - [x] **18:00 · YouTube Shorts + X** · Short 4 of 1.2 Factors and primes: hcf <!-- engmath-1.2-short-13 -->
   - file: `engineering-mathematics/01-Arithmetic/output/1.2-Factors-and-primes/shorts/Arithmetic-1.2-short4-hcf.mp4`
   - text: `engineering-mathematics/01-Arithmetic/output/1.2-Factors-and-primes/posts/youtube.md (Short 4) and x.md (Post 4)`
@@ -352,3 +366,87 @@ All times are your computer's local time.
   - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short6-percent-trap.mp4`
   - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/instagram.md and facebook.md (Short 6)`
+
+### Saturday 23 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 1 of 1.4 Decimals: compare fractions <!-- engmath-1.4-short-4 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short1-compare-fractions.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 1) and x.md (Post 1)`
+- [ ] **19:00 · TikTok** · Short 1 of 1.4 Decimals: compare fractions <!-- engmath-1.4-tiktok-5 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short1-compare-fractions.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 1)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 1 of 1.4 Decimals: compare fractions <!-- engmath-1.4-reels-6 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short1-compare-fractions.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 1)`
+
+### Sunday 24 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 2 of 1.4 Decimals: small product <!-- engmath-1.4-short-7 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short2-small-product.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 2) and x.md (Post 2)`
+- [ ] **19:00 · TikTok** · Short 2 of 1.4 Decimals: small product <!-- engmath-1.4-tiktok-8 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short2-small-product.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 2)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 2 of 1.4 Decimals: small product <!-- engmath-1.4-reels-9 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short2-small-product.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 2)`
+
+### Monday 25 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 3 of 1.4 Decimals: why decimals repeat <!-- engmath-1.4-short-10 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short3-why-decimals-repeat.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 3) and x.md (Post 3)`
+- [ ] **19:00 · TikTok** · Short 3 of 1.4 Decimals: why decimals repeat <!-- engmath-1.4-tiktok-11 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short3-why-decimals-repeat.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 3)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 3 of 1.4 Decimals: why decimals repeat <!-- engmath-1.4-reels-12 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short3-why-decimals-repeat.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 3)`
+
+### Tuesday 26 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 4 of 1.4 Decimals: repeating to fraction <!-- engmath-1.4-short-13 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short4-repeating-to-fraction.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 4) and x.md (Post 4)`
+- [ ] **19:00 · TikTok** · Short 4 of 1.4 Decimals: repeating to fraction <!-- engmath-1.4-tiktok-14 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short4-repeating-to-fraction.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 4)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 4 of 1.4 Decimals: repeating to fraction <!-- engmath-1.4-reels-15 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short4-repeating-to-fraction.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 4)`
+
+### Wednesday 27 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 5 of 1.4 Decimals: nines <!-- engmath-1.4-short-16 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short5-nines.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 5) and x.md (Post 5)`
+- [ ] **19:00 · TikTok** · Short 5 of 1.4 Decimals: nines <!-- engmath-1.4-tiktok-17 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short5-nines.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 5)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 5 of 1.4 Decimals: nines <!-- engmath-1.4-reels-18 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short5-nines.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 5)`
+
+### Thursday 28 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 6 of 1.4 Decimals: irrational <!-- engmath-1.4-short-19 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short6-irrational.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/youtube.md (Short 6) and x.md (Post 6)`
+- [ ] **19:00 · TikTok** · Short 6 of 1.4 Decimals: irrational <!-- engmath-1.4-tiktok-20 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short6-irrational.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/tiktok.md (Short 6)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 6 of 1.4 Decimals: irrational <!-- engmath-1.4-reels-21 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short6-irrational.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 6)`

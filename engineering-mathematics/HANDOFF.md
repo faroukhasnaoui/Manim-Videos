@@ -61,7 +61,7 @@ Farouk.
     screen). The map's content is `REVISION` in `scenes/arith.py`, used by the scene and by the students' PNG
     (`scenes/maps.py`).
 21. When you reach a video, replace "Section two", "in section five" and similar in its lines: s2_01, s2_18,
-    s3_01, s3_15, s3_35, s4_01, s4_45, s5_01.
+    s3_01, s3_15, s3_35, s4_01, s5_01.
 22. **Every video from now on ends by mentioning the like button and the subscription, in a natural way** (Farouk, 28 December 2026).
     - One or two short, calm sentences, linked to what the viewer just learned or to the next video. For example: "If this
       video helped you understand decimals, hit the like button. And subscribe, so we can learn powers together in
@@ -107,6 +107,12 @@ Farouk.
 - **Never say a result alone as its own sentence** ("...is five plus three. Eight."): it sounds unnatural.
   Join it: "which is eight", "which equals eight", "and we get eight", "that makes eight". Vary them.
   Fixed in sections 1 to 5. All 261 lines of sections 0 to 5 have v4 audio (27 December).
+- **Sound like a teacher who explains, not like AI** (Farouk, 28 December 2026). Connect the sentences ("so", "because", "and this
+  time"), and finish the thought: after "that can't be right", say why. No show-off endings ("Zoom again: here it is.", "We are
+  finished."). In a proof, show every step on the screen, with a small number example.
+- **Name a theorem at the moment it is used, as the reason ("..., because ... This is the fundamental theorem of arithmetic. We
+  explained it in video one point two, so if it's not clear, go back and watch it.")**, never in a separate part after the
+  explanation is finished. Something for a later series gets at most a small note on the screen.
 - Speed: `tempo = 1.1` in `series.toml` (Farouk's choice) is applied on the computer, so changing it is free.
 
 **Decision of 27 December 2026.** Farouk didn't like `eleven_multilingual_v2`. He will try his clone
@@ -131,7 +137,7 @@ Files: `engineering-mathematics/01-Arithmetic/`. Helpers are in `scenes/arith.py
 | 1 | Integers | s1_01 to s1_65 | video 1.1, approved, final made |
 | 2 | Factors and primes | s2_01 to s2_47 | video 1.2, approved, final made |
 | 3 | Fractions, ratios and percentages | s3_01 to s3_61 | video 1.3, approved, final made |
-| 4 | Decimals | s4_01 to s4_49 | built, no edits requested yet |
+| 4 | Decimals | s4_01 to s4_66 (no s4_45) | video 1.4, approved, final made |
 | 5 | Powers and roots | s5_01 to s5_48 | draft built before the plan, voiced; Farouk is reviewing it |
 | 6 | Standard form and accuracy | | to do |
 | 7 | Number systems | | to do |
