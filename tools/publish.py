@@ -260,7 +260,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     path.write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
 
-def make_shorts(ep, cfg, main, entries, total, probe):
+def make_shorts(ep, cfg, main, clips, entries, total, probe):
+    import music
+    how = music.mode(ep.video)      # the main video has music: take the voice from the scene clips instead
     shorts = cfg["shorts"]
     out_dir = ep.output_dir / "shorts"
     if not shorts:
@@ -305,10 +307,20 @@ def make_shorts(ep, cfg, main, entries, total, probe):
                   f"[bg][v]overlay=0:{top}:shortest=1[a];[a][1:v]overlay=0:0[b];"
                   f"[b]ass=captions.ass,fade=t=in:st=0:d=0.25,"
                   f"fade=t=out:st={dur - 0.35:.2f}:d=0.35[out]")
+            fades = f"afade=t=in:d=0.15,afade=t=out:st={dur - 0.4:.2f}:d=0.4"
+            sound, audio = [], "0:a?"
+            if how:
+                (tmp / "clips.txt").write_text("".join(f"file '{c.resolve().as_posix()}'\n" for c in clips))
+                sound = ["-ss", f"{t0:.3f}", "-to", f"{t1:.3f}", "-f", "concat", "-safe", "0", "-i", "clips.txt"]
+                fc += f";[2:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{dur:.3f},{fades}"
+                if how == "lesson":
+                    sound += ["-i", str(music.short_bed(dur, tmp / "bed.wav"))]
+                    fc += "[voice];[voice][3:a]amix=inputs=2:duration=first:normalize=0"
+                fc, audio = fc + "[sound]", "[sound]"
             cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
                    "-ss", f"{t0:.3f}", "-to", f"{t1:.3f}", "-i", str(main.resolve()),
-                   "-i", "overlay.png", "-filter_complex", fc, "-map", "[out]", "-map", "0:a?",
-                   "-af", f"afade=t=in:d=0.15,afade=t=out:st={dur - 0.4:.2f}:d=0.4",
+                   "-i", "overlay.png", *sound, "-filter_complex", fc, "-map", "[out]", "-map", audio,
+                   *([] if how else ["-af", fades]),
                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out.resolve())]
             r = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True)
@@ -586,7 +598,7 @@ def publish(ep, scenes, main, clips, probe, steps=("captions", "shorts", "thumbs
     write_srt(entries, srt)
     write_transcript(entries, srt.with_name(srt.stem + "_transcript.txt"))
     print(f"  captions + transcript: {srt.relative_to(ROOT)} ({len(entries)} lines)")
-    shorts = make_shorts(ep, cfg, main, entries, total, probe) if "shorts" in steps else []
+    shorts = make_shorts(ep, cfg, main, clips, entries, total, probe) if "shorts" in steps else []
     if "shorts" not in steps:          # posts still need the list of existing shorts
         for k, s in enumerate(cfg["shorts"], 1):
             name = re.sub(r"[^\w-]+", "-", s.get("name", f"short{k}")).strip("-")

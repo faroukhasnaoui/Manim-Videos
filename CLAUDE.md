@@ -42,6 +42,7 @@ Manim-Videos/
                          loudness → speed-up (SPEED, default 1.2x) → soft 10/30 ms fades (no clicks)
     noise_profile.py     Audacity-style noise reduction learned from common/roomtone.mp3
     roomtone.py          optional quiet bed under the whole video (OFF by default: ROOMTONE=0)
+    music.py             our own background music; `music = "lesson"` or `"intro"` in a `[[videos]]` block
     elevenlabs.py        ElevenLabs requests; only `make tts` uses it
     publish.py           captions (.srt), shorts (ffmpeg crop + overlay + burned captions),
                          thumbnails, posts for every platform, PUBLISH.md checklist

@@ -980,6 +980,7 @@ def build_main(ep, scenes, quality, fallback, args, partial=False, reuse=False, 
 
     The joined scenes are kept as a hidden raw file next to the video, so changing only
     the room tone (common/roomtone.mp3, ROOMTONE, ROOMTONE_DB) remixes without re-rendering."""
+    import music
     import roomtone
     src = VoiceSource(ep, args.voice, args.model).prepare()
     voice = src.key(scenes)
@@ -989,7 +990,7 @@ def build_main(ep, scenes, quality, fallback, args, partial=False, reuse=False, 
     stamp = out.with_name(f".{out.stem}.roomtone")
     clips = [ep.media_dir / "videos" / f.stem / QUALITY[quality] / f"{c}.mp4"
              for _, f, classes, _ in scenes for c in classes]
-    key = roomtone.key(src.dir)
+    key = roomtone.key(src.dir) + music.key(ep.video)
     # the clips must have the same voice too: captions and shorts take their timing from them
     clip_keys = [src.key([s]) for s in scenes for _ in s[2]]
     have_clips = all(c.exists() and made_with(c) == k for c, k in zip(clips, clip_keys))
@@ -1007,9 +1008,12 @@ def build_main(ep, scenes, quality, fallback, args, partial=False, reuse=False, 
         confirm("Replace it?", args, "Replacing a final video made with another voice")
     started = time.time()
     if reuse_raw:
-        print("Scenes unchanged, only redoing the room tone")
+        print("Scenes unchanged, only redoing the room tone and the music")
     else:
-        clips = render(ep, scenes, quality, fallback, src)
+        if reuse and have_clips and all(up_to_date(c, ep, src.dir) for c in clips):
+            print("Scenes unchanged, joining the clips that are already rendered")
+        else:
+            clips = render(ep, scenes, quality, fallback, src)
         out.parent.mkdir(parents=True, exist_ok=True)
         voice_stamp(raw).write_text("unfinished")
         lst = out.parent / ".concat.txt"
@@ -1025,6 +1029,8 @@ def build_main(ep, scenes, quality, fallback, args, partial=False, reuse=False, 
         voice_stamp(raw).write_text(voice)
     voice_stamp(out).write_text("unfinished")
     print(roomtone.apply(raw, out, src.dir))
+    if music.mode(ep.video):
+        print(music.apply(out, music.mode(ep.video)))
     stamp.write_text(key)
     voice_stamp(out).write_text(voice)
     print(f"\nVideo: {out.relative_to(ROOT)}  ({fmt_s(probe_duration(out))} long, "
