@@ -33,7 +33,6 @@ title  = "Introduction"
 scenes = "0"
 map    = "Map0"
 music  = "intro"    # under the whole video (tools/music.py)
-todo   = ["Check that the old 1.0 is deleted or private"]   # extra line in its calendar reminder
 youtube_url   = "https://youtu.be/VgEsAoZBb5c"
 youtube_title = "Arithmetic from Zero: What You Will Learn | Arithmetic 1.0"
 hook    = "Everything in engineering mathematics is built on arithmetic. This series explains it from zero."
