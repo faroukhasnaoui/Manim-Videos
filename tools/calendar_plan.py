@@ -32,9 +32,29 @@ def load():
     return items
 
 
-def schedule(ep, start=None):
+def settings():
     ch = tomllib.loads((ROOT / "channel.toml").read_text(encoding="utf-8"))
-    cfg = {**DEFAULTS, **ch.get("publishing", {})}
+    return {**DEFAULTS, **ch.get("publishing", {})}
+
+
+def next_slot(items, cfg, first):
+    """The first free day and hour for a new video: a video day, after the last planned video."""
+    days = [i["when"][:10] for i in items if i["kind"] == "video"]
+    slots = {DAYS.index(d): t for d, t in cfg["video_slots"].items()}
+    d = max([first] + [date.fromisoformat(x) + timedelta(days=1) for x in days])
+    while d.weekday() not in slots:
+        d += timedelta(days=1)
+    return datetime.combine(d, time.fromisoformat(slots[d.weekday()]))
+
+
+def save(items):
+    PLAN.parent.mkdir(exist_ok=True)
+    PLAN.write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_page(items)
+
+
+def schedule(ep, start=None):
+    cfg = settings()
     v, key = ep.video, f"{ep.series.alias}-{ep.video['number']}"
     out = ep.output_dir
     main = next(iter(sorted(out.glob("video/*_1080p60.mp4"))), None)
@@ -59,15 +79,13 @@ def schedule(ep, start=None):
 
     # ---- the day of the video: after the last planned one, or together with it
     mains = sorted((i for i in items if i["kind"] == "video"), key=lambda i: i["when"])
-    slots = {DAYS.index(d): t for d, t in cfg["video_slots"].items()}
     partner = next((i for i in mains if i["video"] == f"{ep.series.alias}-{v.get('same_day_as')}"), None)
     if partner:
         when = (datetime.fromisoformat(partner["when"]) + timedelta(minutes=30)).isoformat(timespec="minutes")
         d = date.fromisoformat(when[:10])
     else:
-        d = max(first, date.fromisoformat(mains[-1]["when"][:10]) + timedelta(days=1)) if mains else first
-        d = free(d, "video", slots)
-        when = at(d, slots[d.weekday()])
+        when = next_slot(items, cfg, first).isoformat(timespec="minutes")
+        d = date.fromisoformat(when[:10])
 
     rel = lambda p: p.relative_to(ROOT).as_posix()
     name, posts = f"{v['number']} {v['title']}", rel(out / "posts")
@@ -99,9 +117,7 @@ def schedule(ep, start=None):
             f"{posts}/instagram.md and facebook.md (Short {k})")
 
     items.sort(key=lambda i: i["when"])
-    PLAN.parent.mkdir(exist_ok=True)
-    PLAN.write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    write_page(items)
+    save(items)
     print(f"{name}: video on {when.replace('T', ' at ')}, last short on {sd}.\nCalendar: {rel(PAGE)}")
 
 

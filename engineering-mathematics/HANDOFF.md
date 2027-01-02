@@ -78,6 +78,9 @@ Farouk.
 24. **Calendar reminders** (Farouk, 28 December 2026): each topic (playlist) has one file, `publishing/reminders/<topic>.ics`,
     made by `tools/reminders.py`. `make schedule` updates it. When something comes up that he must do by hand later, add it as
     `todo = ["..."]` to that video, run `make reminders`, commit, and tell him what changed. Keep it short: only what we talked about.
+    The first event is the **next thing to post** (Farouk, 2 January 2027): the soonest post not ticked in `PLAN.md`, or the next free
+    video day when everything is ticked. Only this one rings 3 days before. So when he stops at a posting limit and says what is
+    left, leave those posts unticked, tick the others, run `make reminders`, and tell him the date and to import the file again.
 
 ## 3. Voice and credits
 
