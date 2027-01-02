@@ -40,3 +40,7 @@ class Map3(MapPage):
 
 class Map4(MapPage):
     video = 4
+
+
+class Map5(MapPage):
+    video = 5

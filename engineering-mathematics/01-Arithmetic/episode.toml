@@ -248,6 +248,58 @@ teaser = "Every number is built from primes"
 number = "1.5"
 title  = "Powers and roots"
 scenes = "5"
+map    = "Map5"
+music  = "lesson"
+youtube_url   = ""
+youtube_title = "Powers and Roots: Can Paper Reach the Moon? | Arithmetic 1.5"
+hook    = "Can a folded sheet of paper reach the Moon? And why is 2⁰ equal to 1? Powers and roots from zero, with the reason behind every law."
+summary = """
+Powers and roots, explained step by step: what a power is, the laws of powers by counting, zero and negative powers, the
+order of operations, square and cube roots, powers with a fraction, surds, and an engineering example with a resistor.
+"""
+key_points = [
+  "What a power is, and how fast powers grow",
+  "The laws of powers, found by counting the 2s",
+  "Why (3 + 4)² is not 3² + 4²",
+  "Why 2⁰ is 1, and what a negative power means",
+  "The difference between −3² and (−3)²",
+  "Roots, powers with a fraction, and how to simplify √50",
+]
+hashtags = ["powers", "learnmath"]
+tags     = ["powers and roots", "laws of exponents", "laws of indices", "exponents", "power of zero", "negative powers", "fractional powers", "square root", "cube root", "surds", "simplify surds", "arithmetic", "engineering mathematics"]
+
+[videos.thumbnail]
+title    = "TO THE MOON?"
+subtitle = "Powers and roots, explained"
+formula  = '2^{42}'
+badge    = "Arithmetic 1.5"
+frame    = 91.2         # the four piles of paper, all visible
+
+[videos.chapters]        # first voice line of each chapter
+s5_01 = "Introduction"
+s5_02 = "What is a power?"
+s5_50 = "Can paper reach the Moon?"
+s5_11 = "The laws of powers"
+s5_18 = "Why (3+4)² is not 3² + 4²"
+s5_22 = "Zero and negative powers"
+s5_28 = "Order of operations, and −3²"
+s5_31 = "Square roots and cube roots"
+s5_37 = "Powers with a fraction"
+s5_41 = "Surds: simplifying √50"
+s5_44 = "Example: power in a resistor"
+s5_54 = "Revision map"
+
+[[videos.cards]]
+line   = "s5_28"
+at     = 0.05
+video  = "1.1"
+teaser = "The order of operations"
+
+[[videos.cards]]
+line   = "s5_42"
+at     = 0.1
+video  = "1.4"
+teaser = "Why root 2 is not a fraction"
 
 [chapters]
 0 = "Why we need arithmetic"
@@ -445,27 +497,39 @@ name  = "paper-to-the-moon"
 title = "Fold paper 42 times: the Moon?"
 from  = "s5_06"
 to    = "s5_10"
+caption = "One sheet is only 0.1 mm thick. But every fold doubles it."
+
+[[shorts]]
+name  = "add-the-powers"
+title = "Why do we add the powers?"
+from  = "s5_51"
+to    = "s5_52"
+caption = "Don't memorize the law. Count how many 2s you have."
 
 [[shorts]]
 name  = "square-of-a-sum"
-title = "Is (3+4)² = 3² + 4²?"
+title = "(3+4)² = 3²+4²?"
 from  = "s5_18"
 to    = "s5_21"
+caption = "One square, cut in four pieces, shows what is missing."
 
 [[shorts]]
 name  = "power-zero"
-title = "Why is 2⁰ equal to 1?"
+title = "Why is 2⁰ = 1?"
 from  = "s5_22"
 to    = "s5_26"
+caption = "Follow the pattern, one step at a time, and it can only be 1. Then keep going below zero."
 
 [[shorts]]
 name  = "minus-three-squared"
 title = "−3² or (−3)²?"
 from  = "s5_29"
 to    = "s5_30"
+caption = "One pair of brackets changes the sign of the answer."
 
 [[shorts]]
 name  = "power-one-half"
 title = "What is 9 to the power 1/2?"
 from  = "s5_37"
 to    = "s5_39"
+caption = "You can't write 9 half a time. But one law of powers gives the answer."

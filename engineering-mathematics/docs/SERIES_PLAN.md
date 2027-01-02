@@ -38,7 +38,7 @@ One 40 to 60 minute lesson is too long, so a topic is published as several short
 | 1.2 | Factors and primes | 2 | [x] | [x] |
 | 1.3 | Fractions, ratios and percentages | 3 | [x] | [x] |
 | 1.4 | Decimals | 4 | [x] | [x] |
-| 1.5 | Powers and roots | 5 | [ ] | [ ] |
+| 1.5 | Powers and roots | 5 | [x] | [x] |
 | 1.6 | Standard form and accuracy | 6 | [ ] | [ ] |
 | 1.7 | Number systems, and the final summary | 7, 8 | [ ] | [ ] |
 | 1.8 | Exercises | Ep02 | [ ] | [ ] |

@@ -155,6 +155,16 @@ REVISION = {
         ("Common mistakes", ACCENT, [r"0.45 > 0.398\;\;\text{(longer is not bigger)}",
                                      r"2.446 \to 2.4,\;\text{ not } 2.45 \to 2.5"]),
     ]),
+    5: ("Powers\nand roots", [
+        ("Power", TARGET_COLOR, [r"2^4 = 2 \cdot 2 \cdot 2 \cdot 2 = 16", r"2 \text{: base},\;\; 4 \text{: power}"]),
+        ("Same base", NUM_COLOR, [r"2^3 \times 2^2 = 2^5\qquad 2^5 \div 2^3 = 2^2", r"(2^3)^2 = 2^{3 \times 2} = 2^6"]),
+        ("Same power", GOOD, [r"2^2 \times 3^2 = (2 \times 3)^2 = 36", r"(3 + 4)^2 \neq 3^2 + 4^2"]),
+        ("Zero and negative powers", PURPLE, [r"2^0 = 1", r"5^{-2} = \tfrac{1}{5^2} = \tfrac{1}{25}"]),
+        ("Roots", TARGET_COLOR, [r"\sqrt{25} = 5\;\text{ because } 5^2 = 25", r"\sqrt[3]{8} = 2\;\text{ because } 2^3 = 8"]),
+        ("Powers with a fraction", ORANGE, [r"9^{\frac{1}{2}} = \sqrt{9} = 3", r"8^{\frac{2}{3}} = (\sqrt[3]{8})^2 = 2^2 = 4"]),
+        ("Surds", NUM_COLOR, [r"\sqrt{50} = \sqrt{25} \times \sqrt{2} = 5\sqrt{2}", r"\sqrt{9 + 16} = 5,\;\text{ not } 3 + 4"]),
+        ("Common mistakes", ACCENT, [r"-3^2 = -9\;\text{ but }\; (-3)^2 = 9", r"2^3 \times 2^4 = 2^7,\;\text{ not } 4^7"]),
+    ]),
 }
 
 

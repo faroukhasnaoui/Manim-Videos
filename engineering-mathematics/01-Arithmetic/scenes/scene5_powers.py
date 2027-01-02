@@ -43,25 +43,46 @@ class Powers(Lesson, VoiceoverScene):
         self.camera.background_color = BG
         self.set_speech_service(RecordedVoice())
         self.header = section_header("5 · Powers and roots")
+        self.intro()
         self.meaning()
         self.paper()
         self.laws()
         self.square_of_sum()
         self.zero_and_negative()
+        self.example()
         self.order()
         self.roots()
         self.half_power()
         self.surds()
         self.resistor()
+        self.revision()
         self.recap()
+
+    # ==================================================================== welcome, and the last video
+    def intro(self):
+        series = Text("Arithmetic 1.5", font_size=44, color=MUTED).move_to([0, 1.3, 0])
+        title = Text("Powers and roots", font_size=84, weight=BOLD, color=PURPLE).move_to([0, -0.2, 0])
+        with self.voiceover(file="s5_01", text="Welcome to the Arithmetic series. Today, we are going to explain powers and "
+                            "roots.") as tracker:
+            self.play(FadeIn(series), run_time=tracker.duration * 0.2)
+            self.wait(tracker.duration * 0.4)
+            self.play(FadeIn(title, scale=0.9), run_time=tracker.duration * 0.25)
+        self.play(FadeOut(title), FadeOut(series), FadeIn(self.header), run_time=0.5)
+
+        last = node("last video: Decimals", ACCENT, 6.4, 1.0, 38).move_to([0, 2.0, 0])
+        e = VGroup(tex(r"2 + 2 + 2 + 2", "=", r"4 \times 2", size=84, colors={2: GOOD}),
+                   tex(r"2 \times 2 \times 2 \times 2", "=", r"\;?", size=84, colors={2: PURPLE})).arrange(DOWN, buff=0.9).move_to([0, -0.9, 0])
+        with self.voiceover(file="s5_49", text="We finished the last video with a question. Repeated addition gives multiplication, so what "
+                            "does repeated multiplication give? In this video, we are going to answer it.") as tracker:
+            self.play(FadeIn(last), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.16)
+            self.play(FadeIn(e[0]), run_time=tracker.duration * 0.12)
+            self.wait(tracker.duration * 0.12)
+            self.play(FadeIn(e[1]), run_time=tracker.duration * 0.12)
+        self.wipe()
 
     # ==================================================================== what a power is
     def meaning(self):
-        title = Text("5  Powers and roots", font_size=84, weight=BOLD, color=PURPLE)
-        with self.voiceover(file="s5_01", text="Section five. Powers and roots.") as tracker:
-            self.play(FadeIn(title, scale=0.9), run_time=tracker.duration * 0.8)
-        self.play(FadeOut(title), FadeIn(self.header), run_time=0.5)
-
         e = tex(r"2 \times 2 \times 2 \times 2", "=", "2", "^{4}", "=", "16", size=110, colors={2: NUM_COLOR, 3: PURPLE, 5: TARGET_COLOR})
         e.move_to([0, 0.8, 0])
         with self.voiceover(file="s5_02", text="Repeated multiplication gives a power. Two times two times two times two is "
@@ -78,8 +99,9 @@ class Powers(Lesson, VoiceoverScene):
             .arrange(DOWN, buff=0.2).move_to([4.2, 0.9, 0])
         ab = Arrow(lb.get_right(), [p[0].get_left()[0], -0.2, 0], buff=0.2, color=NUM_COLOR)
         ap = Arrow([lp.get_left()[0], p[1].get_y(), 0], p[1].get_right(), buff=0.2, color=PURPLE)
-        with self.voiceover(file="s5_03", text="The big number is the base. It is the number we multiply. The small number is the power, also "
-                            "called the index, or the exponent. It says how many times the base appears.") as tracker:
+        with self.voiceover(file="s5_03", text="The big number is called the base, and it is the number we multiply. The small number is the "
+                            "power, which is also called the index or the exponent, and it tells us how many times the "
+                            "base appears.") as tracker:
             self.play(FadeIn(p), run_time=tracker.duration * 0.08)
             self.play(FadeIn(lb), GrowArrow(ab), run_time=tracker.duration * 0.12)
             self.wait(tracker.duration * 0.22)
@@ -88,15 +110,17 @@ class Powers(Lesson, VoiceoverScene):
             self.play(FadeIn(lp[1]), run_time=tracker.duration * 0.12)
         self.wipe()
         w = VGroup(tex("2^4", "=", r"2 \cdot 2 \cdot 2 \cdot 2", "=", "16", size=84, colors={0: PURPLE, 4: GOOD}),
-                   tex(r"2 \times 4", "=", "8", size=84, colors={0: ACCENT, 2: ACCENT})).arrange(DOWN, buff=1.0)
-        with self.voiceover(file="s5_04", text="A common mistake: two to the power of four is not two times four. The first is sixteen, and the "
-                            "second is only eight.") as tracker:
-            self.wait(tracker.duration * 0.15)
-            self.play(FadeIn(w[0][0]), run_time=tracker.duration * 0.15)
-            self.play(FadeIn(w[1][0]), run_time=tracker.duration * 0.15)
-            self.wait(tracker.duration * 0.08)
-            self.play(FadeIn(w[0][1:]), run_time=tracker.duration * 0.15)
-            self.play(FadeIn(w[1][1:]), run_time=tracker.duration * 0.15)
+                   tex(r"2 \times 4", "=", "2 + 2 + 2 + 2", "=", "8", size=84, colors={0: ACCENT, 4: ACCENT})).arrange(DOWN, buff=1.0)
+        w[1].shift(RIGHT * (w[0][1].get_x() - w[1][1].get_x()))
+        with self.voiceover(file="s5_04", text="Be careful here, because two to the power of four is not two times four. In two times four, "
+                            "we add four twos, which gives eight. Here, we multiply four twos, and that gives sixteen.") as tracker:
+            self.wait(tracker.duration * 0.12)
+            self.play(FadeIn(w[0][0]), run_time=tracker.duration * 0.1)
+            self.play(FadeIn(w[1][0]), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.12)
+            self.play(FadeIn(w[1][1:]), run_time=tracker.duration * 0.14)
+            self.wait(tracker.duration * 0.14)
+            self.play(FadeIn(w[0][1:]), run_time=tracker.duration * 0.14)
         self.wipe()
 
         s, c = squares(3).move_to([-3.4, 0.5, 0]), iso_cube(3).move_to([3.4, 0.5, 0])
@@ -114,6 +138,11 @@ class Powers(Lesson, VoiceoverScene):
 
     # ==================================================================== short: folding paper to the Moon
     def paper(self):
+        g = VGroup(*[tex(t, size=z, colors={0: PURPLE}) for t, z in (("2", 60), ("4", 76), ("8", 96), ("16", 124), ("32", 160))])
+        g.arrange(RIGHT, buff=0.9, aligned_edge=DOWN)
+        with self.voiceover(file="s5_50", text="Powers also grow faster than most people expect, so let's look at an example.") as tracker:
+            self.play(LaggedStart(*[FadeIn(m, shift=UP * 0.2) for m in g], lag_ratio=0.5), run_time=tracker.duration * 0.6)
+        self.wipe(0.4)
         q = self.ask("Can a folded sheet of paper", "reach the Moon?")
         with self.voiceover(file="s5_06", text="Can a folded sheet of paper reach the Moon?") as tracker:
             self.play(FadeIn(q), run_time=tracker.duration * 0.4)
@@ -126,9 +155,9 @@ class Powers(Lesson, VoiceoverScene):
         lab = [tex(t, size=62, colors={0: c}).move_to([x, -1.6, 0]) for t, c, x in
                (("1", WHITE, -4.6), ("2^1 = 2", PURPLE, -1.0), (r"2^2 = 4", PURPLE, 1.9), (r"2^3 = 8", PURPLE, 4.7))]
         top = Text("layers", font_size=40, color=MUTED).move_to([0, 2.3, 0])
-        with self.voiceover(file="s5_07", text="A sheet is about one tenth of a millimetre thick. Each time we fold it, the "
-                            "thickness doubles. One fold gives two layers. Two folds give four. Three folds "
-                            "give eight.") as tracker:
+        with self.voiceover(file="s5_07", text="A sheet is about one tenth of a millimetre thick, and each time we fold it, the thickness "
+                            "doubles. After one fold we have two layers, after two folds we have four, and after three "
+                            "folds we have eight.") as tracker:
             self.play(FadeIn(st[0]), FadeIn(lab[0]), FadeIn(top), run_time=tracker.duration * 0.15)
             self.wait(tracker.duration * 0.35)
             for k in (1, 2, 3):
@@ -153,11 +182,12 @@ class Powers(Lesson, VoiceoverScene):
         lf = VGroup(Text("42 folds", font_size=38, weight=BOLD, color=PURPLE), tex(r"\approx 440\,000\,\mathrm{km}", size=52, colors={0: PURPLE}))\
             .arrange(DOWN, buff=0.2, aligned_edge=LEFT).move_to([4.4, base + 0.9, 0])
         lm.align_to(lf, LEFT)
-        with self.voiceover(file="s5_09", text="The Moon is about three hundred eighty-four thousand kilometres away. After forty-two folds, the paper "
-                            "would be about four hundred forty thousand kilometres thick. It passes the Moon!") as tracker:
-            self.play(FadeIn(earth), FadeIn(moon), FadeIn(lm), run_time=tracker.duration * 0.15)
-            self.wait(tracker.duration * 0.22)
-            self.play(GrowFromEdge(bar, DOWN), FadeIn(lf), run_time=tracker.duration * 0.4)
+        with self.voiceover(file="s5_09", text="The Moon is about three hundred eighty-four thousand kilometres away. If we could fold the "
+                            "paper forty-two times, it would be about four hundred forty thousand kilometres thick, and "
+                            "that is more than the distance to the Moon.") as tracker:
+            self.play(FadeIn(earth), FadeIn(moon), FadeIn(lm), run_time=tracker.duration * 0.14)
+            self.wait(tracker.duration * 0.24)
+            self.play(GrowFromEdge(bar, DOWN), FadeIn(lf), run_time=tracker.duration * 0.34)
         self.wipe(0.4)
         r = VGroup(tex(r"0.1\,\mathrm{mm} \times 2^{42}", r"\approx", r"440\,000\,\mathrm{km}", size=76, colors={0: PURPLE, 2: TARGET_COLOR}),
                    Text("powers grow very fast", font_size=48, weight=BOLD)).arrange(DOWN, buff=0.9)
@@ -169,28 +199,54 @@ class Powers(Lesson, VoiceoverScene):
 
     # ==================================================================== the laws
     def laws(self):
-        q = VGroup(self.ask("The laws of powers"), Text("don't memorize: count", font_size=44, color=TARGET_COLOR)).arrange(DOWN, buff=0.6)
-        with self.voiceover(file="s5_11", text="Powers follow a few laws. You don't need to learn them by heart. You only need to count.") as tracker:
+        q = VGroup(self.ask("The laws of powers"), Text("count the 2s", font_size=44, color=TARGET_COLOR)).arrange(DOWN, buff=0.6)
+        with self.voiceover(file="s5_11", text="Powers follow a few laws, and we can find each one by counting how many twos we have.") as tracker:
             self.play(FadeIn(q[0]), run_time=tracker.duration * 0.3)
             self.wait(tracker.duration * 0.25)
             self.play(FadeIn(q[1]), run_time=tracker.duration * 0.25)
         self.wipe()
 
-        # multiply -> add
+        # multiply -> add (short)
+        q = self.ask("Why do we add the powers", "when we multiply?")
+        with self.voiceover(file="s5_51", text="Why do we add the powers when we multiply?") as tracker:
+            self.play(FadeIn(q), run_time=tracker.duration * 0.4)
+        self.wipe(0.4)
         h = tex("2^3", r"\times", "2^2", size=110, colors={0: NUM_COLOR, 2: GOOD}).move_to([0, 2.0, 0])
         a, b = twos(3, NUM_COLOR), twos(2, GOOD)
         row = VGroup(a, tex(r"\times", size=60, colors={0: MUTED}), b).arrange(RIGHT, buff=0.45).move_to([0, 0.3, 0])
         br = Brace(row, DOWN, color=MUTED)
         r = tex("2^{3+2}", "=", "2^5", "=", "32", size=84, colors={0: PURPLE, 2: PURPLE, 4: TARGET_COLOR}).move_to([0, -1.9, 0])
-        with self.voiceover(file="s5_12", text="First, multiplication. Two cubed times two squared. Open them: three twos, then two twos. Together, five "
-                            "twos. So when we multiply, we add the powers.") as tracker:
+        with self.voiceover(file="s5_12", text="Take two cubed times two squared. Two cubed is three twos, and two squared is two twos, so "
+                            "together we multiply five twos. That is two to the power of five, and this is why we add the "
+                            "powers.") as tracker:
+            self.play(FadeIn(h), run_time=tracker.duration * 0.1)
             self.wait(tracker.duration * 0.08)
-            self.play(FadeIn(h), run_time=tracker.duration * 0.15)
-            self.wait(tracker.duration * 0.06)
-            self.play(FadeIn(a), run_time=tracker.duration * 0.12)
+            self.play(FadeIn(a), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.05)
             self.play(FadeIn(row[1:]), run_time=tracker.duration * 0.1)
-            self.play(GrowFromCenter(br), run_time=tracker.duration * 0.12)
-            self.play(FadeIn(r), run_time=tracker.duration * 0.2)
+            self.wait(tracker.duration * 0.05)
+            self.play(GrowFromCenter(br), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.05)
+            self.play(FadeIn(r), run_time=tracker.duration * 0.14)
+        self.wipe()
+
+        h = tex("2^3", r"\times", "2^4", size=120, colors={0: NUM_COLOR, 2: GOOD}).move_to([0, 1.9, 0])
+        no = tex("4^7", size=110, colors={0: ACCENT}).move_to([-2.6, -0.3, 0])
+        ok = tex("2^7", size=110, colors={0: PURPLE}).move_to([2.6, -0.3, 0])
+        x = Cross(no, stroke_color=ACCENT, stroke_width=7)
+        n = Text("seven 2s, the base stays 2", font_size=42, weight=BOLD).move_to([0, -2.3, 0])
+        with self.voiceover(file="s5_52", text="But the base doesn't change. For two cubed times two to the power of four, some people "
+                            "multiply the bases too, and write four to the power of seven. We only have seven twos, so the "
+                            "answer is two to the power of seven.") as tracker:
+            self.wait(tracker.duration * 0.12)
+            self.play(FadeIn(h), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.28)
+            self.play(FadeIn(no), run_time=tracker.duration * 0.08)
+            self.wait(tracker.duration * 0.06)
+            self.play(Create(x), run_time=tracker.duration * 0.06)
+            self.play(FadeIn(n), run_time=tracker.duration * 0.08)
+            self.wait(tracker.duration * 0.04)
+            self.play(FadeIn(ok), run_time=tracker.duration * 0.08)
         self.wipe()
 
         # divide -> subtract
@@ -202,15 +258,18 @@ class Powers(Lesson, VoiceoverScene):
         cut = VGroup(*[Line(m.get_corner(DL) + 0.08 * DL, m.get_corner(UR) + 0.08 * UR, color=ACCENT, stroke_width=6)
                        for m in [*n[0:6:2], *d[0::2]]])
         r = tex("2^{5-3}", "=", "2^2", "=", "4", size=84, colors={0: PURPLE, 2: PURPLE, 4: TARGET_COLOR}).move_to([0, -2.1, 0])
-        with self.voiceover(file="s5_13", text="Now, division. Five twos on the top, three twos at the bottom. Three pairs cancel, and two twos are left. "
-                            "So when we divide, we subtract the powers.") as tracker:
+        with self.voiceover(file="s5_13", text="For division, we can count again. We have five twos on the top, and three twos at the "
+                            "bottom. Three pairs cancel, because two divided by two is one, so only two twos are left. "
+                            "That is why we subtract the powers when we divide.") as tracker:
             self.play(FadeIn(h), run_time=tracker.duration * 0.1)
-            self.play(FadeIn(n), run_time=tracker.duration * 0.13)
-            self.play(FadeIn(ln), FadeIn(d), run_time=tracker.duration * 0.13)
             self.wait(tracker.duration * 0.05)
+            self.play(FadeIn(n), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.03)
+            self.play(FadeIn(ln), FadeIn(d), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.03)
             self.play(LaggedStart(*[Create(c) for c in cut], lag_ratio=0.2), run_time=tracker.duration * 0.2)
-            self.wait(tracker.duration * 0.05)
-            self.play(FadeIn(r), run_time=tracker.duration * 0.2)
+            self.wait(tracker.duration * 0.12)
+            self.play(FadeIn(r), run_time=tracker.duration * 0.13)
         self.wipe()
 
         # power of a power -> multiply
@@ -219,18 +278,21 @@ class Powers(Lesson, VoiceoverScene):
                      for _ in range(2)])
         row = VGroup(g[0], tex(r"\times", size=60, colors={0: MUTED}), g[1]).arrange(RIGHT, buff=0.4).move_to([0, 0.1, 0])
         r = tex(r"2^{3 \times 2}", "=", "2^6", "=", "64", size=84, colors={0: PURPLE, 2: PURPLE, 4: TARGET_COLOR}).move_to([0, -1.9, 0])
-        with self.voiceover(file="s5_14", text="And a power of a power? Two cubed, all squared, is two groups of three twos. That is six twos. So here, we "
-                            "multiply the powers.") as tracker:
-            self.wait(tracker.duration * 0.15)
-            self.play(FadeIn(h), run_time=tracker.duration * 0.18)
-            self.play(FadeIn(row), run_time=tracker.duration * 0.2)
-            self.wait(tracker.duration * 0.1)
-            self.play(FadeIn(r), run_time=tracker.duration * 0.22)
+        with self.voiceover(file="s5_14", text="Now, what about a power of a power, like two cubed, all squared? Squared means that we "
+                            "multiply two cubed by itself, so we have two groups of three twos, which makes six twos. So "
+                            "here, we multiply the powers.") as tracker:
+            self.wait(tracker.duration * 0.13)
+            self.play(FadeIn(h), run_time=tracker.duration * 0.14)
+            self.wait(tracker.duration * 0.2)
+            self.play(FadeIn(row), run_time=tracker.duration * 0.16)
+            self.wait(tracker.duration * 0.12)
+            self.play(FadeIn(r), run_time=tracker.duration * 0.14)
         self.wipe()
         w = VGroup(tex("(2^3)^2", "=", "2^6", "=", "64", size=88, colors={4: NUM_COLOR}),
                    tex("2^{3^2}", "=", "2^9", "=", "512", size=88, colors={4: TARGET_COLOR})).arrange(DOWN, buff=1.0, aligned_edge=LEFT)
-        with self.voiceover(file="s5_15", text="The brackets matter. Without them, we start with the top power. Three squared is nine, and two to the power "
-                            "of nine is five hundred twelve, not sixty-four.") as tracker:
+        with self.voiceover(file="s5_15", text="The brackets are important here, because without them, we start with the top power. Three "
+                            "squared is nine, so we get two to the power of nine, which is five hundred twelve, and not "
+                            "sixty-four.") as tracker:
             self.play(FadeIn(w[0]), run_time=tracker.duration * 0.15)
             self.wait(tracker.duration * 0.12)
             self.play(FadeIn(w[1][0]), run_time=tracker.duration * 0.15)
@@ -244,14 +306,15 @@ class Powers(Lesson, VoiceoverScene):
                    tex("2", r"\cdot", "2", r"\cdot", "3", r"\cdot", "3", "=", "(", "2", r"\cdot", "3", ")", r"\cdot", "(", "2", r"\cdot", "3", ")", size=72,
                        colors={0: NUM_COLOR, 2: NUM_COLOR, 4: GOOD, 6: GOOD, 9: NUM_COLOR, 11: GOOD, 15: NUM_COLOR, 17: GOOD}),
                    tex(r"(2 \times 3)^2", "=", "6^2", "=", "36", size=84, colors={0: PURPLE, 2: PURPLE, 4: TARGET_COLOR})).arrange(DOWN, buff=0.85)
-        with self.voiceover(file="s5_16", text="What if the bases are different, but the power is the same? Two squared times "
-                            "three squared. Change the order, and make pairs. We get two times three, all "
-                            "squared, which is thirty-six.") as tracker:
-            self.wait(tracker.duration * 0.3)
+        with self.voiceover(file="s5_16", text="Sometimes the bases are different, but the power is the same, like two squared times three "
+                            "squared. In a multiplication we can change the order, so we make two pairs of two times "
+                            "three. That is six squared, which is thirty-six.") as tracker:
+            self.wait(tracker.duration * 0.2)
             self.play(FadeIn(L[0]), run_time=tracker.duration * 0.15)
-            self.wait(tracker.duration * 0.05)
-            self.play(FadeIn(L[1]), run_time=tracker.duration * 0.2)
-            self.play(FadeIn(L[2]), run_time=tracker.duration * 0.2)
+            self.wait(tracker.duration * 0.14)
+            self.play(FadeIn(L[1]), run_time=tracker.duration * 0.18)
+            self.wait(tracker.duration * 0.1)
+            self.play(FadeIn(L[2]), run_time=tracker.duration * 0.15)
         self.wipe()
         x = VGroup(tex("2^3", r"\times", "3^2", size=100, colors={0: NUM_COLOR, 2: GOOD}), Text("no law: just calculate", font_size=42, color=MUTED),
                    tex(r"8 \times 9", "=", "72", size=84, colors={2: TARGET_COLOR})).arrange(DOWN, buff=0.75)
@@ -286,17 +349,19 @@ class Powers(Lesson, VoiceoverScene):
         t3 = tex(r"(3+4)^2", "=", "49", size=68, colors={2: TARGET_COLOR}).move_to([3.4, -1.5, 0])
         for t in (t2, t3):
             t.shift(RIGHT * (t1[1].get_x() - t[1].get_x()))
-        with self.voiceover(file="s5_19", text="Draw a square with sides of three plus four. Inside, we see three squared, "
-                            "nine, and four squared, sixteen. Together, that makes twenty-five.") as tracker:
+        with self.voiceover(file="s5_19", text="To check, let's draw a square with sides of three plus four. Inside it, we find a square of "
+                            "three by three, which is nine, and a square of four by four, which is sixteen. Together, "
+                            "they make twenty-five.") as tracker:
             frame = Square(7 * u, stroke_color=WHITE, stroke_width=5).move_to(o + np.array([3.5 * u, 3.5 * u, 0]))
-            self.play(Create(frame), FadeIn(side), run_time=tracker.duration * 0.25)
-            self.wait(tracker.duration * 0.12)
-            self.play(FadeIn(A), run_time=tracker.duration * 0.15)
-            self.play(FadeIn(B), run_time=tracker.duration * 0.15)
-            self.wait(tracker.duration * 0.05)
-            self.play(FadeIn(t1), run_time=tracker.duration * 0.15)
-        with self.voiceover(file="s5_20", text="But two rectangles are missing. Each one is three times four. That is twenty-four more. So the full square is "
-                            "forty-nine.") as tracker:
+            self.play(Create(frame), FadeIn(side), run_time=tracker.duration * 0.22)
+            self.wait(tracker.duration * 0.1)
+            self.play(FadeIn(A), run_time=tracker.duration * 0.13)
+            self.wait(tracker.duration * 0.1)
+            self.play(FadeIn(B), run_time=tracker.duration * 0.13)
+            self.wait(tracker.duration * 0.08)
+            self.play(FadeIn(t1), run_time=tracker.duration * 0.14)
+        with self.voiceover(file="s5_20", text="But they don't fill the big square, because there are two more rectangles. Each one is three "
+                            "times four, so together they add twenty-four, and the full area is forty-nine.") as tracker:
             self.play(FadeIn(C), FadeIn(D), run_time=tracker.duration * 0.25)
             self.wait(tracker.duration * 0.2)
             self.play(FadeIn(t2), run_time=tracker.duration * 0.18)
@@ -328,33 +393,35 @@ class Powers(Lesson, VoiceoverScene):
             a = CurvedArrow([1.35, ys[k], 0], [1.35, ys[k + 1] + 0.1, 0], angle=-PI / 2, color=GOOD, stroke_width=5, tip_length=0.18)
             return VGroup(a, tex(r"\div 2", size=46, colors={0: GOOD}).next_to(a, RIGHT, buff=0.15))
         ar = [down(k) for k in range(5)]
-        with self.voiceover(file="s5_23", text="Follow this pattern. Two cubed is eight. Two squared is four. Two to the power of one is two. Each time the power "
-                            "goes down by one, we divide by two.") as tracker:
+        with self.voiceover(file="s5_23", text="Let's follow a pattern. Two cubed is eight, two squared is four, and two to the power of one "
+                            "is two. So each time the power goes down by one, the result is divided by two.") as tracker:
             self.wait(tracker.duration * 0.12)
             for k in range(3):
                 self.play(FadeIn(rows[k]), run_time=tracker.duration * 0.1)
                 self.wait(tracker.duration * 0.05)
             self.wait(tracker.duration * 0.1)
             self.play(FadeIn(ar[0]), FadeIn(ar[1]), run_time=tracker.duration * 0.2)
-        with self.voiceover(file="s5_24", text="So take one more step. Two divided by two is one. The pattern leaves no other choice: two to the power of zero is "
-                            "one.") as tracker:
-            self.play(FadeIn(ar[2]), run_time=tracker.duration * 0.2)
-            self.play(FadeIn(rows[3]), run_time=tracker.duration * 0.2)
-            self.wait(tracker.duration * 0.25)
-            self.play(Create(SurroundingRectangle(rows[3], color=TARGET_COLOR, buff=0.09, corner_radius=0.1, stroke_width=5)),
-                      run_time=tracker.duration * 0.15)
-        with self.voiceover(file="s5_25", text="And why stop there? Divide by two again, and we get one half. And once more, "
-                            "we get one quarter. These are the negative powers.") as tracker:
+        with self.voiceover(file="s5_24", text="If we continue in the same way, we divide two by two, which is one. So two to the power of "
+                            "zero must be one.") as tracker:
+            self.wait(tracker.duration * 0.12)
+            self.play(FadeIn(ar[2]), run_time=tracker.duration * 0.15)
+            self.wait(tracker.duration * 0.1)
+            self.play(FadeIn(rows[3]), run_time=tracker.duration * 0.15)
             self.wait(tracker.duration * 0.15)
-            self.play(FadeIn(ar[3]), FadeIn(rows[4]), run_time=tracker.duration * 0.2)
-            self.wait(tracker.duration * 0.08)
-            self.play(FadeIn(ar[4]), FadeIn(rows[5]), run_time=tracker.duration * 0.2)
+            self.play(Create(SurroundingRectangle(rows[3], color=TARGET_COLOR, buff=0.09, corner_radius=0.1, stroke_width=5)), run_time=tracker.duration * 0.15)
+        with self.voiceover(file="s5_25", text="We can continue below zero too. If we divide one by two, we get one half, so that is two to "
+                            "the power of minus one. And if we divide by two again, we get one quarter, which is two to "
+                            "the power of minus two.") as tracker:
+            self.wait(tracker.duration * 0.15)
+            self.play(FadeIn(ar[3]), FadeIn(rows[4]), run_time=tracker.duration * 0.15)
+            self.wait(tracker.duration * 0.3)
+            self.play(FadeIn(ar[4]), FadeIn(rows[5]), run_time=tracker.duration * 0.15)
         self.wipe(0.4)
         e = VGroup(tex("5^{-2}", "=", r"\frac{1}{5^2}", "=", r"\frac{1}{25}", size=100, colors={0: PURPLE, 4: TARGET_COLOR}),
                    Text("minus in the power = one over", font_size=44, weight=BOLD)).arrange(DOWN, buff=0.8)
-        with self.voiceover(file="s5_26", text="So a negative power does not give a negative number. It means one over. Five "
-                            "to the power of minus two is one over five squared, which is one over twenty- "
-                            "five.") as tracker:
+        with self.voiceover(file="s5_26", text="So a negative power doesn't give a negative number. It means one divided by the positive "
+                            "power. For example, five to the power of minus two is one over five squared, which is one "
+                            "over twenty-five.") as tracker:
             self.wait(tracker.duration * 0.25)
             self.play(FadeIn(e[1]), run_time=tracker.duration * 0.15)
             self.wait(tracker.duration * 0.08)
@@ -364,15 +431,37 @@ class Powers(Lesson, VoiceoverScene):
         self.wipe()
         c = VGroup(tex(r"2^3 \div 2^3", "=", "2^{3-3}", "=", "2^0", size=84, colors={2: PURPLE, 4: PURPLE}),
                    tex(r"8 \div 8", "=", "1", size=84, colors={2: TARGET_COLOR}), Text("for every base except 0", font_size=40, color=MUTED)).arrange(DOWN, buff=0.8)
-        with self.voiceover(file="s5_27", text="The laws agree. Two cubed divided by two cubed: subtract the powers, and we get two to the power of zero. But eight "
-                            "divided by eight is one. This works for every base, except zero, because we cannot divide by zero.") as tracker:
+        with self.voiceover(file="s5_27", text="The law of division gives the same answer. For two cubed divided by two cubed, we subtract "
+                            "the powers, and we get two to the power of zero. But eight divided by eight is one, so the "
+                            "two answers agree. It works for every base except zero, because we can't divide by zero.") as tracker:
+            self.wait(tracker.duration * 0.13)
+            self.play(FadeIn(c[0][0]), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.05)
+            self.play(FadeIn(c[0][1:]), run_time=tracker.duration * 0.14)
             self.wait(tracker.duration * 0.06)
-            self.play(FadeIn(c[0][0]), run_time=tracker.duration * 0.12)
-            self.play(FadeIn(c[0][1:]), run_time=tracker.duration * 0.15)
+            self.play(FadeIn(c[1]), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.16)
+            self.play(FadeIn(c[2]), run_time=tracker.duration * 0.1)
+        self.wipe()
+
+    # ==================================================================== worked example: the laws together
+    def example(self):
+        L = VGroup(tex(r"2^4 \times 2^{-1} \div 2^2", size=92), tex("=", "2^{4 - 1 - 2}", size=92, colors={1: PURPLE}),
+                   tex("=", "2^1", "=", "2", size=92, colors={1: PURPLE, 3: TARGET_COLOR})).arrange(DOWN, buff=0.75)
+        x = L[0].get_left()[0] - 0.2
+        for m in L[1:]:
+            m.shift(RIGHT * (x - m[0].get_x()))
+        L.move_to(ORIGIN)
+        with self.voiceover(file="s5_53", text="Let's use these laws together in one example: two to the power of four, times two to the power "
+                            "of minus one, divided by two squared. The base is always two, so we only work with the powers. Four "
+                            "minus one is three, and three minus two is one, so the answer is two to the power of one, which is "
+                            "simply two.") as tracker:
             self.wait(tracker.duration * 0.12)
-            self.play(FadeIn(c[1]), run_time=tracker.duration * 0.12)
-            self.wait(tracker.duration * 0.06)
-            self.play(FadeIn(c[2]), run_time=tracker.duration * 0.12)
+            self.play(FadeIn(L[0]), run_time=tracker.duration * 0.12)
+            self.wait(tracker.duration * 0.3)
+            self.play(FadeIn(L[1]), run_time=tracker.duration * 0.12)
+            self.wait(tracker.duration * 0.12)
+            self.play(FadeIn(L[2]), run_time=tracker.duration * 0.12)
         self.wipe()
 
     # ==================================================================== order of operations with powers
@@ -386,15 +475,20 @@ class Powers(Lesson, VoiceoverScene):
                 row.add(MathTex(r"\to", font_size=56))
         row.arrange(RIGHT, buff=0.2).scale(0.9).move_to([0, 1.5, 0])
         e = tex(r"5 \times 2^3", "=", r"5 \times 8", "=", "40", size=88, colors={4: TARGET_COLOR}).move_to([0, -1.1, 0])
-        with self.voiceover(file="s5_28", text="Where do powers go in the order of operations? Right after the brackets, and "
-                            "before multiplication. So five times two cubed is five times eight, which is "
-                            "forty.") as tracker:
-            self.play(FadeIn(row[0]), FadeIn(row[3:]), run_time=tracker.duration * 0.2)
-            self.wait(tracker.duration * 0.1)
-            self.play(FadeIn(row[1:3], shift=DOWN * 0.3), run_time=tracker.duration * 0.15)
-            self.wait(tracker.duration * 0.15)
-            self.play(FadeIn(e[:3]), run_time=tracker.duration * 0.2)
-            self.play(FadeIn(e[3:]), run_time=tracker.duration * 0.1)
+        with self.voiceover(file="s5_28", text="In video one point one, we learned the order of operations, and now we can add powers to it. "
+                            "They come just after the brackets and before multiplication, because a power belongs only to "
+                            "its own base. So for five times two cubed, we calculate two cubed first, which is eight, and "
+                            "then five times eight is forty. If the order is not clear, I recommend that you go back and "
+                            "watch that video.") as tracker:
+            self.play(FadeIn(row[0]), FadeIn(row[3:]), FadeIn(self.see("Order", "1.1"), shift=LEFT * 0.3), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.04)
+            self.play(FadeIn(row[1:3], shift=DOWN * 0.3), run_time=tracker.duration * 0.08)
+            self.wait(tracker.duration * 0.22)
+            self.play(FadeIn(e[0]), run_time=tracker.duration * 0.07)
+            self.wait(tracker.duration * 0.07)
+            self.play(FadeIn(e[1:3]), run_time=tracker.duration * 0.07)
+            self.wait(tracker.duration * 0.04)
+            self.play(FadeIn(e[3:]), run_time=tracker.duration * 0.07)
         self.wipe()
         q = VGroup(tex("-3^2", size=150, colors={0: NUM_COLOR}), Text("or", font_size=50, color=MUTED), tex("(-3)^2", size=150, colors={0: GOOD}),
                    Text("?", font_size=90, weight=BOLD)).arrange(RIGHT, buff=0.8)
@@ -405,9 +499,9 @@ class Powers(Lesson, VoiceoverScene):
                    tex("(-3)^2", "=", r"(-3) \times (-3)", "=", "+9", size=84, colors={0: GOOD, 4: GOOD})).arrange(DOWN, buff=1.1)
         a[0].shift(RIGHT * (a[1][1].get_x() - a[0][1].get_x()))
         a.move_to(ORIGIN)
-        with self.voiceover(file="s5_30", text="Without brackets, the power comes first, and it touches only the three. So we "
-                            "get minus nine. With brackets, we multiply minus three by minus three, and we "
-                            "get plus nine.") as tracker:
+        with self.voiceover(file="s5_30", text="Without brackets, the power touches only the three. So we calculate three times three first, "
+                            "and the minus stays in front, which gives minus nine. With brackets, the minus is inside, so "
+                            "we multiply minus three by minus three, and we get plus nine.") as tracker:
             self.play(FadeIn(a[0][:3]), run_time=tracker.duration * 0.25)
             self.wait(tracker.duration * 0.12)
             self.play(FadeIn(a[0][3:]), run_time=tracker.duration * 0.12)
@@ -428,8 +522,8 @@ class Powers(Lesson, VoiceoverScene):
             self.wait(tracker.duration * 0.35)
             self.play(FadeIn(s), FadeIn(t[0]), run_time=tracker.duration * 0.25)
             self.play(FadeIn(qs), run_time=tracker.duration * 0.15)
-        with self.voiceover(file="s5_32", text="It is five, because five squared is twenty-five. We call five the square root "
-                            "of twenty-five. A root undoes a power.") as tracker:
+        with self.voiceover(file="s5_32", text="It is five, because five squared is twenty-five. So we say that five is the square root of "
+                            "twenty-five, and a root does the opposite of a power.") as tracker:
             self.play(ReplacementTransform(qs, five), FadeIn(t[2]), run_time=tracker.duration * 0.2)
             self.wait(tracker.duration * 0.2)
             self.play(FadeIn(t[1]), run_time=tracker.duration * 0.25)
@@ -437,8 +531,9 @@ class Powers(Lesson, VoiceoverScene):
         c = iso_cube(2, 0.95).move_to([-3.4, 0, 0])
         t = VGroup(tex(r"\text{volume} = 8", size=68), tex(r"\sqrt[3]{8}", "=", "2", size=96, colors={0: PURPLE, 2: TARGET_COLOR}),
                    tex("2^3 = 8", size=68, colors={0: MUTED})).arrange(DOWN, buff=0.7).move_to([3.2, 0, 0])
-        with self.voiceover(file="s5_33", text="It works for a cube too. The volume is eight, so the side is two. Two is the cube root of eight. The small three says which "
-                            "root we want.") as tracker:
+        with self.voiceover(file="s5_33", text="It works in the same way for a cube. If the volume is eight, the side is two, because two "
+                            "cubed is eight. So two is the cube root of eight, and the small three tells us which root it "
+                            "is.") as tracker:
             self.play(FadeIn(c), run_time=tracker.duration * 0.15)
             self.play(FadeIn(t[0]), run_time=tracker.duration * 0.15)
             self.play(FadeIn(t[2]), run_time=tracker.duration * 0.15)
@@ -447,8 +542,9 @@ class Powers(Lesson, VoiceoverScene):
         self.wipe()
         t = VGroup(tex(r"5 \times 5", "=", "25", size=84, colors={0: GOOD}), tex(r"(-5) \times (-5)", "=", "25", size=84, colors={0: NUM_COLOR}),
                    tex(r"\sqrt{25}", "=", "5", r"\quad\text{the positive one}", size=84, colors={0: PURPLE, 2: TARGET_COLOR, 3: MUTED})).arrange(DOWN, buff=0.85)
-        with self.voiceover(file="s5_34", text="But be careful. Five times five is twenty-five, and minus five times minus five is twenty-five too. So twenty-five has two "
-                            "square roots. The root sign always means the positive one.") as tracker:
+        with self.voiceover(file="s5_34", text="There is one thing to be careful with. Five times five is twenty-five, but minus five times "
+                            "minus five is twenty-five too, so twenty-five has two square roots. To avoid confusion, the "
+                            "root sign always means the positive one.") as tracker:
             self.wait(tracker.duration * 0.08)
             self.play(FadeIn(t[0]), run_time=tracker.duration * 0.15)
             self.wait(tracker.duration * 0.05)
@@ -459,21 +555,21 @@ class Powers(Lesson, VoiceoverScene):
         t = VGroup(tex(r"\sqrt[3]{-8}", "=", "-2", size=92, colors={0: PURPLE, 2: GOOD}),
                    tex(r"(-2) \times (-2) \times (-2)", "=", "-8", size=64, colors={0: MUTED, 1: MUTED, 2: MUTED})).arrange(DOWN, buff=0.45).move_to([0, 1.5, 0])
         b = VGroup(tex(r"\sqrt{-1}", "=", r"\;?", size=92, colors={0: PURPLE, 2: ACCENT}),
-                   Text("no real number", font_size=42, weight=BOLD, color=ACCENT)).arrange(DOWN, buff=0.45).move_to([0, -1.5, 0])
-        with self.voiceover(file="s5_35", text="What about roots of negative numbers? The cube root of minus eight is minus two. But minus one has no square root here, because "
-                            "a number times itself is never negative.") as tracker:
-            self.wait(tracker.duration * 0.18)
-            self.play(FadeIn(t[0]), run_time=tracker.duration * 0.15)
-            self.play(FadeIn(t[1]), run_time=tracker.duration * 0.12)
+                   Text("no real number", font_size=42, weight=BOLD, color=ACCENT)).arrange(DOWN, buff=0.45).move_to([0, -1.2, 0])
+        later = Text("new numbers for this: Complex numbers, a later lesson", font_size=30, color=MUTED).move_to([0, -3.3, 0])
+        with self.voiceover(file="s5_35", text="What about the roots of negative numbers? The cube root of minus eight is minus two, because "
+                            "minus two times minus two times minus two is minus eight. But minus one has no square root "
+                            "among the real numbers, because a number times itself is never negative.") as tracker:
+            self.wait(tracker.duration * 0.13)
+            self.play(FadeIn(t[0]), run_time=tracker.duration * 0.12)
             self.wait(tracker.duration * 0.05)
-            self.play(FadeIn(b[0]), run_time=tracker.duration * 0.15)
-            self.wait(tracker.duration * 0.05)
-            self.play(FadeIn(b[1]), run_time=tracker.duration * 0.15)
-        self.wipe()
-        n = VGroup(node("Complex numbers", TARGET_COLOR, 7.4, 1.2, 46), Text("a later lesson in this series", font_size=36, color=MUTED)).arrange(DOWN, buff=0.35)
-        with self.voiceover(file="s5_36", text="To solve that, we need new numbers: the complex numbers. They have their own lesson, later in this series.") as tracker:
-            self.wait(tracker.duration * 0.25)
-            self.play(FadeIn(n), run_time=tracker.duration * 0.3)
+            self.play(FadeIn(t[1]), run_time=tracker.duration * 0.13)
+            self.wait(tracker.duration * 0.1)
+            self.play(FadeIn(b[0]), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.04)
+            self.play(FadeIn(b[1]), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.04)
+            self.play(FadeIn(later), run_time=tracker.duration * 0.08)
         self.wipe()
 
     # ==================================================================== short: a power of one half
@@ -485,8 +581,9 @@ class Powers(Lesson, VoiceoverScene):
         a = tex(r"9^{\frac{1}{2}}", r"\times", r"9^{\frac{1}{2}}", "=", r"9^{\frac{1}{2}+\frac{1}{2}}", "=", "9^1", "=", "9", size=84,
                 colors={0: PURPLE, 2: PURPLE, 4: PURPLE, 6: PURPLE, 8: TARGET_COLOR}).move_to([0, 1.1, 0])
         b = Text("times itself, it gives 9", font_size=46, weight=BOLD).move_to([0, -1.2, 0])
-        with self.voiceover(file="s5_38", text="We cannot write nine half a time. But the law can answer. Multiply it by itself, and add the powers. One half plus one half is one. "
-                            "So we get nine.") as tracker:
+        with self.voiceover(file="s5_38", text="We can't write nine half a time, so let's use the law of multiplication. If we multiply this "
+                            "number by itself, we add the powers, and one half plus one half is one. So we get nine to "
+                            "the power of one, which is nine.") as tracker:
             self.wait(tracker.duration * 0.28)
             self.play(FadeIn(a[:3]), run_time=tracker.duration * 0.18)
             self.wait(tracker.duration * 0.05)
@@ -495,12 +592,13 @@ class Powers(Lesson, VoiceoverScene):
             self.play(FadeIn(b), run_time=tracker.duration * 0.1)
         self.wipe(0.4)
         r = tex(r"9^{\frac{1}{2}}", "=", r"\sqrt{9}", "=", "3", size=140, colors={0: PURPLE, 4: TARGET_COLOR})
-        with self.voiceover(file="s5_39", text="So it is the number that, times itself, gives nine. That is the square root, "
-                            "which is three.") as tracker:
-            self.play(FadeIn(r[0]), run_time=tracker.duration * 0.15)
-            self.wait(tracker.duration * 0.3)
-            self.play(FadeIn(r[1:3]), run_time=tracker.duration * 0.2)
-            self.play(FadeIn(r[3:]), run_time=tracker.duration * 0.15)
+        with self.voiceover(file="s5_39", text="So it is the number that gives nine when we multiply it by itself, and we already have a "
+                            "name for that. It is the square root of nine, which is three.") as tracker:
+            self.play(FadeIn(r[0]), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.48)
+            self.play(FadeIn(r[1:3]), run_time=tracker.duration * 0.14)
+            self.wait(tracker.duration * 0.06)
+            self.play(FadeIn(r[3:]), run_time=tracker.duration * 0.12)
         self.wipe()
         t = VGroup(tex(r"8^{\frac{1}{3}}", "=", r"\sqrt[3]{8}", "=", "2", size=96, colors={0: PURPLE, 4: TARGET_COLOR}),
                    tex(r"8^{\frac{2}{3}}", "=", r"\left(\sqrt[3]{8}\right)^2", "=", "2^2", "=", "4", size=96, colors={0: PURPLE, 6: TARGET_COLOR}))\
@@ -535,15 +633,16 @@ class Powers(Lesson, VoiceoverScene):
                    tex("7.071", r"\quad\text{rounded}", size=88, colors={1: MUTED}), Text("surd", font_size=56, weight=BOLD, color=PURPLE)).arrange(DOWN, buff=0.75)
         t[2].move_to([0, 2.3, 0])
         t[:2].move_to([0, -0.2, 0])
-        with self.voiceover(file="s5_42", text="A root that we cannot write as a fraction, like root two, is called a surd. We often keep it like this, because it is exact. "
-                            "Seven point zero seven one is only rounded.") as tracker:
-            self.play(FadeIn(t[0][0]), run_time=tracker.duration * 0.15)
-            self.wait(tracker.duration * 0.12)
-            self.play(FadeIn(t[2]), run_time=tracker.duration * 0.12)
-            self.wait(tracker.duration * 0.12)
-            self.play(FadeIn(t[0][1]), run_time=tracker.duration * 0.12)
-            self.wait(tracker.duration * 0.05)
-            self.play(FadeIn(t[1]), run_time=tracker.duration * 0.15)
+        with self.voiceover(file="s5_42", text="In the last video, we saw that the square root of two is not a fraction. A root like this is "
+                            "called a surd, and we often keep it as it is, because it is exact, and seven point zero "
+                            "seven one is only a rounded value.") as tracker:
+            self.play(FadeIn(t[0][0]), FadeIn(self.see("Irrational", "1.4"), shift=LEFT * 0.3), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.2)
+            self.play(FadeIn(t[2]), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.16)
+            self.play(FadeIn(t[0][1]), run_time=tracker.duration * 0.1)
+            self.wait(tracker.duration * 0.08)
+            self.play(FadeIn(t[1]), run_time=tracker.duration * 0.12)
         self.wipe()
         t = VGroup(tex(r"\sqrt{9 + 16}", "=", r"\sqrt{25}", "=", "5", size=88, colors={4: GOOD}),
                    tex(r"\sqrt{9} + \sqrt{16}", "=", "3 + 4", "=", "7", size=88, colors={4: ACCENT})).arrange(DOWN, buff=1.1)
@@ -562,8 +661,8 @@ class Powers(Lesson, VoiceoverScene):
         res = VMobject(color=TARGET_COLOR, stroke_width=6).set_points_as_corners(zz).move_to([-4.0, 1.9, 0])
         rl = tex(r"R = 12\,\Omega", size=54, colors={0: TARGET_COLOR}).next_to(res, DOWN, buff=0.35)
         f = tex("P", "=", r"\frac{V^2}{R}", size=88, colors={0: GOOD}).move_to([2.6, 1.6, 0])
-        with self.voiceover(file="s5_44", text="Engineers meet powers everywhere. The electrical power in a resistor is the voltage squared, divided by the resistance. Our resistor "
-                            "is twelve ohms.") as tracker:
+        with self.voiceover(file="s5_44", text="Engineers use powers every day. For example, the electrical power in a resistor is the "
+                            "voltage squared, divided by the resistance. Let's take a resistor of twelve ohms.") as tracker:
             self.wait(tracker.duration * 0.2)
             self.play(Create(res), run_time=tracker.duration * 0.15)
             self.play(FadeIn(f), run_time=tracker.duration * 0.2)
@@ -583,23 +682,47 @@ class Powers(Lesson, VoiceoverScene):
                    tex("V", "=", r"\sqrt{324}", "=", r"18\,\mathrm{V}", size=76, colors={0: NUM_COLOR, 4: TARGET_COLOR})).arrange(DOWN, buff=0.6).move_to([0, -0.2, 0])
         for m in L:
             m.shift(RIGHT * (-1.6 - m[1].get_x()))
-        with self.voiceover(file="s5_46", text="And if we want twenty-seven watts? We go backwards. The voltage squared is "
-                            "twenty-seven times twelve, which is three hundred twenty-four. Take the square "
-                            "root, and we get eighteen volts.") as tracker:
-            self.play(FadeIn(L[0]), run_time=tracker.duration * 0.2)
-            self.wait(tracker.duration * 0.12)
-            self.play(FadeIn(L[1]), run_time=tracker.duration * 0.25)
-            self.wait(tracker.duration * 0.12)
-            self.play(FadeIn(L[2]), run_time=tracker.duration * 0.18)
+        with self.voiceover(file="s5_46", text="We can also go the other way. If we want twenty-seven watts, the voltage squared must be "
+                            "twenty-seven times twelve, which is three hundred twenty-four. So we take the square root, "
+                            "and we get eighteen volts.") as tracker:
+            self.wait(tracker.duration * 0.1)
+            self.play(FadeIn(L[0]), run_time=tracker.duration * 0.13)
+            self.wait(tracker.duration * 0.08)
+            self.play(FadeIn(L[1]), run_time=tracker.duration * 0.2)
+            self.wait(tracker.duration * 0.2)
+            self.play(FadeIn(L[2]), run_time=tracker.duration * 0.15)
+        self.wipe()
+
+    # ==================================================================== revision map
+    def revision(self):
+        """Everything from this video on one page (also the PNG for the students)."""
+        r = RevisionMap(5)
+        with self.voiceover(file="s5_54", text="Now, let's revise everything on one page. A power is a repeated multiplication. When the base "
+                            "is the same, we add the powers to multiply, and we subtract them to divide.") as tracker:
+            self.play(FadeOut(self.header), FadeIn(r.root, scale=0.8), run_time=tracker.duration * 0.14)
+            self.show_cards(r, tracker, ((0.08, 0), (0.1, 1)))
+        self.header = None
+        with self.voiceover(file="s5_55", text="When the power is the same, we can multiply the bases, but we can't share a power over an "
+                            "addition. A power of zero gives one, and a negative power means one divided by the positive "
+                            "power.") as tracker:
+            self.show_cards(r, tracker, ((0.02, 2), (0.36, 3)))
+        with self.voiceover(file="s5_56", text="A root does the opposite of a power. It is also a power, written with a fraction: the bottom "
+                            "gives the root, and the top gives the power.") as tracker:
+            self.show_cards(r, tracker, ((0.02, 4), (0.16, 5)))
+        with self.voiceover(file="s5_57", text="A surd is a root that we keep exact. And remember the common mistakes: minus three squared needs "
+                            "brackets if the minus is part of the base, and when we add the powers, the base doesn't "
+                            "change.") as tracker:
+            self.show_cards(r, tracker, ((0.02, 6), (0.12, 7)))
+        with self.voiceover(file="s5_58", text="You can download this map as an image, and the link is in the description.") as tracker:
+            self.play(r.root[0].animate.set_stroke(TARGET_COLOR, 6), run_time=tracker.duration * 0.3)
+        self.wait(2)
         self.wipe()
 
     # ==================================================================== back to the map
     def recap(self):
         m = ArithmeticMap(done=4)
-        self.play(FadeOut(self.header), run_time=0.3)
-        self.header = None
-        with self.voiceover(file="s5_47", text="Back to our map. Remember: to multiply powers of the same base, add the powers. And a root is just a power that is a "
-                            "fraction.") as tracker:
+        with self.voiceover(file="s5_47", text="This is where we are in the series. We now know how powers and roots work, and there are "
+                            "only two topics left.") as tracker:
             self.play(FadeIn(m.shown), run_time=tracker.duration * 0.15)
             self.play(*m.light(4), run_time=tracker.duration * 0.12)
             self.play(Write(m.rules[4]), run_time=tracker.duration * 0.3)
@@ -607,9 +730,22 @@ class Powers(Lesson, VoiceoverScene):
         e = VGroup(tex(r"150\,000\,000\,000\,\mathrm{m}", size=96, colors={0: TARGET_COLOR}), Text("from the Earth to the Sun", font_size=40, color=MUTED))\
             .arrange(DOWN, buff=0.4).move_to([0, 0.9, 0])
         a = Text("standard form", font_size=54, weight=BOLD, color=ORANGE).move_to([0, -2.0, 0])
-        with self.voiceover(file="s5_48", text="The Sun is about one hundred fifty billion metres away. We saw that powers grow very fast. So can they help us write very big numbers, without all "
-                            "these zeros? To answer that, we need standard form.") as tracker:
-            self.play(FadeIn(e), run_time=tracker.duration * 0.2)
-            self.wait(tracker.duration * 0.6)
-            self.play(FadeIn(a, shift=UP * 0.2), run_time=tracker.duration * 0.12)
+        with self.voiceover(file="s5_48", text="Now, think about the distance to the Sun. It is about one hundred fifty billion metres, and "
+                            "with all these zeros, it is hard to read. Powers can help us write it in a shorter way, "
+                            "called standard form, which we will see in the next video.") as tracker:
+            self.wait(tracker.duration * 0.1)
+            self.play(FadeIn(e), run_time=tracker.duration * 0.14)
+            self.wait(tracker.duration * 0.52)
+            self.play(FadeIn(a, shift=UP * 0.2), run_time=tracker.duration * 0.1)
+        # stays on screen for YouTube's end screen
+        self.play(FadeIn(Text("next video: Arithmetic 1.6", font_size=34, color=MUTED).move_to([0, -2.9, 0])), run_time=0.5)
+        like, sub = self.like_subscribe()
+        with self.voiceover(file="s5_59", text="If powers and roots make more sense to you now, hit the like button. And subscribe if you want "
+                            "to follow the next video, because we will use powers of ten to write very big and very small "
+                            "numbers.") as tracker:
+            self.wait(tracker.duration * 0.22)
+            self.play(FadeIn(like, scale=0.8), run_time=tracker.duration * 0.08)
+            self.wait(tracker.duration * 0.08)
+            self.play(FadeIn(sub, scale=0.8), run_time=tracker.duration * 0.08)
+        self.wait(6)
         self.wipe(0.6)

@@ -141,7 +141,7 @@ Files: `engineering-mathematics/01-Arithmetic/`. Helpers are in `scenes/arith.py
 | 2 | Factors and primes | s2_01 to s2_47 | video 1.2, approved, final made |
 | 3 | Fractions, ratios and percentages | s3_01 to s3_61 | video 1.3, approved, final made |
 | 4 | Decimals | s4_01 to s4_66 (no s4_45) | video 1.4, approved, final made |
-| 5 | Powers and roots | s5_01 to s5_48 | draft built before the plan, voiced; Farouk is reviewing it |
+| 5 | Powers and roots | s5_01 to s5_59 (no s5_36) | video 1.5, approved, final made |
 | 6 | Standard form and accuracy | | to do |
 | 7 | Number systems | | to do |
 | 8 | Summary and ending | | to do |

@@ -3,9 +3,9 @@
 Made by `make schedule`. Tick `[x]` what is published: your ticks are kept when new videos are added.
 All times are your computer's local time.
 
-- **Last video planned:** 1.4 Decimals, Wednesday 13 January 2027
-- **Last post planned:** Thursday 28 January 2027
-- **Still to publish:** 0 of 95 posts
+- **Last video planned:** 1.5 Powers and roots, Sunday 17 January 2027
+- **Last post planned:** Wednesday 03 February 2027
+- **Still to publish:** 22 of 117 posts
 
 ## Why this order
 
@@ -285,6 +285,14 @@ All times are your computer's local time.
 
 ### Sunday 17 January 2027
 
+- [ ] **10:00 · YouTube** · Video 1.5 Powers and roots <!-- engmath-1.5-video-0 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/video/Arithmetic-1.5-Powers-and-roots_1080p60.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/youtube_1280x720.png`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/video/Arithmetic-1.5-Powers-and-roots_1080p60.srt`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/youtube.md`
+- [ ] **11:00 · Facebook** · Page post for 1.5 Powers and roots <!-- engmath-1.5-page-1 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/youtube_1280x720.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/facebook.md (page post)`
 - [x] **18:00 · YouTube Shorts + X** · Short 1 of 1.3 Fractions, ratios and percentages: flip the fraction <!-- engmath-1.3-short-4 -->
   - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short1-flip-the-fraction.mp4`
   - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/youtube.md (Short 1) and x.md (Post 1)`
@@ -299,6 +307,12 @@ All times are your computer's local time.
 
 ### Monday 18 January 2027
 
+- [ ] **09:00 · LinkedIn** · Post for 1.5 Powers and roots <!-- engmath-1.5-linkedin-2 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short1-paper-to-the-moon.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/linkedin.md`
+- [ ] **12:00 · Instagram + Facebook** · Revision map of 1.5 Powers and roots <!-- engmath-1.5-map-3 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/Arithmetic-1.5-map.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/instagram.md (map post)`
 - [x] **18:00 · YouTube Shorts + X** · Short 2 of 1.3 Fractions, ratios and percentages: fraction of a fraction <!-- engmath-1.3-short-7 -->
   - file: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/shorts/Arithmetic-1.3-short2-fraction-of-a-fraction.mp4`
   - text: `engineering-mathematics/01-Arithmetic/output/1.3-Fractions-ratios-and-percentages/posts/youtube.md (Short 2) and x.md (Post 2)`
@@ -450,3 +464,87 @@ All times are your computer's local time.
   - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/shorts/Arithmetic-1.4-short6-irrational.mp4`
   - file: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/thumbnails/vertical_1080x1920.png`
   - text: `engineering-mathematics/01-Arithmetic/output/1.4-Decimals/posts/instagram.md and facebook.md (Short 6)`
+
+### Friday 29 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 1 of 1.5 Powers and roots: paper to the moon <!-- engmath-1.5-short-4 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short1-paper-to-the-moon.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/youtube.md (Short 1) and x.md (Post 1)`
+- [ ] **19:00 · TikTok** · Short 1 of 1.5 Powers and roots: paper to the moon <!-- engmath-1.5-tiktok-5 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short1-paper-to-the-moon.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/tiktok.md (Short 1)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 1 of 1.5 Powers and roots: paper to the moon <!-- engmath-1.5-reels-6 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short1-paper-to-the-moon.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/instagram.md and facebook.md (Short 1)`
+
+### Saturday 30 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 2 of 1.5 Powers and roots: add the powers <!-- engmath-1.5-short-7 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short2-add-the-powers.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/youtube.md (Short 2) and x.md (Post 2)`
+- [ ] **19:00 · TikTok** · Short 2 of 1.5 Powers and roots: add the powers <!-- engmath-1.5-tiktok-8 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short2-add-the-powers.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/tiktok.md (Short 2)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 2 of 1.5 Powers and roots: add the powers <!-- engmath-1.5-reels-9 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short2-add-the-powers.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/instagram.md and facebook.md (Short 2)`
+
+### Sunday 31 January 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 3 of 1.5 Powers and roots: square of a sum <!-- engmath-1.5-short-10 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short3-square-of-a-sum.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/youtube.md (Short 3) and x.md (Post 3)`
+- [ ] **19:00 · TikTok** · Short 3 of 1.5 Powers and roots: square of a sum <!-- engmath-1.5-tiktok-11 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short3-square-of-a-sum.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/tiktok.md (Short 3)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 3 of 1.5 Powers and roots: square of a sum <!-- engmath-1.5-reels-12 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short3-square-of-a-sum.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/instagram.md and facebook.md (Short 3)`
+
+### Monday 01 February 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 4 of 1.5 Powers and roots: power zero <!-- engmath-1.5-short-13 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short4-power-zero.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/youtube.md (Short 4) and x.md (Post 4)`
+- [ ] **19:00 · TikTok** · Short 4 of 1.5 Powers and roots: power zero <!-- engmath-1.5-tiktok-14 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short4-power-zero.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/tiktok.md (Short 4)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 4 of 1.5 Powers and roots: power zero <!-- engmath-1.5-reels-15 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short4-power-zero.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/instagram.md and facebook.md (Short 4)`
+
+### Tuesday 02 February 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 5 of 1.5 Powers and roots: minus three squared <!-- engmath-1.5-short-16 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short5-minus-three-squared.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/youtube.md (Short 5) and x.md (Post 5)`
+- [ ] **19:00 · TikTok** · Short 5 of 1.5 Powers and roots: minus three squared <!-- engmath-1.5-tiktok-17 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short5-minus-three-squared.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/tiktok.md (Short 5)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 5 of 1.5 Powers and roots: minus three squared <!-- engmath-1.5-reels-18 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short5-minus-three-squared.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/instagram.md and facebook.md (Short 5)`
+
+### Wednesday 03 February 2027
+
+- [ ] **18:00 · YouTube Shorts + X** · Short 6 of 1.5 Powers and roots: power one half <!-- engmath-1.5-short-19 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short6-power-one-half.mp4`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/youtube.md (Short 6) and x.md (Post 6)`
+- [ ] **19:00 · TikTok** · Short 6 of 1.5 Powers and roots: power one half <!-- engmath-1.5-tiktok-20 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short6-power-one-half.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/tiktok_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/tiktok.md (Short 6)`
+- [ ] **20:00 · Instagram + Facebook Reels** · Short 6 of 1.5 Powers and roots: power one half <!-- engmath-1.5-reels-21 -->
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/shorts/Arithmetic-1.5-short6-power-one-half.mp4`
+  - file: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/thumbnails/vertical_1080x1920.png`
+  - text: `engineering-mathematics/01-Arithmetic/output/1.5-Powers-and-roots/posts/instagram.md and facebook.md (Short 6)`

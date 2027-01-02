@@ -1,6 +1,6 @@
 # 01 Arithmetic · Recording script
 
-**297 lines in total.** One line = one recording, in this order.
+**307 lines in total.** One line = one recording, in this order.
 Leave about 0.2 s of silence at the start and end of each take.
 Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 
@@ -268,53 +268,63 @@ Put the files in `record/`, then run `make voice SERIES=engmath EP=01`.
 - [ ] **s4_49** — We saw that repeated addition gives multiplication. But what does repeated multiplication give? To answer that, we need powers, which we will see in the next video.
 - [ ] **s4_64** — If decimals are clearer for you now, hit the like button. And if you want to continue with powers and roots, subscribe, and we will learn them together.
 
-## Scene 5 · Powers  (48 lines)
+## Scene 5 · Powers  (58 lines)
 
-- [ ] **s5_01** — Section five. Powers and roots.
+- [ ] **s5_01** — Welcome to the Arithmetic series. Today, we are going to explain powers and roots.
+- [ ] **s5_49** — We finished the last video with a question. Repeated addition gives multiplication, so what does repeated multiplication give? In this video, we are going to answer it.
 - [ ] **s5_02** — Repeated multiplication gives a power. Two times two times two times two is two to the power of four, which is sixteen.
-- [ ] **s5_03** — The big number is the base. It is the number we multiply. The small number is the power, also called the index, or the exponent. It says how many times the base appears.
-- [ ] **s5_04** — A common mistake: two to the power of four is not two times four. The first is sixteen, and the second is only eight.
+- [ ] **s5_03** — The big number is called the base, and it is the number we multiply. The small number is the power, which is also called the index or the exponent, and it tells us how many times the base appears.
+- [ ] **s5_04** — Be careful here, because two to the power of four is not two times four. In two times four, we add four twos, which gives eight. Here, we multiply four twos, and that gives sixteen.
 - [ ] **s5_05** — Two powers have a shape. Three squared is a square with sides of three: nine small squares. Three cubed is a cube with sides of three: twenty-seven small cubes. That is where the names come from.
+- [ ] **s5_50** — Powers also grow faster than most people expect, so let's look at an example.
 - [ ] **s5_06** — Can a folded sheet of paper reach the Moon?
-- [ ] **s5_07** — A sheet is about one tenth of a millimetre thick. Each time we fold it, the thickness doubles. One fold gives two layers. Two folds give four. Three folds give eight.
+- [ ] **s5_07** — A sheet is about one tenth of a millimetre thick, and each time we fold it, the thickness doubles. After one fold we have two layers, after two folds we have four, and after three folds we have eight.
 - [ ] **s5_08** — After ten folds, we have one thousand twenty-four layers. That is about ten centimetres.
-- [ ] **s5_09** — The Moon is about three hundred eighty-four thousand kilometres away. After forty-two folds, the paper would be about four hundred forty thousand kilometres thick. It passes the Moon!
+- [ ] **s5_09** — The Moon is about three hundred eighty-four thousand kilometres away. If we could fold the paper forty-two times, it would be about four hundred forty thousand kilometres thick, and that is more than the distance to the Moon.
 - [ ] **s5_10** — Of course, nobody can fold a sheet so many times. But this shows how fast powers grow.
-- [ ] **s5_11** — Powers follow a few laws. You don't need to learn them by heart. You only need to count.
-- [ ] **s5_12** — First, multiplication. Two cubed times two squared. Open them: three twos, then two twos. Together, five twos. So when we multiply, we add the powers.
-- [ ] **s5_13** — Now, division. Five twos on the top, three twos at the bottom. Three pairs cancel, and two twos are left. So when we divide, we subtract the powers.
-- [ ] **s5_14** — And a power of a power? Two cubed, all squared, is two groups of three twos. That is six twos. So here, we multiply the powers.
-- [ ] **s5_15** — The brackets matter. Without them, we start with the top power. Three squared is nine, and two to the power of nine is five hundred twelve, not sixty-four.
-- [ ] **s5_16** — What if the bases are different, but the power is the same? Two squared times three squared. Change the order, and make pairs. We get two times three, all squared, which is thirty-six.
+- [ ] **s5_11** — Powers follow a few laws, and we can find each one by counting how many twos we have.
+- [ ] **s5_51** — Why do we add the powers when we multiply?
+- [ ] **s5_12** — Take two cubed times two squared. Two cubed is three twos, and two squared is two twos, so together we multiply five twos. That is two to the power of five, and this is why we add the powers.
+- [ ] **s5_52** — But the base doesn't change. For two cubed times two to the power of four, some people multiply the bases too, and write four to the power of seven. We only have seven twos, so the answer is two to the power of seven.
+- [ ] **s5_13** — For division, we can count again. We have five twos on the top, and three twos at the bottom. Three pairs cancel, because two divided by two is one, so only two twos are left. That is why we subtract the powers when we divide.
+- [ ] **s5_14** — Now, what about a power of a power, like two cubed, all squared? Squared means that we multiply two cubed by itself, so we have two groups of three twos, which makes six twos. So here, we multiply the powers.
+- [ ] **s5_15** — The brackets are important here, because without them, we start with the top power. Three squared is nine, so we get two to the power of nine, which is five hundred twelve, and not sixty-four.
+- [ ] **s5_16** — Sometimes the bases are different, but the power is the same, like two squared times three squared. In a multiplication we can change the order, so we make two pairs of two times three. That is six squared, which is thirty-six.
 - [ ] **s5_17** — But if the bases and the powers are both different, no law helps. Two cubed times three squared is simply eight times nine, which equals seventy-two.
 - [ ] **s5_18** — Is three plus four, all squared, the same as three squared plus four squared?
-- [ ] **s5_19** — Draw a square with sides of three plus four. Inside, we see three squared, nine, and four squared, sixteen. Together, that makes twenty-five.
-- [ ] **s5_20** — But two rectangles are missing. Each one is three times four. That is twenty-four more. So the full square is forty-nine.
+- [ ] **s5_19** — To check, let's draw a square with sides of three plus four. Inside it, we find a square of three by three, which is nine, and a square of four by four, which is sixteen. Together, they make twenty-five.
+- [ ] **s5_20** — But they don't fill the big square, because there are two more rectangles. Each one is three times four, so together they add twenty-four, and the full area is forty-nine.
 - [ ] **s5_21** — So they are not the same. A power can be shared over a multiplication, but never over an addition.
 - [ ] **s5_22** — Why is two to the power of zero equal to one?
-- [ ] **s5_23** — Follow this pattern. Two cubed is eight. Two squared is four. Two to the power of one is two. Each time the power goes down by one, we divide by two.
-- [ ] **s5_24** — So take one more step. Two divided by two is one. The pattern leaves no other choice: two to the power of zero is one.
-- [ ] **s5_25** — And why stop there? Divide by two again, and we get one half. And once more, we get one quarter. These are the negative powers.
-- [ ] **s5_26** — So a negative power does not give a negative number. It means one over. Five to the power of minus two is one over five squared, which is one over twenty- five.
-- [ ] **s5_27** — The laws agree. Two cubed divided by two cubed: subtract the powers, and we get two to the power of zero. But eight divided by eight is one. This works for every base, except zero, because we cannot divide by zero.
-- [ ] **s5_28** — Where do powers go in the order of operations? Right after the brackets, and before multiplication. So five times two cubed is five times eight, which is forty.
+- [ ] **s5_23** — Let's follow a pattern. Two cubed is eight, two squared is four, and two to the power of one is two. So each time the power goes down by one, the result is divided by two.
+- [ ] **s5_24** — If we continue in the same way, we divide two by two, which is one. So two to the power of zero must be one.
+- [ ] **s5_25** — We can continue below zero too. If we divide one by two, we get one half, so that is two to the power of minus one. And if we divide by two again, we get one quarter, which is two to the power of minus two.
+- [ ] **s5_26** — So a negative power doesn't give a negative number. It means one divided by the positive power. For example, five to the power of minus two is one over five squared, which is one over twenty-five.
+- [ ] **s5_27** — The law of division gives the same answer. For two cubed divided by two cubed, we subtract the powers, and we get two to the power of zero. But eight divided by eight is one, so the two answers agree. It works for every base except zero, because we can't divide by zero.
+- [ ] **s5_53** — Let's use these laws together in one example: two to the power of four, times two to the power of minus one, divided by two squared. The base is always two, so we only work with the powers. Four minus one is three, and three minus two is one, so the answer is two to the power of one, which is simply two.
+- [ ] **s5_28** — In video one point one, we learned the order of operations, and now we can add powers to it. They come just after the brackets and before multiplication, because a power belongs only to its own base. So for five times two cubed, we calculate two cubed first, which is eight, and then five times eight is forty. If the order is not clear, I recommend that you go back and watch that video.
 - [ ] **s5_29** — Are these two the same? Minus three squared, without brackets, and with brackets.
-- [ ] **s5_30** — Without brackets, the power comes first, and it touches only the three. So we get minus nine. With brackets, we multiply minus three by minus three, and we get plus nine.
+- [ ] **s5_30** — Without brackets, the power touches only the three. So we calculate three times three first, and the minus stays in front, which gives minus nine. With brackets, the minus is inside, so we multiply minus three by minus three, and we get plus nine.
 - [ ] **s5_31** — We can go from the side of a square to its area. But can we go back? The area is twenty-five. What is the side?
-- [ ] **s5_32** — It is five, because five squared is twenty-five. We call five the square root of twenty-five. A root undoes a power.
-- [ ] **s5_33** — It works for a cube too. The volume is eight, so the side is two. Two is the cube root of eight. The small three says which root we want.
-- [ ] **s5_34** — But be careful. Five times five is twenty-five, and minus five times minus five is twenty-five too. So twenty-five has two square roots. The root sign always means the positive one.
-- [ ] **s5_35** — What about roots of negative numbers? The cube root of minus eight is minus two. But minus one has no square root here, because a number times itself is never negative.
-- [ ] **s5_36** — To solve that, we need new numbers: the complex numbers. They have their own lesson, later in this series.
+- [ ] **s5_32** — It is five, because five squared is twenty-five. So we say that five is the square root of twenty-five, and a root does the opposite of a power.
+- [ ] **s5_33** — It works in the same way for a cube. If the volume is eight, the side is two, because two cubed is eight. So two is the cube root of eight, and the small three tells us which root it is.
+- [ ] **s5_34** — There is one thing to be careful with. Five times five is twenty-five, but minus five times minus five is twenty-five too, so twenty-five has two square roots. To avoid confusion, the root sign always means the positive one.
+- [ ] **s5_35** — What about the roots of negative numbers? The cube root of minus eight is minus two, because minus two times minus two times minus two is minus eight. But minus one has no square root among the real numbers, because a number times itself is never negative.
 - [ ] **s5_37** — What is nine to the power of one half?
-- [ ] **s5_38** — We cannot write nine half a time. But the law can answer. Multiply it by itself, and add the powers. One half plus one half is one. So we get nine.
-- [ ] **s5_39** — So it is the number that, times itself, gives nine. That is the square root, which is three.
+- [ ] **s5_38** — We can't write nine half a time, so let's use the law of multiplication. If we multiply this number by itself, we add the powers, and one half plus one half is one. So we get nine to the power of one, which is nine.
+- [ ] **s5_39** — So it is the number that gives nine when we multiply it by itself, and we already have a name for that. It is the square root of nine, which is three.
 - [ ] **s5_40** — In the same way, a power of one third is a cube root. And a power of two thirds? The bottom gives the root, and the top gives the power. The cube root of eight is two, and two squared is four.
 - [ ] **s5_41** — Because a root is a power, it can also be shared over a multiplication. The square root of fifty is the square root of twenty-five, times the square root of two. So we get five root two.
-- [ ] **s5_42** — A root that we cannot write as a fraction, like root two, is called a surd. We often keep it like this, because it is exact. Seven point zero seven one is only rounded.
+- [ ] **s5_42** — In the last video, we saw that the square root of two is not a fraction. A root like this is called a surd, and we often keep it as it is, because it is exact, and seven point zero seven one is only a rounded value.
 - [ ] **s5_43** — And like powers, a root is never shared over an addition. The square root of nine plus sixteen is the square root of twenty-five, which is five. It is not three plus four.
-- [ ] **s5_44** — Engineers meet powers everywhere. The electrical power in a resistor is the voltage squared, divided by the resistance. Our resistor is twelve ohms.
+- [ ] **s5_44** — Engineers use powers every day. For example, the electrical power in a resistor is the voltage squared, divided by the resistance. Let's take a resistor of twelve ohms.
 - [ ] **s5_45** — With six volts, we get thirty-six over twelve, which is three watts. With twelve volts, one hundred forty-four over twelve, which gives twelve watts. The voltage is two times bigger, but the power is four times bigger.
-- [ ] **s5_46** — And if we want twenty-seven watts? We go backwards. The voltage squared is twenty-seven times twelve, which is three hundred twenty-four. Take the square root, and we get eighteen volts.
-- [ ] **s5_47** — Back to our map. Remember: to multiply powers of the same base, add the powers. And a root is just a power that is a fraction.
-- [ ] **s5_48** — The Sun is about one hundred fifty billion metres away. We saw that powers grow very fast. So can they help us write very big numbers, without all these zeros? To answer that, we need standard form.
+- [ ] **s5_46** — We can also go the other way. If we want twenty-seven watts, the voltage squared must be twenty-seven times twelve, which is three hundred twenty-four. So we take the square root, and we get eighteen volts.
+- [ ] **s5_54** — Now, let's revise everything on one page. A power is a repeated multiplication. When the base is the same, we add the powers to multiply, and we subtract them to divide.
+- [ ] **s5_55** — When the power is the same, we can multiply the bases, but we can't share a power over an addition. A power of zero gives one, and a negative power means one divided by the positive power.
+- [ ] **s5_56** — A root does the opposite of a power. It is also a power, written with a fraction: the bottom gives the root, and the top gives the power.
+- [ ] **s5_57** — A surd is a root that we keep exact. And remember the common mistakes: minus three squared needs brackets if the minus is part of the base, and when we add the powers, the base doesn't change.
+- [ ] **s5_58** — You can download this map as an image, and the link is in the description.
+- [ ] **s5_47** — This is where we are in the series. We now know how powers and roots work, and there are only two topics left.
+- [ ] **s5_48** — Now, think about the distance to the Sun. It is about one hundred fifty billion metres, and with all these zeros, it is hard to read. Powers can help us write it in a shorter way, called standard form, which we will see in the next video.
+- [ ] **s5_59** — If powers and roots make more sense to you now, hit the like button. And subscribe if you want to follow the next video, because we will use powers of ten to write very big and very small numbers.
